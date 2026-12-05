@@ -1,0 +1,51 @@
+{
+  "profile": {
+    "ghidra": "12.2",
+    "loader": "BinaryLoader",
+    "base": "0x1000",
+    "analysis": "noanalysis; disassemble and createFunction; default DecompInterface"
+  },
+  "exporter_sha256": "c5482726702b88d8cd8138f6d5ed177cd5a35f32bbf3185cc399af44856a8781",
+  "packets": {
+    "join.bin.packet.json": {
+      "sha256": "265cad664ce51adf8b5edd407789bae3b726e04c9cfb3dcc29725d3d69b745ee",
+      "identity": {
+        "capture": "af1acbd4-7ebd-4620-8887-d04f1cb91e9c",
+        "target_sha256": "53e211d4c5f855bc07eb04071989ce53aed6ac94139690008d0069abdf63b8dd",
+        "language": "x86:LE:64:default",
+        "compiler": "gcc",
+        "procedure": "00001000"
+      }
+    },
+    "loop.bin.packet.json": {
+      "sha256": "105778ad421331e21d38d452b8ff86b92cb627317929f5afe85817259a07c621",
+      "identity": {
+        "capture": "d0e830cb-05fc-4ecb-ac6b-f3fcdb0568cb",
+        "target_sha256": "ed5582219671df9dd4f7ca1321e635b05d8596908a258bff8e6f6fbf874c5c65",
+        "language": "x86:LE:64:default",
+        "compiler": "gcc",
+        "procedure": "00001000"
+      }
+    },
+    "swap.bin.packet.json": {
+      "sha256": "7cc0a4e411f3952c55a8039a470383a5b928f3ac64834a5e88adc3cd9e305f16",
+      "identity": {
+        "capture": "a47c22eb-771c-4235-87da-cbeddb6249fb",
+        "target_sha256": "2688c3e9f8203c0ad9305c19de1a7d39ec777c68fb37e8e8a478a33551e48822",
+        "language": "x86:LE:64:default",
+        "compiler": "gcc",
+        "procedure": "00001000"
+      }
+    },
+    "swap_mov.bin.packet.json": {
+      "sha256": "19e25e13c79da7f7c3f5f8ee0dba0944443902b62833e47136c82b2f343edd7a",
+      "identity": {
+        "capture": "669cec96-14ac-4d18-856c-8e977f080725",
+        "target_sha256": "3a78a1add176542d812233af175b44bf231ed6f792bd0026698109e670df0e62",
+        "language": "x86:LE:64:default",
+        "compiler": "gcc",
+        "procedure": "00001000"
+      }
+    }
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "schema": "theseus.high-cfg-ssa.v0",
+  "capture": "a47c22eb-771c-4235-87da-cbeddb6249fb",
+  "target_sha256": "2688c3e9f8203c0ad9305c19de1a7d39ec777c68fb37e8e8a478a33551e48822",
+  "language": "x86:LE:64:default",
+  "compiler": "gcc",
+  "procedure": "00001000",
+  "coverage": "block-members",
+  "blocks": [
+    {
+      "id": 0,
+      "start": "00001000",
+      "edges": [
+        {
+          "out": 0,
+          "dst": 1,
+          "in": 0
+        }
+      ],
+      "ops": [
+        {
+          "id": "00001002#101",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "register",
+              "offset": "30",
+              "size": 4,
+              "param": 1
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000035",
+            "size": 4,
+            "def": "00001002#101",
+            "param": 1
+          }
+        },
+        {
+          "id": "00001002#104",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "register",
+              "offset": "38",
+              "size": 4,
+              "param": 0
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000041",
+            "size": 4,
+            "def": "00001002#104",
+            "param": 0
+          }
+        },
+        {
+          "id": "00001002#106",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000010",
+              "size": 4
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000049",
+            "size": 4,
+            "def": "00001002#106"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "start": "00001002",
+      "edges": [
+        {
+          "out": 0,
+          "dst": 3,
+          "in": 0
+        },
+        {
+          "out": 1,
+          "dst": 2,
+          "in": 0
+        }
+      ],
+      "ops": [
+        {
+          "id": "00001002#97",
+          "code": "MULTIEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "register",
+              "offset": "10",
+              "size": 4,
+              "param": 2
+            },
+            {
+              "space": "register",
+              "offset": "10",
+              "size": 4,
+              "def": "00001006#16",
+              "param": 2
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000025",
+            "size": 4,
+            "def": "00001002#97",
+            "param": 2
+          },
+          "preds": [
+            {
+              "pred": 0,
+              "out": 0,
+              "in": 0
+            },
+            {
+              "pred": 2,
+              "out": 0,
+              "in": 1
+            }
+          ]
+        },
+        {
+          "id": "00001002#98",
+          "code": "MULTIEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000035",
+              "size": 4,
+              "def": "00001002#101",
+              "param": 1
+            },
+            {
+              "space": "unique",
+              "offset": "10000039",
+              "size": 4,
+              "def": "00001008#102",
+              "param": 1
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "1000003d",
+            "size": 4,
+            "def": "00001002#98",
+            "param": 1
+          },
+          "preds": [
+            {
+              "pred": 0,
+              "out": 0,
+              "in": 0
+            },
+            {
+              "pred": 2,
+              "out": 0,
+              "in": 1
+            }
+          ]
+        },
+        {
+          "id": "00001002#99",
+          "code": "MULTIEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000041",
+              "size": 4,
+              "def": "00001002#104",
+              "param": 0
+            },
+            {
+              "space": "unique",
+              "offset": "10000045",
+              "size": 4,
+              "def": "00001008#105",
+              "param": 0
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "1000002d",
+            "size": 4,
+            "def": "00001002#99",
+            "param": 0
+          },
+          "preds": [
+            {
+              "pred": 0,
+              "out": 0,
+              "in": 0
+            },
+            {
+              "pred": 2,
+              "out": 0,
+              "in": 1
+            }
+          ]
+        },
+        {
+          "id": "00001002#100",
+          "code": "MULTIEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000049",
+              "size": 4,
+              "def": "00001002#106"
+            },
+            {
+              "space": "unique",
+              "offset": "1000004d",
+              "size": 4,
+              "def": "00001008#107"
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000031",
+            "size": 4,
+            "def": "00001002#100"
+          },
+          "preds": [
+            {
+              "pred": 0,
+              "out": 0,
+              "in": 0
+            },
+            {
+              "pred": 2,
+              "out": 0,
+              "in": 1
+            }
+          ]
+        },
+        {
+          "id": "00001002#103",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "1000003d",
+              "size": 4,
+              "def": "00001002#98",
+              "param": 1
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000029",
+            "size": 4,
+            "def": "00001002#103"
+          }
+        },
+        {
+          "id": "00001000#4",
+          "code": "INT_NOTEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000025",
+              "size": 4,
+              "def": "00001002#97",
+              "param": 2
+            },
+            {
+              "space": "const",
+              "offset": "0",
+              "size": 4
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000024",
+            "size": 1,
+            "def": "00001000#4"
+          }
+        },
+        {
+          "id": "00001002#9",
+          "code": "CBRANCH",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "ram",
+              "offset": "100a",
+              "size": 1
+            },
+            {
+              "space": "unique",
+              "offset": "10000024",
+              "size": 1,
+              "def": "00001000#4"
+            }
+          ],
+          "true": 2,
+          "false": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": "00001004",
+      "edges": [
+        {
+          "out": 0,
+          "dst": 1,
+          "in": 1
+        }
+      ],
+      "ops": [
+        {
+          "id": "00001008#102",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000031",
+              "size": 4,
+              "def": "00001002#100"
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000039",
+            "size": 4,
+            "def": "00001008#102",
+            "param": 1
+          }
+        },
+        {
+          "id": "00001008#105",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000029",
+              "size": 4,
+              "def": "00001002#103"
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000045",
+            "size": 4,
+            "def": "00001008#105",
+            "param": 0
+          }
+        },
+        {
+          "id": "00001008#107",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000029",
+              "size": 4,
+              "def": "00001002#103"
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "1000004d",
+            "size": 4,
+            "def": "00001008#107"
+          }
+        },
+        {
+          "id": "00001006#16",
+          "code": "INT_ADD",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000025",
+              "size": 4,
+              "def": "00001002#97",
+              "param": 2
+            },
+            {
+              "space": "const",
+              "offset": "ffffffff",
+              "size": 4
+            }
+          ],
+          "output": {
+            "space": "register",
+            "offset": "10",
+            "size": 4,
+            "def": "00001006#16",
+            "param": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": "0000100a",
+      "edges": [],
+      "ops": [
+        {
+          "id": "0000100a#85",
+          "code": "INT_MULT",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000029",
+              "size": 4,
+              "def": "00001002#103"
+            },
+            {
+              "space": "const",
+              "offset": "2",
+              "size": 4
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "9200",
+            "size": 4,
+            "def": "0000100a#85"
+          }
+        },
+        {
+          "id": "0000100a#86",
+          "code": "INT_ADD",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "1000002d",
+              "size": 4,
+              "def": "00001002#99",
+              "param": 0
+            },
+            {
+              "space": "unique",
+              "offset": "9200",
+              "size": 4,
+              "def": "0000100a#85"
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "9400",
+            "size": 4,
+            "def": "0000100a#86"
+          }
+        },
+        {
+          "id": "0000100a#95",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "9400",
+              "size": 4,
+              "def": "0000100a#86"
+            }
+          ],
+          "output": {
+            "space": "register",
+            "offset": "0",
+            "size": 4,
+            "def": "0000100a#95"
+          }
+        },
+        {
+          "id": "0000100d#32",
+          "code": "RETURN",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "const",
+              "offset": "0",
+              "size": 8
+            },
+            {
+              "space": "register",
+              "offset": "0",
+              "size": 4,
+              "def": "0000100a#95"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
