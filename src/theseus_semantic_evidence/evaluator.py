@@ -6,6 +6,7 @@ space mapping. No external memory, provider or native code is executed.
 
 import hashlib
 import json
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -38,8 +39,19 @@ class EvaluationScope:
     limit: int
 
 
+def _scalar(value: object) -> None:
+    if type(value) not in (str, int, bool, float, type(None)):
+        raise ValueError("scope requires scalar values")
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError("scope requires finite values")
+
+
 def _snapshot_rows(mapping: Mapping[Any, Any]) -> tuple[str, ...]:
-    return tuple(sorted(json.dumps(item, allow_nan=False) for item in mapping.items()))
+    for key, value in mapping.items():
+        for part in key if type(key) is tuple else (key,):
+            _scalar(part)
+        _scalar(value)
+    return tuple(sorted(json.dumps(item) for item in mapping.items()))
 
 
 @dataclass

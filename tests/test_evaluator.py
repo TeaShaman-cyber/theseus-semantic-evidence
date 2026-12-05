@@ -326,3 +326,24 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(a.status, "UNKNOWN_GUARD")
         self.assertEqual(b.status, a.status)
         self.assertNotEqual(a.scope, b.scope)
+
+    def test_scope_refuses_container_values_and_nested_keys(self):
+        for seeds, memory, spaces in (
+            ({0: [1]}, {}, {}),
+            ({0: (1,)}, {}, {}),
+            ({0: {"value": 1}}, {}, {}),
+            ({}, {("ram", 0x2000, 4): [7]}, {}),
+            ({}, {("ram", (0x2000,), 4): 7}, {}),
+            ({}, {}, {0x1B1: ["ram"]}),
+            ({}, {}, {0x1B1: ("ram",)}),
+        ):
+            with (
+                self.subTest(seeds=seeds, memory=memory, spaces=spaces),
+                self.assertRaises(ValueError),
+            ):
+                evaluate(*capture("loop"), seeds, memory, spaces=spaces)
+
+    def test_scope_refuses_nonfinite_key_components(self):
+        for value in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                evaluate(*capture("loop"), {}, {("ram", value, 4): 7}, spaces={})
