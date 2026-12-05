@@ -64,3 +64,25 @@ dominance verifier or decompiler correctness proof; unresolved or unsupported
 operations remain evidence, not execution authority. No interpreter or
 provider runtime added yet. Mutation scope includes cfg.py and test_cfg.py;
 property tests exercise byte integrity and broken slot identities.
+
+### Bounded SSA evaluator (#7)
+
+Evaluate the exact verified v0 capture under explicit caller-supplied seed,
+ordinary byte-addressed memory and numeric space-to-name mapping. The initial
+subset supports same-width COPY/CAST, integer add/multiply, pointer addition,
+one-byte inequality result, LOAD, simultaneous MULTIEQUAL and explicit
+CFG branches/return. It is not a general P-code emulator, dominance checker,
+or proof of the capture's semantics. Invalid or absent values remain unknown;
+unsupported operations or shapes and exhausted block budgets are explicit.
+The result is a candidate conditional on these inputs and the graph's valid
+SSA semantics, not an observed hardware effect. Memory reads are logical
+accesses, not physical transactions. No external runtime execution in core QA.
+Mutation scope includes evaluator.py/test_evaluator.py and all earlier modules.
+
+Each evaluation result, including an incomplete or unknown result, carries
+an immutable scope: the exact verified packet SHA-256, five capture identity
+fields, canonical JSON row snapshots of seeds, memory and space mapping, and
+the block budget. Evaluation uses the same copied mappings. Snapshot rows
+are sorted independently of insertion order and preserve JSON scalar types.
+Inputs must be JSON-serializable finite scalar values in the declared mapping
+schema. Scope equality is not a proof of semantic equivalence.
