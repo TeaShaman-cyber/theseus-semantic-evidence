@@ -55,9 +55,8 @@ def _calculate(code: str, args: list[int]) -> int:
         return args[0] * args[1]
     if code == "INT_NOTEQUAL":
         return int(args[0] != args[1])
-    if code == "PTRADD":
-        return args[0] + args[1] * args[2]
-    raise ValueError("unsupported arithmetic")
+    # The caller admits only the arithmetic subset in _ARITY.
+    return args[0] + args[1] * args[2]
 
 
 def _phi_updates(

@@ -218,3 +218,37 @@ class EvaluatorTests(unittest.TestCase):
 
         r = self.changed("join", wrong_size, {0: 0x2000, 1: 0x2004, 2: 1})
         self.assertEqual(r.status, "UNSUPPORTED_SHAPE")
+
+    def test_control_operations_cannot_define_data(self):
+        for block_index, seeds in (
+            (0, {0: 0x2000, 1: 0x2004, 2: 1}),
+            (1, {0: 0x2000, 1: 0x2004, 2: 1}),
+            (2, {0: 0x2000, 1: 0x2004, 2: 0}),
+        ):
+
+            def change(p, index=block_index):
+                op = p["blocks"][index]["ops"][-1]
+                op["output"] = {"space": "unique", "offset": "deadbeef", "size": 4, "def": op["id"]}
+
+            with self.subTest(block=block_index):
+                self.assertEqual(self.changed("join", change, seeds).status, "UNSUPPORTED_SHAPE")
+
+    def test_unknown_space_id_never_uses_invalid_mapping_key(self):
+        raw, record = capture("loop")
+        p = json.loads(raw)
+        p["blocks"][2]["ops"][0]["inputs"][0]["offset"] = "100000000"
+        raw = json.dumps(p).encode()
+        r = evaluate(
+            raw,
+            {**record, "sha256": hashlib.sha256(raw).hexdigest()},
+            {0: 0x2000, 1: 1},
+            MEMORY,
+            spaces={None: "ram"},
+        )
+        self.assertEqual((r.status, r.reads), ("UNKNOWN_SPACE", []))
+
+    def test_default_budget_is_exactly_32_blocks(self):
+        r = run("swap_mov", {0: 7, 1: 23, 2: 15})
+        self.assertEqual((r.status, len(r.history), r.return_value), ("BLOCK_LIMIT", 32, None))
+        r = run("swap_mov", {0: 7, 1: 23, 2: 15}, limit=33)
+        self.assertEqual((r.status, len(r.history), r.return_value), ("RETURN", 33, 37))
