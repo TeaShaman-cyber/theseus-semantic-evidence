@@ -252,3 +252,65 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual((r.status, len(r.history), r.return_value), ("BLOCK_LIMIT", 32, None))
         r = run("swap_mov", {0: 7, 1: 23, 2: 15}, limit=33)
         self.assertEqual((r.status, len(r.history), r.return_value), ("RETURN", 33, 37))
+
+    def test_equal_values_do_not_erase_assumptions(self):
+        a = run("swap_mov", {0: 1, 1: 1, 2: 0})
+        b = run("swap_mov", {0: 3, 1: 0, 2: 0})
+        self.assertEqual(a.return_value, b.return_value)
+        self.assertNotEqual(a, b)
+        self.assertNotEqual(a.scope, b.scope)
+
+    def test_scope_retains_exact_capture_and_inputs(self):
+        raw, record = capture("loop")
+        seeds = {0: 0x2000, 1: 1}
+        memory = {("ram", 0x2000, 4): 7}
+        spaces = {0x1B1: "ram"}
+        r = evaluate(raw, record, seeds, memory, spaces=spaces, limit=8)
+        self.assertEqual(r.scope.packet_sha256, hashlib.sha256(raw).hexdigest())
+        self.assertEqual(r.scope.identity, tuple(sorted(record["identity"].items())))
+        self.assertEqual(r.scope.seeds, ("[0,8192]", "[1,1]"))
+        self.assertEqual(r.scope.memory, ('[["ram",8192,4],7]',))
+        self.assertEqual(r.scope.spaces, ('[433,"ram"]',))
+        self.assertEqual(r.scope.limit, 8)
+        seeds[1] = 2
+        memory["ram", 0x2000, 4] = 99
+        spaces[0x1B1] = "other"
+        self.assertEqual(r.scope.seeds, ("[0,8192]", "[1,1]"))
+        self.assertEqual(r.scope.memory, ('[["ram",8192,4],7]',))
+        self.assertEqual(r.scope.spaces, ('[433,"ram"]',))
+        with self.assertRaises(AttributeError):
+            r.scope.limit = 9
+
+    def test_scope_distinguishes_capture_mapping_memory_and_budget(self):
+        a = run("swap_mov", {0: 1, 1: 1, 2: 0})
+        self.assertEqual(a, run("swap_mov", {2: 0, 1: 1, 0: 1}))
+        for b in (
+            run("swap_mov", {0: 1, 1: 1, 2: 0}, limit=33),
+            run("swap_mov", {0: 1, 1: 1, 2: 0}, spaces={}),
+            run("swap_mov", {0: 1, 1: 1, 2: 0}, {}),
+        ):
+            self.assertEqual(a.return_value, b.return_value)
+            self.assertNotEqual(a.scope, b.scope)
+        raw, record = capture("swap_mov")
+        p = json.loads(raw)
+        p["capture"] = "independent-capture"
+        changed = json.dumps(p).encode()
+        b = evaluate(
+            changed,
+            {
+                **record,
+                "identity": {**record["identity"], "capture": p["capture"]},
+                "sha256": hashlib.sha256(changed).hexdigest(),
+            },
+            {0: 1, 1: 1, 2: 0},
+            MEMORY,
+            spaces=SPACES,
+        )
+        self.assertEqual(a.return_value, b.return_value)
+        self.assertNotEqual(a.scope, b.scope)
+
+    def test_unknown_result_retains_scope(self):
+        result = run("loop", {}, limit=0)
+        self.assertEqual(result.status, "BLOCK_LIMIT")
+        self.assertEqual(result.scope.limit, 0)
+        self.assertEqual(result.scope.seeds, ())

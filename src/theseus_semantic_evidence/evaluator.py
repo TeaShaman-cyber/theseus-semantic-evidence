@@ -4,6 +4,8 @@ Results are candidates conditional on the capture, supplied seeds, memory and
 space mapping. No external memory, provider or native code is executed.
 """
 
+import hashlib
+import json
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -24,12 +26,31 @@ _ARITY = {
 }
 
 
+@dataclass(frozen=True)
+class EvaluationScope:
+    """Immutable snapshot of the verified capture and caller assumptions."""
+
+    packet_sha256: str
+    identity: tuple[tuple[str, str], ...]
+    seeds: tuple[str, ...]
+    memory: tuple[str, ...]
+    spaces: tuple[str, ...]
+    limit: int
+
+
+def _snapshot_rows(mapping: Mapping[Any, Any]) -> tuple[str, ...]:
+    return tuple(
+        sorted(json.dumps(item, separators=(",", ":"), allow_nan=False) for item in mapping.items())
+    )
+
+
 @dataclass
 class Evaluation:
     status: str
     return_value: int | None
     reads: list[Access]
     history: list[int]
+    scope: EvaluationScope
 
 
 def _bounded(value: object, size: int) -> int | None:
@@ -78,8 +99,10 @@ class _State:
     reads: list[Access]
     history: list[int]
 
+    scope: EvaluationScope
+
     def result(self, status: str, value: int | None = None) -> Evaluation:
-        return Evaluation(status, value, self.reads, self.history)
+        return Evaluation(status, value, self.reads, self.history, self.scope)
 
 
 def _data(
@@ -165,7 +188,21 @@ def evaluate(
     if type(limit) is not int or limit < 0:
         raise ValueError("block limit")
     blocks = {b["id"]: b for b in packet["blocks"]}
-    state = _State({}, [], [])
+    seeds, memory, spaces = dict(seeds), dict(memory), dict(spaces)
+    scope = EvaluationScope(
+        packet_sha256=hashlib.sha256(raw).hexdigest(),
+        identity=tuple(
+            sorted(
+                (key, packet[key])
+                for key in ("capture", "target_sha256", "language", "compiler", "procedure")
+            )
+        ),
+        seeds=_snapshot_rows(seeds),
+        memory=_snapshot_rows(memory),
+        spaces=_snapshot_rows(spaces),
+        limit=limit,
+    )
+    state = _State({}, [], [], scope)
     bid, slot = 0, None
     for _ in range(limit):
         block = blocks[bid]

@@ -78,3 +78,11 @@ The result is a candidate conditional on these inputs and the graph's valid
 SSA semantics, not an observed hardware effect. Memory reads are logical
 accesses, not physical transactions. No external runtime execution in core QA.
 Mutation scope includes evaluator.py/test_evaluator.py and all earlier modules.
+
+Each evaluation result, including an incomplete or unknown result, carries
+an immutable scope: the exact verified packet SHA-256, five capture identity
+fields, canonical JSON row snapshots of seeds, memory and space mapping, and
+the block budget. Evaluation uses the same copied mappings. Snapshot rows
+are sorted independently of insertion order and preserve JSON scalar types.
+Inputs must be JSON-serializable finite scalar values in the declared mapping
+schema. Scope equality is not a proof of semantic equivalence.
