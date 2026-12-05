@@ -1,0 +1,30 @@
+# QA contract and scope
+
+Bootstrap: #1; research: Theseus Research #153. Reuse shared project-family QA rather than duplicate CI implementation. Python 3.11, locked dependencies, SHA-pinned actions. No runtime third-party dependencies in the initial core.
+
+| Profile | Entry point / evidence | Boundary |
+| --- | --- | --- |
+| Canonical QA | `tools/dev/check` | Offline unit + review/receipt contract tests; committed, staged, working-tree and untracked whitespace; base ref required |
+| Heavy Python | `tools/ci/heavy-python` | Ruff, strict mypy on core; tests linted; engineering helper tests separate |
+| Property | `tools/ci/property-test` | Hypothesis, deterministic 200 examples/property, scope and bound invariants |
+| Mutation | `tools/ci/mutation-test` | mutmut 3.8.0, exact clean head, fusion.py and test_fusion.py only; explicit CLEAN/SURVIVORS/INCOMPLETE/RUNTIME_FAILED; receipts are not coverage claims |
+| CRAP | `qa/crap/run.sh` | pinned crapper revision and branch-first per-function LCOV; missing data UNKNOWN; advisory threshold 30, no artificial complexity refactors |
+| Sonar | CRAP workflow second job | same-head coverage inventory; explicit unmeasured coverage exclusions, static analysis retained; OIDC, real quality gate |
+| Dependency security | shared reusable dependency workflow | hash locks and source-identity receipt |
+| Workflow security | shared reusable workflow-security workflow | digest-pinned actionlint and zizmor, no broad permissions |
+| CodeQL | GitHub default setup | Python/actions; observe actual result, not config alone |
+| CodeRabbit | versioned v3 files, #150 recipe | advisory; warning custom check; no auto approvals, no paid overages; actual app access and exact-head review must be separately observed |
+| Codex | risk-based review workflow, exact-head CLI | base-owned path classifier, bounded wait, clean exact-head receipt; findings require disposition; alternative only under existing trusted owner receipt contract when provider unavailable/timed out, never to bypass findings |
+
+Bootstrap review: the base branch does not yet contain the review workflow or helpers. Do not count that as a successful review. Before merging this first PR inspect exact-head Codex/CI receipts natively and use normal acceptance rules. Subsequent protected changes include source, tests, QA/config and review infrastructure. Reviewer availability is distinct from deterministic QA and promotion authority.
+
+Provider-specific Java/Ghidra, PyPcode, angr, SMT, CR16C and firmware-data integration checks are not present in the first core; add separately scoped real fixture profiles when corresponding adapters are transferred. No synthetic tests claim to cover future providers. Add mutation shards when scope grows; record survivors rather than lowering acceptance quietly. CRAP measures core only; QA helpers have their own tests. Review quality metrics diagnostically, not as targets to game.
+
+## Donors and exact provenance
+
+- Shared reusable canonical/workflow-security workflows: marcopolo-cookbook `32e3be06c1e06ab7e08ae0d1c2c064e7879d1e7d`; other shared workflow pins recorded in callers and inherited from Repo Search.
+- Repo Search `c0c5b2aaa3b8f906e546d24c918fae68f13daff3`: pinned requirements, mutation endpoint and receipt classifier, CRAP report, sonar_scope and tests. Adapted measurement scope to core. crapper `fdd0c01387e4211c74b23c2cdd11c06d90883838`.
+- Session Search `d62175898021e06f60c3c5d70f636d19b2302fec`: exact-head Codex/alternative receipt readers, tests, strict review terminal policy. Dreaming Worker `a560da66d43cf384cc02c2d5a6cb5eec836a45be`: base-owned changed-path classifier and pull_request_target workflow. Adapted protected paths; base-owned code only.
+- Theseus Research #47 canonical whitespace checks, #129 exact-head review, #150 CodeRabbit rollout. Core and tests originated in #153 evidence fusion experiments; public project-owned code, Apache-2.0 aligned with Session Search donor license. Third-party inputs retain their own terms.
+
+This policy describes intended checks. Actual first PR and service enrollment receipts are tracked in #1; skipped, unavailable, incomplete, failed, and successful checks remain distinct.
