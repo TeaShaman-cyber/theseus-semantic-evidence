@@ -5,11 +5,12 @@ import argparse
 import hashlib
 import json
 import sys
+import tomllib
 from pathlib import Path
 
 LOCK_FILE = Path(__file__).resolve().parents[1] / "requirements" / "ci-mutation.txt"
 
-SCHEMA = "theseus.semantic-evidence-mutation.v1"
+SCHEMA = "theseus.semantic-evidence-mutation.v2"
 COUNT_FIELDS = (
     "killed",
     "survived",
@@ -41,13 +42,14 @@ def _lock_sha256() -> str:
 
 
 def _base(args: argparse.Namespace) -> dict[str, object]:
+    config = tomllib.loads((LOCK_FILE.parent.parent / "pyproject.toml").read_text())["tool"]["mutmut"]
     return {
         "schema": SCHEMA,
         "mutmut_version": args.mutmut_version,
         "source_commit": args.source_commit,
         "lock_sha256": _lock_sha256(),
-        "source": "src/theseus_semantic_evidence/fusion.py",
-        "tests": ["tests/test_fusion.py"],
+        "sources": config["only_mutate"],
+        "tests": config["pytest_add_cli_args_test_selection"],
     }
 
 

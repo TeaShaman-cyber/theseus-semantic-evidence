@@ -7,7 +7,7 @@ Bootstrap: #1; research: Theseus Research #153. Reuse shared project-family QA r
 | Canonical QA | `tools/dev/check` | Offline unit + review/receipt contract tests; committed, staged, working-tree and untracked whitespace; base ref required |
 | Heavy Python | `tools/ci/heavy-python` | Ruff, strict mypy on core; tests linted; engineering helper tests separate |
 | Property | `tools/ci/property-test` | Hypothesis, deterministic 200 examples/property, scope and bound invariants |
-| Mutation | `tools/ci/mutation-test` | mutmut 3.8.0, exact clean head, fusion.py and test_fusion.py only; explicit CLEAN/SURVIVORS/INCOMPLETE/RUNTIME_FAILED; receipts are not coverage claims |
+| Mutation | `tools/ci/mutation-test` | mutmut 3.8.0, exact clean head, fusion.py and access.py with their respective unit tests; explicit CLEAN/SURVIVORS/INCOMPLETE/RUNTIME_FAILED; receipts are not coverage claims |
 | CRAP | `qa/crap/run.sh` | pinned crapper revision and branch-first per-function LCOV; missing data UNKNOWN; advisory threshold 30, no artificial complexity refactors |
 | Sonar | CRAP workflow second job | same-head coverage inventory; explicit unmeasured coverage exclusions, static analysis retained; OIDC, real quality gate |
 | Dependency security | shared reusable dependency workflow | hash locks and source-identity receipt |
@@ -38,3 +38,15 @@ operator independently checks exact-head review before merging. Explicit
 unresolved Codex findings block even when the provider subsequently fails;
 provider failure alone does not erase findings. Error reasons emitted by the
 fusion core are stable diagnostics, and evidence must retain scope provenance.
+
+### Access projection (#3)
+
+The adapter takes a caller-established nonempty scope string, like the fusion
+core. For the historical structured-scope replay we use canonical JSON, without
+claiming the old scope captures every provider configuration. Each tuple is a
+byte-addressed access (space, READ/WRITE, unsigned address, positive width),
+with a nonwrapping 64-bit range. The original source sequence and multiplicity
+remain separate from the sorted distinct projection; they are not physical bus
+transactions. The archived synthetic replay checks 21 aggregate cases and one
+explicit empty-run control; it does not rerun providers. Mutation v2 records both
+source files and test selection from the exact committed mutmut configuration.
