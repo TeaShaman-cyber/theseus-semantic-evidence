@@ -317,7 +317,10 @@ class EvaluatorTests(unittest.TestCase):
 
     def test_nonfinite_values_have_no_json_scope(self):
         for value in (float("nan"), float("inf"), float("-inf")):
-            with self.subTest(value=value), self.assertRaises(ValueError):
+            with (
+                self.subTest(value=value),
+                self.assertRaisesRegex(ValueError, "^scope requires finite values$"),
+            ):
                 run("loop", {0: 0x2000, 1: value})
 
     def test_scope_retains_scalar_type_even_when_result_is_unknown(self):
@@ -339,11 +342,14 @@ class EvaluatorTests(unittest.TestCase):
         ):
             with (
                 self.subTest(seeds=seeds, memory=memory, spaces=spaces),
-                self.assertRaises(ValueError),
+                self.assertRaisesRegex(ValueError, "^scope requires scalar values$"),
             ):
                 evaluate(*capture("loop"), seeds, memory, spaces=spaces)
 
     def test_scope_refuses_nonfinite_key_components(self):
         for value in (float("nan"), float("inf"), float("-inf")):
-            with self.subTest(value=value), self.assertRaises(ValueError):
+            with (
+                self.subTest(value=value),
+                self.assertRaisesRegex(ValueError, "^scope requires finite values$"),
+            ):
                 evaluate(*capture("loop"), {}, {("ram", value, 4): 7}, spaces={})
