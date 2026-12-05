@@ -20,6 +20,6 @@ PYTHONPATH="$CRAPPER_SOURCE/src" python -m unittest discover -s qa/crap -v
 PYTHONPATH="$PWD/src" python -m coverage run -m unittest discover -s tests -p 'test_*.py'
 python -m coverage lcov -o "$out/python.lcov"
 python -m coverage json -o "$out/python.json"
-PYTHONPATH="$CRAPPER_SOURCE/src" python qa/crap/report.py --python-lcov "$out/python.lcov" --output "$out/report.json" > "$out/summary.txt"
+PYTHONPATH="$CRAPPER_SOURCE/src" python qa/crap/report.py < "$out/python.lcov" > "$out/report.json" 2> "$out/summary.txt"
 cat "$out/summary.txt"
 python qa/crap/sonar_scope.py --evidence "$out" --expected-sha "$(git rev-parse HEAD)" --export

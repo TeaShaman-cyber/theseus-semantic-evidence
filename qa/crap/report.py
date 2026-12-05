@@ -1,10 +1,10 @@
 """Advisory CRAP proxy using exact-path LCOV and pinned crapper complexity."""
 
-import argparse
 import hashlib
 import importlib.metadata
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -68,7 +68,7 @@ def source_scope(paths):
 def report(root, python_lcov):
     from crapper.languages import functions_in_file
 
-    py = read_lcov(python_lcov.read_text())
+    py = read_lcov(python_lcov.decode("utf-8"))
     sha = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=root, text=True
     ).strip()
@@ -118,19 +118,17 @@ def report(root, python_lcov):
             for name in ("coverage", "tree-sitter", "tree-sitter-language-pack")
         },
         coverage_sha256={
-            "python": hashlib.sha256(python_lcov.read_bytes()).hexdigest(),
+            "python": hashlib.sha256(python_lcov).hexdigest(),
         },
     )
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--python-lcov", type=Path, required=True)
-    p.add_argument("--output", type=Path, required=True)
-    a = p.parse_args()
-    result = report(Path(__file__).resolve().parents[2], a.python_lcov)
-    with a.output.open("x") as f:
-        json.dump(result, f, indent=2, allow_nan=False)
+    if len(sys.argv) != 1:
+        raise SystemExit("usage: report.py < python.lcov > report.json")
+    result = report(Path(__file__).resolve().parents[2], sys.stdin.buffer.read())
+    json.dump(result, sys.stdout, indent=2, allow_nan=False)
+    print()
     for lang in ("python",):
         rows = [r for r in result["entries"] if r["language"] == lang]
         print(
@@ -140,6 +138,7 @@ def main():
             sum(r["crap"] is None for r in rows),
             ">30",
             sum((r["crap"] or 0) > 30 for r in rows),
+            file=sys.stderr,
         )
         for r in [r for r in rows if r["crap"] is not None][:10]:
             print(
@@ -150,6 +149,7 @@ def main():
                 r["coverage_kind"],
                 f"{r['covered']}/{r['opportunities']}",
                 round(r["crap"], 2),
+                file=sys.stderr,
             )
 
 
