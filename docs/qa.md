@@ -7,7 +7,7 @@ Bootstrap: #1; research: Theseus Research #153. Reuse shared project-family QA r
 | Canonical QA | `tools/dev/check` | Offline unit + review/receipt contract tests; committed, staged, working-tree and untracked whitespace; base ref required |
 | Heavy Python | `tools/ci/heavy-python` | Ruff, strict mypy on core; tests linted; engineering helper tests separate |
 | Property | `tools/ci/property-test` | Hypothesis, deterministic 200 examples/property, scope and bound invariants |
-| Mutation | `tools/ci/mutation-test` | mutmut 3.8.0, exact clean head, fusion.py and test_fusion.py only; explicit CLEAN/SURVIVORS/INCOMPLETE/RUNTIME_FAILED; receipts are not coverage claims |
+| Mutation | `tools/ci/mutation-test` | mutmut 3.8.0, exact clean head, fusion.py and access.py with their respective unit tests; explicit CLEAN/SURVIVORS/INCOMPLETE/RUNTIME_FAILED; receipts are not coverage claims |
 | CRAP | `qa/crap/run.sh` | pinned crapper revision and branch-first per-function LCOV; missing data UNKNOWN; advisory threshold 30, no artificial complexity refactors |
 | Sonar | CRAP workflow second job | same-head coverage inventory; explicit unmeasured coverage exclusions, static analysis retained; OIDC, real quality gate |
 | Dependency security | shared reusable dependency workflow | hash locks and source-identity receipt |
