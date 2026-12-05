@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 
 from scripts.codex_review_status import (
-    classify_codex_review,
     bounded_poll_sleep_seconds,
+    classify_codex_review,
     classify_codex_wait,
     classify_pr_head_currentness,
     normalize_comments,
@@ -221,6 +221,7 @@ class CodexReviewStatusTest(unittest.TestCase):
                 capture_output=True,
                 text=True,
                 timeout=2.5,
+                check=False,
             )
             self.assertEqual(proc.returncode, 3, proc.stderr)
             result = json.loads(proc.stdout)

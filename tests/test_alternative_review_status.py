@@ -177,6 +177,7 @@ class AlternativeReviewStatusTests(unittest.TestCase):
                 env=env,
                 capture_output=True,
                 text=True,
+                check=False,
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             result = json.loads(proc.stdout)

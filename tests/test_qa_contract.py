@@ -1,6 +1,7 @@
 import unittest
-from scripts.review_gate_required import classify_paths, parse_paths
+
 from scripts.codex_review_changed_files import extract_changed_paths
+from scripts.review_gate_required import classify_paths, parse_paths
 from scripts.write_mutation_receipt import classify
 
 
