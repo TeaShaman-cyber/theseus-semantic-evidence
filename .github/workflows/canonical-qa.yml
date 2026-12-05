@@ -1,0 +1,16 @@
+name: canonical-qa
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  canonical-qa:
+    uses: TeaShaman-cyber/marcopolo-cookbook/.github/workflows/reusable-canonical-qa.yml@32e3be06c1e06ab7e08ae0d1c2c064e7879d1e7d
+    with:
+      python_version: "3.11"

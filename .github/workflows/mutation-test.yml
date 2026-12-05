@@ -1,0 +1,22 @@
+name: mutation-test
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/ci/mutation-test'
+      - 'scripts/write_mutation_receipt.py'
+      - 'requirements/ci-mutation.txt'
+      - 'pyproject.toml'
+      - '.github/workflows/mutation-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mutation-test:
+    uses: TeaShaman-cyber/marcopolo-cookbook/.github/workflows/reusable-mutation-test.yml@974088cff24b54e23e40ea0ca80b7ddd59fec502
+    with:
+      python_version: "3.11"

@@ -1,0 +1,14 @@
+name: workflow-security
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-security:
+    uses: TeaShaman-cyber/marcopolo-cookbook/.github/workflows/reusable-workflow-security.yml@32e3be06c1e06ab7e08ae0d1c2c064e7879d1e7d
+    with:
+      python_version: "3.11"

@@ -1,0 +1,6 @@
+# kind path
+pip-hashed requirements/ci-heavy.txt
+pip-hashed requirements/ci-property.txt
+pip-hashed requirements/ci-mutation.txt
+pip-hashed requirements/ci-workflow-security.txt
+pip-hashed requirements/ci-crap.txt
