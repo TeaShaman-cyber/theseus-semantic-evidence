@@ -38,3 +38,15 @@ operator independently checks exact-head review before merging. Explicit
 unresolved Codex findings block even when the provider subsequently fails;
 provider failure alone does not erase findings. Error reasons emitted by the
 fusion core are stable diagnostics, and evidence must retain scope provenance.
+
+### Access projection (#3)
+
+The adapter takes a caller-established nonempty scope string, like the fusion
+core. For the historical structured-scope replay we use canonical JSON, without
+claiming the old scope captures every provider configuration. Each tuple is a
+byte-addressed access (space, READ/WRITE, unsigned address, positive width),
+with a nonwrapping 64-bit range. The original source sequence and multiplicity
+remain separate from the sorted distinct projection; they are not physical bus
+transactions. The archived synthetic replay checks 21 aggregate cases and one
+explicit empty-run control; it does not rerun providers. Mutation v2 records both
+source files and test selection from the exact committed mutmut configuration.
