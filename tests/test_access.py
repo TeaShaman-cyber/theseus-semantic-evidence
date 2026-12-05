@@ -152,3 +152,12 @@ class AccessTests(unittest.TestCase):
         self.assertEqual(r["candidates"], [tuple(A)])
         self.assertEqual(r["witnesses"], [tuple(B)])
         self.assertEqual(r["sources"], ["a", "b"])
+
+    def test_schema_error_reasons(self):
+        for bad, reason in (
+            (row(1, "candidate", [A]), "identity"),
+            (row("a", "candidate", None), "values"),
+            (row("", "candidate", [A]), "identity"),
+        ):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "^" + reason + "$"):
+                merge(SCOPE, [bad])

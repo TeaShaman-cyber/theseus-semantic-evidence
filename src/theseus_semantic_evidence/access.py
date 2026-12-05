@@ -44,7 +44,7 @@ def _access(value: object) -> Access:
         raise ValueError("access fields")
     if type(address) is not int or type(width) is not int:
         raise ValueError("access fields")
-    if not 0 <= address < ADDRESS_LIMIT or not 0 < width <= ADDRESS_LIMIT - address:
+    if address < 0 or not 0 < width <= ADDRESS_LIMIT - address:
         raise ValueError("access fields")
     return space, direction, address, width
 
@@ -55,8 +55,8 @@ def merge(scope: str, rows: Iterable[Mapping[str, object]]) -> AccessResult:
     original: list[tuple[Mapping[str, object], list[Access]]] = []
     for row in rows:
         identity, values = row.get("id"), row.get("values")
-        if not isinstance(identity, str) or not identity:
-            raise ValueError("identity")
+        if not isinstance(identity, str):
+            raise ValueError("identity")  # noqa: TRY004 - match fusion schema errors
         if not isinstance(values, list):
             raise ValueError("values")  # noqa: TRY004 - match fusion schema errors
         events = [_access(value) for value in values]
