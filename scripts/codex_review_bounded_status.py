@@ -2,14 +2,16 @@
 """Run a status helper with a deadline that also terminates its children."""
 
 import os
+from pathlib import Path
+import re
 import signal
 import subprocess
 import sys
 
 
 def main() -> int:
-    if len(sys.argv) < 4:
-        print("usage: bounded-status <seconds> <status-command> [args...]", file=sys.stderr)
+    if len(sys.argv) != 4:
+        print("usage: bounded-status <seconds> <pr-number> <head-sha>", file=sys.stderr)
         return 2
     try:
         seconds = int(sys.argv[1])
@@ -18,9 +20,14 @@ def main() -> int:
     except ValueError:
         print("bounded-status: invalid deadline", file=sys.stderr)
         return 2
+    pr, head = sys.argv[2:]
+    if not re.fullmatch(r"[1-9][0-9]*", pr) or not re.fullmatch(r"[0-9a-f]{40}", head):
+        print("bounded-status: invalid PR or SHA", file=sys.stderr)
+        return 2
+    helper = Path(__file__).resolve().parents[1] / "tools/pr/codex-review-status.sh"
     try:
         proc = subprocess.Popen(
-            sys.argv[2:],
+            [str(helper), pr, head],
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             start_new_session=True,

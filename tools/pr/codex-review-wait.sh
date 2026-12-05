@@ -18,7 +18,6 @@ case "$TIMEOUT:$POLL" in
     *[!0-9:]*|:*|*:0) printf '%s\n' 'timeout must be >=0 and poll must be >0 integer seconds' >&2; exit 2 ;;
 esac
 
-STATUS_CMD=${CODEX_REVIEW_STATUS_CMD:-$ROOT/tools/pr/codex-review-status.sh}
 START=$(date +%s)
 LAST_STATE=
 while :; do
@@ -45,7 +44,7 @@ print(json.dumps(status_request_timeout_result(sys.argv[1], elapsed_seconds=int(
 
     REMAINING=$((TIMEOUT - ELAPSED))
     set +e
-    STATE=$(python3 "$ROOT/scripts/codex_review_bounded_status.py" "$REMAINING" "$STATUS_CMD" "$PR" "$EXPECTED_HEAD" 2>&1)
+    STATE=$(python3 "$ROOT/scripts/codex_review_bounded_status.py" "$REMAINING" "$PR" "$EXPECTED_HEAD" 2>&1)
     STATUS_RC=$?
     set -e
     if [ "$STATUS_RC" -ne 0 ]; then

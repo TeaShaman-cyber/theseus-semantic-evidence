@@ -28,3 +28,13 @@ Provider-specific Java/Ghidra, PyPcode, angr, SMT, CR16C and firmware-data integ
 - Theseus Research #47 canonical whitespace checks, #129 exact-head review, #150 CodeRabbit rollout. Core and tests originated in #153 evidence fusion experiments; public project-owned code, Apache-2.0 aligned with Session Search donor license. Third-party inputs retain their own terms.
 
 This policy describes intended checks. Actual first PR and service enrollment receipts are tracked in #1; skipped, unavailable, incomplete, failed, and successful checks remain distinct.
+
+### Bootstrap findings and security boundary
+
+The initial baseline uses ordinary `pull_request`, read-only job permissions,
+and base-owned review helpers. Only PRs against the exact initial README commit
+from this repository may use the proposed review helpers for bootstrap. The
+operator independently checks exact-head review before merging. Explicit
+unresolved Codex findings block even when the provider subsequently fails;
+provider failure alone does not erase findings. Error reasons emitted by the
+fusion core are stable diagnostics, and evidence must retain scope provenance.

@@ -52,7 +52,7 @@ class CodexReviewStatusTest(unittest.TestCase):
         self.assertEqual(result["reason"], "review-running")
         self.assertTrue(result["advisory"])
 
-    def test_failed_review_is_unavailable_terminal_for_fallback(self):
+    def test_failed_review_with_findings_blocks_fallback(self):
         state = classify_codex_review([
             summary({
                 "commit_sha": HEAD,
@@ -61,10 +61,22 @@ class CodexReviewStatusTest(unittest.TestCase):
                 "status": "failed",
             })
         ], HEAD)
-        self.assertEqual(state["status"], "UNAVAILABLE")
-        self.assertEqual(state["reason"], "review-provider-failed")
+        self.assertEqual(state["status"], "FINDINGS")
+        self.assertEqual(state["reason"], "unresolved-findings")
         waited = classify_codex_wait(state, elapsed_seconds=1, timeout_seconds=120)
         self.assertEqual(waited["wait_disposition"], "TERMINAL")
+
+    def test_failed_review_without_findings_is_unavailable(self):
+        state = classify_codex_review([summary({
+            "commit_sha": HEAD, "has_unresolved_findings": False, "status": "failed",
+        })], HEAD)
+        self.assertEqual(state["status"], "UNAVAILABLE")
+
+    def test_running_review_with_findings_blocks_fallback(self):
+        state = classify_codex_review([summary({
+            "commit_sha": HEAD, "has_unresolved_findings": True, "status": "running",
+        })], HEAD)
+        self.assertEqual(state["status"], "FINDINGS")
 
     def test_completed_review_with_findings_is_advisory_findings(self):
         result = classify_codex_review([
@@ -200,14 +212,15 @@ class CodexReviewStatusTest(unittest.TestCase):
     def test_wait_wrapper_bounds_slow_status_subprocess(self):
         root = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as td:
-            stub = Path(td) / "slow-status.sh"
+            stub = Path(td) / "gh"
             stub.write_text(
                 "#!/bin/sh\nsleep 5\nprintf '%s\n' '{\"status\":\"PENDING\",\"advisory\":true}'\n",
                 encoding="utf-8",
             )
             stub.chmod(0o755)
             env = dict(os.environ)
-            env["CODEX_REVIEW_STATUS_CMD"] = str(stub)
+            env["PATH"] = str(stub.parent) + os.pathsep + env["PATH"]
+            env.pop("GH_BIN", None)
             proc = subprocess.run(
                 [
                     str(root / "tools" / "pr" / "codex-review-wait.sh"),
@@ -259,7 +272,9 @@ class CodexReviewStatusTest(unittest.TestCase):
         self.assertIn("classify_codex_wait", wait)
         self.assertIn("EXPECTED_HEAD=${2:-}", wait)
         self.assertIn("TIMEOUT=${3:-120}", wait)
-        self.assertIn('STATUS_CMD=${CODEX_REVIEW_STATUS_CMD:-$ROOT/tools/pr/codex-review-status.sh}', wait)
+        self.assertNotIn('CODEX_REVIEW_STATUS_CMD', wait)
+        bounded = (root / 'scripts/codex_review_bounded_status.py').read_text()
+        self.assertIn('tools/pr/codex-review-status.sh', bounded)
         self.assertIn('scripts/codex_review_bounded_status.py', wait)
         self.assertNotIn('timeout --signal=KILL', wait)
         self.assertNotIn("pr merge", wait)

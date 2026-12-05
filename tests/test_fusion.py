@@ -124,3 +124,25 @@ class FusionTests(unittest.TestCase):
         self.assertEqual(result["evidence"][1]["values"], [1, 3])
         self.assertEqual(result["evidence"][0]["reason"], "missing")
         self.assertEqual(first["values"], [3, 1, 1])
+
+    def test_error_reasons_are_stable(self):
+        cases = [
+            ("same", [row("a", "candidate", [1], scope="other")], "schema or scope mismatch"),
+            ("same", [row("", "candidate", [1])], "identity"),
+            ("same", [row("a", "bogus", [1])], "kind"),
+            ("same", [row("a", "candidate", [-1])], "values"),
+            ("same", [row("a", "candidate", [1], reason=1)], "reason"),
+            ("same", [row("a", "unknown", [1])], "unknown payload"),
+            ("same", [row("a", "candidate", [])], "empty claim"),
+            ("", [], "scope"),
+            ("same", [row("a", "candidate", [1]), row("a", "candidate", [2])], "identity collision"),
+        ]
+        for scope, rows, reason in cases:
+            with self.subTest(reason=reason), self.assertRaises(ValueError) as caught:
+                combine(scope, rows)
+            self.assertEqual(str(caught.exception), reason)
+
+    def test_witness_union_and_scope_provenance(self):
+        result = combine("same", [row("a", "witness", [37]), row("b", "witness", [53])])
+        self.assertEqual(result["witnesses"], [37, 53])
+        self.assertEqual([item["scope"] for item in result["evidence"]], ["same", "same"])

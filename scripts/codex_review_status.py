@@ -88,6 +88,14 @@ def classify_codex_review(comments: list[dict[str, Any]], head_sha: str) -> dict
     status = str(review.get("status") or "").lower()
     unresolved = review.get("has_unresolved_findings")
 
+    if unresolved is True:
+        return {
+            **base,
+            "status": "FINDINGS",
+            "reason": "unresolved-findings",
+            "reviewed_commit": review.get("commit_sha"),
+        }
+
     if status == "failed":
         return {
             **base,
@@ -101,14 +109,6 @@ def classify_codex_review(comments: list[dict[str, Any]], head_sha: str) -> dict
             **base,
             "status": "PENDING",
             "reason": "review-running" if status in {"running", "queued", "in_progress"} else "review-nonterminal",
-            "reviewed_commit": review.get("commit_sha"),
-        }
-
-    if unresolved is True:
-        return {
-            **base,
-            "status": "FINDINGS",
-            "reason": "unresolved-findings",
             "reviewed_commit": review.get("commit_sha"),
         }
 
