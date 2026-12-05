@@ -1,0 +1,384 @@
+{
+  "schema": "theseus.high-cfg-ssa.v0",
+  "capture": "3663766d-2169-44b9-baf2-1e9a658ad5f7",
+  "target_sha256": "ed5582219671df9dd4f7ca1321e635b05d8596908a258bff8e6f6fbf874c5c65",
+  "language": "x86:LE:64:default",
+  "compiler": "gcc",
+  "procedure": "00001000",
+  "coverage": "block-members",
+  "blocks": [
+    {
+      "id": 0,
+      "start": "00001000",
+      "edges": [
+        {
+          "out": 0,
+          "dst": 1,
+          "in": 0
+        }
+      ],
+      "ops": [
+        {
+          "id": "00001000#128",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "const",
+              "offset": "0",
+              "size": 4
+            }
+          ],
+          "output": {
+            "space": "register",
+            "offset": "0",
+            "size": 4,
+            "def": "00001000#128"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "start": "00001004",
+      "edges": [
+        {
+          "out": 0,
+          "dst": 3,
+          "in": 0
+        },
+        {
+          "out": 1,
+          "dst": 2,
+          "in": 0
+        }
+      ],
+      "ops": [
+        {
+          "id": "00001004#130",
+          "code": "MULTIEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "register",
+              "offset": "38",
+              "size": 8,
+              "param": 0
+            },
+            {
+              "space": "register",
+              "offset": "38",
+              "size": 8,
+              "def": "00001008#133",
+              "param": 0
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "1000000d",
+            "size": 8,
+            "def": "00001004#130",
+            "param": 0
+          },
+          "preds": [
+            {
+              "pred": 0,
+              "out": 0,
+              "in": 0
+            },
+            {
+              "pred": 2,
+              "out": 0,
+              "in": 1
+            }
+          ]
+        },
+        {
+          "id": "00001004#131",
+          "code": "MULTIEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "register",
+              "offset": "30",
+              "size": 4,
+              "param": 1
+            },
+            {
+              "space": "register",
+              "offset": "30",
+              "size": 4,
+              "def": "0000100c#43",
+              "param": 1
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000015",
+            "size": 4,
+            "def": "00001004#131",
+            "param": 1
+          },
+          "preds": [
+            {
+              "pred": 0,
+              "out": 0,
+              "in": 0
+            },
+            {
+              "pred": 2,
+              "out": 0,
+              "in": 1
+            }
+          ]
+        },
+        {
+          "id": "00001004#132",
+          "code": "MULTIEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "register",
+              "offset": "0",
+              "size": 4,
+              "def": "00001000#128"
+            },
+            {
+              "space": "register",
+              "offset": "0",
+              "size": 4,
+              "def": "00001006#25"
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000019",
+            "size": 4,
+            "def": "00001004#132"
+          },
+          "preds": [
+            {
+              "pred": 0,
+              "out": 0,
+              "in": 0
+            },
+            {
+              "pred": 2,
+              "out": 0,
+              "in": 1
+            }
+          ]
+        },
+        {
+          "id": "00001002#14",
+          "code": "INT_NOTEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000015",
+              "size": 4,
+              "def": "00001004#131",
+              "param": 1
+            },
+            {
+              "space": "const",
+              "offset": "0",
+              "size": 4
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "1000000c",
+            "size": 1,
+            "def": "00001002#14"
+          }
+        },
+        {
+          "id": "00001004#19",
+          "code": "CBRANCH",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "ram",
+              "offset": "1010",
+              "size": 1
+            },
+            {
+              "space": "unique",
+              "offset": "1000000c",
+              "size": 1,
+              "def": "00001002#14"
+            }
+          ],
+          "true": 2,
+          "false": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": "00001006",
+      "edges": [
+        {
+          "out": 0,
+          "dst": 1,
+          "in": 1
+        }
+      ],
+      "ops": [
+        {
+          "id": "00001006#24",
+          "code": "LOAD",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "const",
+              "offset": "1b1",
+              "size": 4
+            },
+            {
+              "space": "unique",
+              "offset": "1000000d",
+              "size": 8,
+              "def": "00001004#130",
+              "param": 0
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "23c00",
+            "size": 4,
+            "def": "00001006#24"
+          }
+        },
+        {
+          "id": "00001006#25",
+          "code": "INT_ADD",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000019",
+              "size": 4,
+              "def": "00001004#132"
+            },
+            {
+              "space": "unique",
+              "offset": "23c00",
+              "size": 4,
+              "def": "00001006#24"
+            }
+          ],
+          "output": {
+            "space": "register",
+            "offset": "0",
+            "size": 4,
+            "def": "00001006#25"
+          }
+        },
+        {
+          "id": "00001008#133",
+          "code": "PTRADD",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "1000000d",
+              "size": 8,
+              "def": "00001004#130",
+              "param": 0
+            },
+            {
+              "space": "const",
+              "offset": "1",
+              "size": 8
+            },
+            {
+              "space": "const",
+              "offset": "4",
+              "size": 8
+            }
+          ],
+          "output": {
+            "space": "register",
+            "offset": "38",
+            "size": 8,
+            "def": "00001008#133",
+            "param": 0
+          }
+        },
+        {
+          "id": "0000100c#43",
+          "code": "INT_ADD",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000015",
+              "size": 4,
+              "def": "00001004#131",
+              "param": 1
+            },
+            {
+              "space": "const",
+              "offset": "ffffffff",
+              "size": 4
+            }
+          ],
+          "output": {
+            "space": "register",
+            "offset": "30",
+            "size": 4,
+            "def": "0000100c#43",
+            "param": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": "00001010",
+      "edges": [],
+      "ops": [
+        {
+          "id": "00001010#127",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000019",
+              "size": 4,
+              "def": "00001004#132"
+            }
+          ],
+          "output": {
+            "space": "register",
+            "offset": "0",
+            "size": 4,
+            "def": "00001010#127"
+          }
+        },
+        {
+          "id": "00001010#55",
+          "code": "RETURN",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "const",
+              "offset": "0",
+              "size": 8
+            },
+            {
+              "space": "register",
+              "offset": "0",
+              "size": 4,
+              "def": "00001010#127"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

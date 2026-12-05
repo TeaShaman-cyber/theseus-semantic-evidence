@@ -1,0 +1,250 @@
+{
+  "schema": "theseus.high-cfg-ssa.v0",
+  "capture": "af1acbd4-7ebd-4620-8887-d04f1cb91e9c",
+  "target_sha256": "53e211d4c5f855bc07eb04071989ce53aed6ac94139690008d0069abdf63b8dd",
+  "language": "x86:LE:64:default",
+  "compiler": "gcc",
+  "procedure": "00001000",
+  "coverage": "block-members",
+  "blocks": [
+    {
+      "id": 0,
+      "start": "00001000",
+      "edges": [
+        {
+          "out": 0,
+          "dst": 2,
+          "in": 1
+        },
+        {
+          "out": 1,
+          "dst": 1,
+          "in": 0
+        }
+      ],
+      "ops": [
+        {
+          "id": "00001000#4",
+          "code": "INT_NOTEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "register",
+              "offset": "10",
+              "size": 4,
+              "param": 2
+            },
+            {
+              "space": "const",
+              "offset": "0",
+              "size": 4
+            }
+          ],
+          "output": {
+            "space": "register",
+            "offset": "206",
+            "size": 1,
+            "def": "00001000#4"
+          }
+        },
+        {
+          "id": "00001002#9",
+          "code": "CBRANCH",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "ram",
+              "offset": "100a",
+              "size": 1
+            },
+            {
+              "space": "register",
+              "offset": "206",
+              "size": 1,
+              "def": "00001000#4"
+            }
+          ],
+          "true": 1,
+          "false": 2
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "start": "00001004",
+      "edges": [
+        {
+          "out": 0,
+          "dst": 2,
+          "in": 0
+        }
+      ],
+      "ops": [
+        {
+          "id": "00001004#10",
+          "code": "INT_ADD",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "register",
+              "offset": "38",
+              "size": 8,
+              "param": 0
+            },
+            {
+              "space": "const",
+              "offset": "4",
+              "size": 8
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "10000000",
+            "size": 8,
+            "def": "00001004#10"
+          }
+        },
+        {
+          "id": "00001004#28",
+          "code": "CAST",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "10000000",
+              "size": 8,
+              "def": "00001004#10"
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "8e00",
+            "size": 8,
+            "def": "00001004#28",
+            "param": 1
+          }
+        },
+        {
+          "id": "00001008#12",
+          "code": "BRANCH",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "ram",
+              "offset": "100d",
+              "size": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": "0000100d",
+      "edges": [],
+      "ops": [
+        {
+          "id": "0000100d#25",
+          "code": "MULTIEQUAL",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "8e00",
+              "size": 8,
+              "def": "00001004#28",
+              "param": 1
+            },
+            {
+              "space": "register",
+              "offset": "30",
+              "size": 8,
+              "param": 1
+            }
+          ],
+          "output": {
+            "space": "register",
+            "offset": "8",
+            "size": 8,
+            "def": "0000100d#25",
+            "param": 1
+          },
+          "preds": [
+            {
+              "pred": 1,
+              "out": 0,
+              "in": 0
+            },
+            {
+              "pred": 0,
+              "out": 0,
+              "in": 1
+            }
+          ]
+        },
+        {
+          "id": "0000100d#13",
+          "code": "LOAD",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "const",
+              "offset": "1b1",
+              "size": 4
+            },
+            {
+              "space": "register",
+              "offset": "8",
+              "size": 8,
+              "def": "0000100d#25",
+              "param": 1
+            }
+          ],
+          "output": {
+            "space": "unique",
+            "offset": "23c00",
+            "size": 4,
+            "def": "0000100d#13"
+          }
+        },
+        {
+          "id": "0000100d#27",
+          "code": "COPY",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "unique",
+              "offset": "23c00",
+              "size": 4,
+              "def": "0000100d#13"
+            }
+          ],
+          "output": {
+            "space": "register",
+            "offset": "0",
+            "size": 4,
+            "def": "0000100d#27"
+          }
+        },
+        {
+          "id": "0000100f#18",
+          "code": "RETURN",
+          "dead": true,
+          "inputs": [
+            {
+              "space": "const",
+              "offset": "0",
+              "size": 8
+            },
+            {
+              "space": "register",
+              "offset": "0",
+              "size": 4,
+              "def": "0000100d#27"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -14,8 +14,8 @@ strict = true
 
 [tool.mutmut]
 source_paths = ["src/theseus_semantic_evidence"]
-only_mutate = ["src/theseus_semantic_evidence/fusion.py", "src/theseus_semantic_evidence/access.py"]
-pytest_add_cli_args_test_selection = ["tests/test_fusion.py", "tests/test_access.py"]
+only_mutate = ["src/theseus_semantic_evidence/fusion.py", "src/theseus_semantic_evidence/access.py", "src/theseus_semantic_evidence/cfg.py"]
+pytest_add_cli_args_test_selection = ["tests/test_fusion.py", "tests/test_access.py", "tests/test_cfg.py"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

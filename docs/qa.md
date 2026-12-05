@@ -50,3 +50,17 @@ remain separate from the sorted distinct projection; they are not physical bus
 transactions. The archived synthetic replay checks 21 aggregate cases and one
 explicit empty-run control; it does not rerun providers. Mutation v2 records both
 source files and test selection from the exact committed mutmut configuration.
+
+### Atomic CFG/SSA capture (#5)
+
+The v0 importer verifies the original bytes against a separately trusted
+manifest, then checks the target/capture/language/compiler/procedure identity
+and selected graph invariants: block and operation identity, dense incoming
+and outgoing slots, phi predecessor correspondence and arity, explicit
+two-way guard destinations, terminator position, operation ordering and
+def-use storage identity. It preserves unknown definitions, raw operation
+order and dead flags. This narrow importer is not a full schema checker,
+dominance verifier or decompiler correctness proof; unresolved or unsupported
+operations remain evidence, not execution authority. No interpreter or
+provider runtime added yet. Mutation scope includes cfg.py and test_cfg.py;
+property tests exercise byte integrity and broken slot identities.
