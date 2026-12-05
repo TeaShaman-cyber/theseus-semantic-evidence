@@ -22,7 +22,7 @@ def _natural(value: object) -> bool:
 
 def _sequence(value: object) -> list[Any]:
     if not isinstance(value, list):
-        raise TypeError("malformed capture")
+        raise TypeError
     return value
 
 
@@ -109,11 +109,11 @@ def _control(block: dict[str, Any], incoming: list[tuple[int, int, int]]) -> Non
     edges = _sequence(block["edges"])
     if len(edges) > 1:
         _require(bool(ops) and ops[-1]["code"] == "CBRANCH", "unsupported multiway")
-    seen_nonphi = False
+    previous_code = "MULTIEQUAL"
     for op in ops:
         code = op["code"]
         if code == "MULTIEQUAL":
-            _require(not seen_nonphi, "phi order")
+            _require(previous_code == "MULTIEQUAL", "phi order")
             predecessors = [(v["in"], v["pred"], v["out"]) for v in _sequence(op["preds"])]
             _require(
                 all(_natural(v) for pred in predecessors for v in pred)
@@ -121,8 +121,7 @@ def _control(block: dict[str, Any], incoming: list[tuple[int, int, int]]) -> Non
                 and len(predecessors) == len(op["inputs"]),
                 "phi edges",
             )
-        else:
-            seen_nonphi = True
+        previous_code = code
         if code == "CBRANCH":
             destinations = [e["dst"] for e in edges]
             _require(
