@@ -84,7 +84,8 @@ def _operand(value: dict[str, Any], nodes: dict[str, Any]) -> None:
         definition = nodes.get(value["def"], {}).get("output")
         _require(
             definition is not None
-            and all(definition[k] == value[k] for k in ("space", "offset", "size")),
+            and all(definition[k] == value[k] for k in ("space", "size"))
+            and int(definition["offset"], 16) == int(value["offset"], 16),
             "definition mismatch",
         )
 
@@ -133,6 +134,8 @@ def _control(block: dict[str, Any], incoming: list[tuple[int, int, int]]) -> Non
                 "guard edges",
             )
             _require(op is ops[-1] and len(op["inputs"]) == 2, "guard position")
+        if code == "BRANCH":
+            _require(op is ops[-1], "branch position")
         if code == "RETURN":
             _require(op is ops[-1] and not edges, "return edges")
 

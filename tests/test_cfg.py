@@ -198,3 +198,25 @@ class CaptureTests(unittest.TestCase):
             edges[1].update(dst=edges[0]["dst"], **{"in": 1})
 
         self.reject(change, "guard edges")
+
+    def test_unconditional_branch_must_terminate_block(self):
+        raw, record = load("join")
+        packet = json.loads(raw)
+        ops = packet["blocks"][1]["ops"]
+        self.assertEqual(ops[-1]["code"], "BRANCH")
+        ops.insert(0, ops.pop())
+        changed = json.dumps(packet).encode()
+        with self.assertRaisesRegex(ValueError, "^branch position$"):
+            verify_capture(changed, {**record, "sha256": hashlib.sha256(changed).hexdigest()})
+
+    def test_equivalent_storage_offset_spellings(self):
+        raw, record = load()
+        packet = json.loads(raw)
+        use = packet["blocks"][1]["ops"][0]["inputs"][1]
+        self.assertIn("def", use)
+        use["offset"] = "0" + use["offset"]
+        changed = json.dumps(packet).encode()
+        self.assertEqual(
+            verify_capture(changed, {**record, "sha256": hashlib.sha256(changed).hexdigest()}),
+            packet,
+        )
