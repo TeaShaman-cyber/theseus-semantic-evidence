@@ -268,16 +268,16 @@ class EvaluatorTests(unittest.TestCase):
         r = evaluate(raw, record, seeds, memory, spaces=spaces, limit=8)
         self.assertEqual(r.scope.packet_sha256, hashlib.sha256(raw).hexdigest())
         self.assertEqual(r.scope.identity, tuple(sorted(record["identity"].items())))
-        self.assertEqual(r.scope.seeds, ("[0,8192]", "[1,1]"))
-        self.assertEqual(r.scope.memory, ('[["ram",8192,4],7]',))
-        self.assertEqual(r.scope.spaces, ('[433,"ram"]',))
+        self.assertEqual(r.scope.seeds, ("[0, 8192]", "[1, 1]"))
+        self.assertEqual(r.scope.memory, ('[["ram", 8192, 4], 7]',))
+        self.assertEqual(r.scope.spaces, ('[433, "ram"]',))
         self.assertEqual(r.scope.limit, 8)
         seeds[1] = 2
         memory["ram", 0x2000, 4] = 99
         spaces[0x1B1] = "other"
-        self.assertEqual(r.scope.seeds, ("[0,8192]", "[1,1]"))
-        self.assertEqual(r.scope.memory, ('[["ram",8192,4],7]',))
-        self.assertEqual(r.scope.spaces, ('[433,"ram"]',))
+        self.assertEqual(r.scope.seeds, ("[0, 8192]", "[1, 1]"))
+        self.assertEqual(r.scope.memory, ('[["ram", 8192, 4], 7]',))
+        self.assertEqual(r.scope.spaces, ('[433, "ram"]',))
         with self.assertRaises(AttributeError):
             r.scope.limit = 9
 
@@ -314,3 +314,15 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(result.status, "BLOCK_LIMIT")
         self.assertEqual(result.scope.limit, 0)
         self.assertEqual(result.scope.seeds, ())
+
+    def test_nonfinite_values_have_no_json_scope(self):
+        for value in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                run("loop", {0: 0x2000, 1: value})
+
+    def test_scope_retains_scalar_type_even_when_result_is_unknown(self):
+        a = run("loop", {0: 0x2000, 1: True})
+        b = run("loop", {0: 0x2000, 1: 1.0})
+        self.assertEqual(a.status, "UNKNOWN_GUARD")
+        self.assertEqual(b.status, a.status)
+        self.assertNotEqual(a.scope, b.scope)

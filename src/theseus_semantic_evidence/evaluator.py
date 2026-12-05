@@ -39,9 +39,7 @@ class EvaluationScope:
 
 
 def _snapshot_rows(mapping: Mapping[Any, Any]) -> tuple[str, ...]:
-    return tuple(
-        sorted(json.dumps(item, separators=(",", ":"), allow_nan=False) for item in mapping.items())
-    )
+    return tuple(sorted(json.dumps(item, allow_nan=False) for item in mapping.items()))
 
 
 @dataclass
