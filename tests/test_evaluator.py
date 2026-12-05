@@ -248,7 +248,7 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual((r.status, r.reads), ("UNKNOWN_SPACE", []))
 
     def test_default_budget_is_exactly_32_blocks(self):
-        r = run("swap_mov", {0: 7, 1: 23, 2: 15})
+        r = evaluate(*capture("swap_mov"), {0: 7, 1: 23, 2: 15}, {}, spaces={})
         self.assertEqual((r.status, len(r.history), r.return_value), ("BLOCK_LIMIT", 32, None))
         r = run("swap_mov", {0: 7, 1: 23, 2: 15}, limit=33)
         self.assertEqual((r.status, len(r.history), r.return_value), ("RETURN", 33, 37))
