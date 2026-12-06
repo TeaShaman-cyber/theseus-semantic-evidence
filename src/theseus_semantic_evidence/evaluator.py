@@ -9,7 +9,7 @@ import json
 import math
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Literal
 
 from .cfg import verify_capture
 
@@ -61,6 +61,17 @@ class Evaluation:
     reads: list[Access]
     history: list[int]
     scope: EvaluationScope
+
+    @property
+    def path_outcome(self) -> Literal["RETURN_REACHED", "INCOMPLETE"]:
+        """Report CFG return reachability separately from value knowledge.
+
+        INCOMPLETE means this bounded evaluator stopped before a RETURN op.
+        It is not a target exception, an atomic rollback, or a hardware result.
+        """
+        if self.status in ("RETURN", "UNKNOWN_RETURN"):
+            return "RETURN_REACHED"
+        return "INCOMPLETE"
 
 
 def _bounded(value: object, size: int) -> int | None:

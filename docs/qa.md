@@ -78,6 +78,16 @@ unsupported operations or shapes and exhausted block budgets are explicit.
 The result is a candidate conditional on these inputs and the graph's valid
 SSA semantics, not an observed hardware effect. Memory reads are logical
 accesses, not physical transactions. No external runtime execution in core QA.
+
+Each result exposes path_outcome independently of status: RETURN_REACHED
+means the bounded path reached a RETURN operation, including UNKNOWN_RETURN
+when the return value is unavailable; INCOMPLETE means the evaluator stopped
+before reaching RETURN. The detailed status remains the value-knowledge or
+stop-reason channel. history and reads on an incomplete result describe only
+the evaluated prefix and remain evidence of that prefix, not a completed path.
+The evaluator currently models no writes, trap delivery, handler entry,
+rollback, or other side effects. INCOMPLETE is an evaluator boundary, not
+evidence that the target raised an exception or reverted state.
 Mutation scope includes evaluator.py/test_evaluator.py and all earlier modules.
 
 Each evaluation result, including an incomplete or unknown result, carries
