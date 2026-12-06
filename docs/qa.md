@@ -14,6 +14,7 @@ Bootstrap: #1; research: Theseus Research #153. Reuse shared project-family QA r
 | Workflow security | shared reusable workflow-security workflow | digest-pinned actionlint and zizmor, no broad permissions |
 | CodeQL | GitHub default setup | Python/actions; observe actual result, not config alone |
 | CodeRabbit | versioned v3 files, #150 recipe | advisory; warning custom check; no auto approvals, no paid overages; actual app access and exact-head review must be separately observed |
+| Greptile | repository-scoped advisory trial, #1 | require an observed review run for the exact PR head before claiming reviewer availability; disposition findings; no new mandatory gate, paid overages or substitute for deterministic QA |
 | Codex | risk-based review workflow, exact-head CLI | base-owned path classifier, bounded wait, clean exact-head receipt; findings require disposition; alternative only under existing trusted owner receipt contract when provider unavailable/timed out, never to bypass findings |
 
 Bootstrap review: the base branch does not yet contain the review workflow or helpers. Do not count that as a successful review. Before merging this first PR inspect exact-head Codex/CI receipts natively and use normal acceptance rules. Subsequent protected changes include source, tests, QA/config and review infrastructure. Reviewer availability is distinct from deterministic QA and promotion authority.
@@ -86,3 +87,13 @@ the block budget. Evaluation uses the same copied mappings. Snapshot rows
 are sorted independently of insertion order and preserve JSON scalar types.
 Inputs must be JSON-serializable finite scalar values in the declared mapping
 schema. Scope equality is not a proof of semantic equivalence.
+
+### Greptile trial acceptance (#1)
+
+Repository enrollment, enabled settings, and queued GitHub check suites are not
+completed reviews. For an ordinary open PR, observe the Greptile run and its
+reviewed commit, retrieve its findings or explicit clean result, and compare
+with GitHub comments/checks and independent QA. Record unavailable, skipped,
+failed, pending and completed states separately. An absent review is not clean.
+Keep the repository-specific provenance, CFG/SSA and QA-evidence rules advisory;
+no reviewer changes promotion authority or permits paid overages.
