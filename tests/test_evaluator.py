@@ -85,6 +85,34 @@ class EvaluatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "^capture digest$"):
             evaluate(raw + b" ", record, {}, {}, spaces=SPACES)
 
+    def test_path_outcome_separates_return_reachability_from_value_knowledge(self):
+        known = run("loop", {0: 0x2000, 1: 0})
+        unknown = run("loop", {0: 0x2000, 1: 1}, {})
+        stopped = run("loop", {0: 0x2000, 1: 1}, limit=1)
+
+        self.assertEqual((known.status, known.path_outcome), ("RETURN", "RETURN_REACHED"))
+        self.assertEqual(
+            (unknown.status, unknown.path_outcome), ("UNKNOWN_RETURN", "RETURN_REACHED")
+        )
+        self.assertEqual((stopped.status, stopped.path_outcome), ("BLOCK_LIMIT", "INCOMPLETE"))
+
+    def test_incomplete_result_preserves_prefix_reads_before_unsupported_operation(self):
+        raw, record = capture("loop")
+        packet = json.loads(raw)
+        packet["blocks"][2]["ops"][1]["code"] = "TRAP"
+        payload = json.dumps(packet).encode()
+        result = evaluate(
+            payload,
+            {**record, "sha256": hashlib.sha256(payload).hexdigest()},
+            {0: 0x2000, 1: 1},
+            MEMORY,
+            spaces=SPACES,
+        )
+
+        self.assertEqual((result.status, result.path_outcome), ("UNSUPPORTED_OP", "INCOMPLETE"))
+        self.assertEqual(result.history, [0, 1, 2])
+        self.assertEqual(result.reads, [("ram", "READ", 0x2000, 4)])
+
     def test_unsupported_operation_with_unknown_argument(self):
         raw, record = capture("swap")
         p = json.loads(raw)
