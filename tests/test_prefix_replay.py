@@ -11,6 +11,7 @@ from test_memory_path import (
     const,
     diamond,
     edge,
+    guard,
     op,
     param,
     swap_loop,
@@ -191,3 +192,42 @@ class PrefixTests(unittest.TestCase):
         r, n = self.compare(bs, ((99, (4, 5)), (0, (1, 2))), 8)
         self.assertEqual(n, 2)
         self.assertEqual([x.return_value for x in r.cases], [1, 2, 1, 2])
+
+    def test_truncated_case_cap_does_not_admit_unreachable_reuse(self):
+        r, n = self.compare(
+            diamond(), ((0, (1, 0, 256, 257, 2)),), 1, budget=PartitionBudget(cases=4)
+        )
+        self.assertEqual(n, 7)
+        self.assertEqual(r.unvisited, 1)
+
+    def test_expiry_uses_last_permitted_repeat_not_full_domain(self):
+        r, n = self.compare(
+            diamond(), ((0, (1, 2, 0, 256, 257, 3)),), 1, budget=PartitionBudget(cases=5)
+        )
+        self.assertEqual(n, 9)
+        self.assertEqual(r.unvisited, 1)
+
+    def test_bounded_last_rank_against_explicit_product(self):
+        from itertools import product
+
+        from theseus_semantic_evidence.memory_prefix import _last_rank_within
+
+        # All nonempty subsets of each small coordinate, with noncontiguous digits.
+        domains = ((0,), (1,), (2,), (0, 1), (0, 2), (1, 2), (0, 1, 2))
+        for words in product(domains, repeat=3):
+            ranks = [9 * a + 3 * b + c for a, b, c in product(*words)]
+            for cap in range(1, 29):
+                expected = max((x for x in ranks if x < cap), default=-1)
+                self.assertEqual(_last_rank_within(words, (9, 3, 1), cap), expected)
+
+    def test_truncated_product_respects_prior_exact_observation(self):
+        # A first block observes an exact value; later guard classification
+        # must not broaden that restriction at the cap boundary.
+        bs = [
+            block(0, [op("save", "COPY", [param(0)], var("save", 1))], [edge(0, 1, 0)]),
+            block(1, [guard("g", param(0), 2, 3)], [edge(0, 3, 0), edge(1, 2, 0)]),
+            block(2, [op("r2", "RETURN", [const(0), var("save", 1)])]),
+            block(3, [op("r3", "RETURN", [const(0), const(0)])]),
+        ]
+        for cap in (3, 4, 5, 6):
+            self.compare(bs, ((99, (0, 1)), (0, (1, 0, 2))), 8, budget=PartitionBudget(cases=cap))

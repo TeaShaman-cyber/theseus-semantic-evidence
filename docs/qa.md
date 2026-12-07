@@ -293,8 +293,12 @@ this evaluator. Exact values remain exact whenever observed as data.
 prefix_nodes (default 4096) limits retained cache entries, not all allocated
 nodes or bytes. The local expiry heap uses the last potentially matching
 Cartesian rank, computed from compatible coordinate maxima. Entries with
-no possible later use are not admitted; expired entries are removed before
-the next assignment. Descendant expiry cannot exceed ancestor expiry.
+no later compatible rank within the case cap are not admitted; expired
+entries are removed before the next assignment. When the unrestricted
+last rank crosses the case cap, recover prefix constraints and compute
+the greatest compatible mixed-radix rank below the cap without enumerating
+the Cartesian product. Effective operation and block budgets may still
+prevent a potential reuse. Descendant expiry cannot exceed ancestor expiry.
 Uncached parents have no reusable identity; their descendants are not
 retained. Parent links are one-way, without parent-child reference cycles.
 The case order, effective limits, logical charges and unvisited count are

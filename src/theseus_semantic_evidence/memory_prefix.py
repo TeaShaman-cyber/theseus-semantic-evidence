@@ -1,6 +1,7 @@
 """Invocation-local prefix replay with bounded retention and ordered expiry."""
 
-from collections.abc import Mapping
+from bisect import bisect_left
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from heapq import heappop, heappush
 from typing import Any
@@ -55,6 +56,33 @@ def _coordinates(domains: Domains) -> dict[int, _Coordinate]:
         )
         stride *= len(values)
     return result
+
+
+def _last_rank_within(
+    choices: tuple[Sequence[int], ...],
+    strides: tuple[int, ...],
+    case_cap: int,
+) -> int:
+    """Greatest compatible rank below case_cap (or -1 when none exists).
+
+    Choices are ordered nonempty sets of valid mixed-radix digits. At each
+    coordinate, a smaller digit allows the maximal suffix. A matching digit
+    instead continues the search under the remaining upper bound.
+    """
+    suffix = sum(xs[-1] * stride for xs, stride in zip(choices, strides, strict=True))
+    prefix = 0
+    remainder = case_cap - 1
+    best = -1
+    for xs, stride in zip(choices, strides, strict=True):
+        suffix -= xs[-1] * stride
+        digit, remainder = divmod(remainder, stride)
+        pos = bisect_left(xs, digit)
+        if pos:
+            best = prefix + xs[pos - 1] * stride + suffix
+        if pos == len(xs) or xs[pos] != digit:
+            return best
+        prefix += digit * stride
+    return prefix
 
 
 @dataclass(frozen=True, eq=False)
@@ -163,6 +191,28 @@ class _PrefixCache:
         latest = sum(maxima[c.index] * c.stride for c in self.coordinates.values())
         return tuple(maxima), latest
 
+    def _bounded_latest(self, node: _Node, seeds: Mapping[int, int]) -> int:
+        # Only needed when the full-domain bound crosses the case cap.
+        # Recover constraints from the actual prefix, including this block.
+        kinds: dict[int, bool] = {}
+        cursor: _Node | None = node
+        while cursor is not None:
+            for k, guard in self.kinds[cursor.bid]:
+                kinds[k] = kinds.get(k, True) and guard
+            cursor = cursor.parent
+        choices: list[Sequence[int]] = []
+        strides: list[int] = []
+        for k, c in reversed(self.coordinates.items()):
+            strides.append(c.stride)
+            if k not in kinds:
+                choices.append(range(len(c.exact)))
+            elif kinds[k]:
+                cls = _guard_class(seeds[k])
+                choices.append(tuple(i for v, i in c.exact.items() if _guard_class(v) == cls))
+            else:
+                choices.append((c.exact[seeds[k]],))
+        return _last_rank_within(tuple(choices), tuple(strides), self.case_cap)
+
     def _key(self, node: _Node, scope: MemoryScope, seeds: Mapping[int, int]) -> Key:
         # Only called for retained parents, including the root.
         assert node.token is not None
@@ -186,6 +236,8 @@ class _PrefixCache:
         maxima, token = node.maxima, None
         if key is not None and len(self.entries) < self.cap and rank + 1 < self.case_cap:
             maxima, latest = self._refine(node, seeds)
+            if latest >= self.case_cap:
+                latest = self._bounded_latest(node, seeds)
             if latest > rank:
                 self.serial += 1
                 token = self.serial
