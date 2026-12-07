@@ -164,7 +164,8 @@ pointer normalization, unbounded alias modeling or exception delivery.
 
 The separate evaluate_memory entry point accepts verified single-block v0
 captures and immutable ByteMemory ordinary-RAM snapshots. It admits scalar
-COPY, LOAD, STORE and two-operand RETURN only. LOAD/STORE space ID is an
+COPY, CAST, INT_EQUAL, INT_NOTEQUAL, INT_LESS, INT_ADD, INT_MULT, INT_ZEXT,
+PTRADD, LOAD, STORE and two-operand RETURN. LOAD/STORE space ID is an
 explicit four-byte constant; the caller qualifies the mapping and geometry.
 Pointers are word offsets, normalized once. Direct RAM varnodes, dead ops,
 forward definitions and unsupported shapes/control flow stop explicitly.
@@ -209,10 +210,30 @@ may lead to a block not yet entered when the visit limit is reached.
 Dispatch counts include admitted phi groups and attempted ordinary ops,
 not a rejected phi group. Memory and logical events retain the executed
 prefix. Unknown guard stops without selecting an edge or joining paths.
-Block limit bounds even empty-block cycles. No arithmetic extension,
+Block limit bounds even empty-block cycles. No
 unknown-guard forking, direct RAM SSA effects, memory phi, machine
 execution or new authority. The separate Lean PhiSnapshot model proves
 eight snapshot/edge/budget properties, not Python equivalence.
+
+### Width-qualified scalar replay (Research #159)
+
+Both memory replay modes accept same-width CAST, equal-width unsigned
+INT_ADD/INT_MULT modulo the output bit width, INT_EQUAL/INT_NOTEQUAL/INT_LESS
+with equal input widths and one-byte Boolean result, and strictly widening
+INT_ZEXT. PTRADD is intentionally restricted to equal-width base, index,
+scale and result; scale is a positive literal without definition/parameter
+metadata. A known result outside the pointer width stops with
+POINTER_OVERFLOW rather than silently wrapping. Unknown operands propagate
+unknown after shape validation; no extra memory event is generated.
+Existing scope and SSA validation remain unchanged, including rejection of
+stack varnodes and conflicting definition/parameter metadata. No prototype
+inference, general pointer provenance, or physical access witness.
+Legacy evaluate is unchanged. Existing cache classification uses exact
+values for arithmetic inputs, tested against all replay modes.
+
+Research evidence: #159 comments 7496057609, 7496208735, 7496898672.
+Only the scalar subset is promoted here; provider-specific capture qualification
+and full corpus conditional coverage are not claims of this core increment.
 
 ### Finite seed partition pilot (Research #159)
 
