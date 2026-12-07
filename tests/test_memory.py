@@ -21,6 +21,7 @@ class MemoryTests(unittest.TestCase):
             changed.write("ram", 2, (0xBB,)).read("ram", 0, 4), (0x10, 0xAA, 0xBB, 0x40)
         )
         self.assertEqual(original.write("ram", 2, (0xBB,)).write("ram", 1, (0xAA, None)), changed)
+        self.assertEqual(self.memory().write("ram", 0, (None,)), self.memory())
 
     def test_endian_and_unknown(self):
         for endian, expected in (("little", (0x34, 0x12)), ("big", (0x12, 0x34))):
@@ -29,6 +30,7 @@ class MemoryTests(unittest.TestCase):
             self.assertEqual(m.read_int("word", 5, 2), 0x1234)
             self.assertIsNone(m.write("word", 6, (None,)).read_int("word", 5, 2))
             self.assertEqual(m.write_int("word", 5, 2, 0).read_int("word", 5, 2), 0)
+            self.assertEqual(m.write_int("word", 5, 2, 65535).read_int("word", 5, 2), 65535)
             self.assertEqual(m.write_int("word", 5, 2, None).read("word", 5, 2), (None, None))
 
     def test_alias_join(self):
@@ -54,7 +56,7 @@ class MemoryTests(unittest.TestCase):
             self.memory("big"),
             ByteMemory("fixture", "little", {"ram": RAM}, {}),
         ):
-            with self.assertRaisesRegex(ValueError, "scope"):
+            with self.assertRaisesRegex(ValueError, "^scope mismatch$"):
                 m.join(other)
         for space, address, width in (
             ("missing", 0, 1),
@@ -64,18 +66,18 @@ class MemoryTests(unittest.TestCase):
             ("ram", True, 1),
             ("ram", 0, True),
         ):
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "^address range$"):
                 m.read(space, address, width)
         self.assertEqual(m.write("word", 7, (255,)).read("word", 7, 1), (255,))
         for payload in ((), (256,), (-1,), (True,), (1.0,)):
             with self.assertRaises(ValueError):
                 m.write("ram", 0, payload)
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "^empty targets$"):
             m.may_write((), (1,))
         with self.assertRaises(ValueError):
             m.may_write((("ram", 0), ("ram", 8)), (1,))
         for value in (-1, 256, True, 1.0):
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "^integer value$"):
                 m.write_int("ram", 0, 1, value)
         with self.assertRaises(ValueError):
             m.write_int("ram", 7, 2, None)
@@ -91,16 +93,16 @@ class MemoryTests(unittest.TestCase):
             m.known[("ram", 0)] = 1
         with self.assertRaises(TypeError):
             m.spaces["ram"] = RAM
-        for scope, endian, geometry, cells in (
-            ("", "little", SPACES, {}),
-            (True, "little", SPACES, {}),
-            ("fixture", "middle", SPACES, {}),
-            ("fixture", "little", {"": RAM}, {}),
-            ("fixture", "little", {"ram": 8}, {}),
-            ("fixture", "little", SPACES, {("missing", 0): 0}),
-            ("fixture", "little", SPACES, {("ram", 8): 0}),
-            ("fixture", "little", SPACES, {("ram", 0): None}),
-            ("fixture", "little", SPACES, {("ram", 0): 256}),
+        for scope, endian, geometry, cells, error in (
+            ("", "little", SPACES, {}, "scope"),
+            (True, "little", SPACES, {}, "scope"),
+            ("fixture", "middle", SPACES, {}, "endian"),
+            ("fixture", "little", {"": RAM}, {}, "geometry"),
+            ("fixture", "little", {"ram": 8}, {}, "geometry"),
+            ("fixture", "little", SPACES, {("missing", 0): 0}, "address range"),
+            ("fixture", "little", SPACES, {("ram", 8): 0}, "address range"),
+            ("fixture", "little", SPACES, {("ram", 0): None}, "byte"),
+            ("fixture", "little", SPACES, {("ram", 0): 256}, "byte"),
         ):
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, f"^{error}$"):
                 ByteMemory(scope, endian, geometry, cells)
