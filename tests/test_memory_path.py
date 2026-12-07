@@ -298,3 +298,22 @@ class MemoryPathTests(unittest.TestCase):
         blocks[0]["ops"][0]["inputs"][1] = {"space": "ram", "offset": "4", "size": 1}
         result = self.run_path(blocks)
         self.assertEqual((result.status, result.edges), ("UNSUPPORTED_VARNODE", ()))
+
+    def test_intermediate_scalar_evidence_is_opt_in(self):
+        value = var("copy", 8)
+        blocks = [
+            block(
+                0,
+                [
+                    op("copy", "COPY", [const(42)], value),
+                    op("return", "RETURN", [const(0), const(7)]),
+                ],
+            )
+        ]
+        default = self.run_path(blocks, follow_cfg=False)
+        explicit = self.run_path(blocks)
+        self.assertEqual(default.values, ())
+        self.assertEqual(dict(explicit.values), {"copy": 42})
+        self.assertEqual(default.return_value, explicit.return_value)
+        stopped = self.run_path(blocks, follow_cfg=False, budget=MemoryBudget(operations=1))
+        self.assertEqual((stopped.status, stopped.values), ("OP_LIMIT", ()))

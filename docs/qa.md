@@ -204,7 +204,7 @@ On admitted block entry, previous same-block definitions are invalidated
 after phi reads, before executing ordinary operations. Nonselected
 definition availability is not required. The result retains immutable
 block-entry history, chosen edges (source, outgoing slot, destination,
-incoming slot), and the available scalar definition map. A chosen edge
+incoming slot), and the available scalar definition map (only with follow_cfg=True). A chosen edge
 may lead to a block not yet entered when the visit limit is reached.
 Dispatch counts include admitted phi groups and attempted ordinary ops,
 not a rejected phi group. Memory and logical events retain the executed

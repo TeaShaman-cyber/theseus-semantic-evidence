@@ -95,7 +95,7 @@ class _Replay:
             self.scope,
             tuple(self.history),
             tuple(self.edges),
-            tuple(sorted(self.values.items())),
+            tuple(sorted(self.values.items())) if self.scope.follow_cfg else (),
         )
 
     def effect(
