@@ -258,3 +258,33 @@ class MemoryEvaluatorTests(unittest.TestCase):
             self.assertEqual(
                 (r.status, r.dispatched, r.return_reached), ("UNSUPPORTED_SHAPE", 1, False)
             )
+
+    def test_validate_the_actual_assumption_snapshot(self):
+        from collections.abc import Mapping
+
+        class ChangingMapping(Mapping):
+            """Deterministic stand-in for a mapping changed between observations."""
+
+            def __init__(self, before, extra):
+                self.data = dict(before)
+                self.extra = extra
+
+            def __len__(self):
+                return len(self.data)
+
+            def items(self):
+                return tuple(self.data.items())
+
+            def __iter__(self):
+                self.data.update(self.extra)
+                return iter(self.data)
+
+            def __getitem__(self, key):
+                return self.data[key]
+
+        seeds = ChangingMapping({0: 0x1234, 1: 0xABCD}, {2: 0})
+        with self.assertRaisesRegex(ValueError, "^assumption limit$"):
+            self.run_ops(seeds=seeds, budget=MemoryBudget(assumptions=4))
+        spaces = ChangingMapping({1: "ram"}, {-1: "ram"})
+        with self.assertRaisesRegex(ValueError, "^space mapping$"):
+            self.run_ops(spaces=spaces)

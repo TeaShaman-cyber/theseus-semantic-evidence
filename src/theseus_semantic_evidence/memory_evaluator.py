@@ -149,8 +149,8 @@ def evaluate_memory(
     """
     if len(raw) > budget.capture_bytes:
         raise ValueError("capture limit")
-    _inputs(seeds, spaces, memory, budget)
     seeds, spaces = dict(seeds), dict(spaces)
+    _inputs(seeds, spaces, memory, budget)
     packet = verify_capture(raw, record)
     scope = MemoryScope(
         hashlib.sha256(raw).hexdigest(),
