@@ -108,6 +108,9 @@ class PartitionCacheProperties(unittest.TestCase):
         }
         baseline = evaluate_partition(*args, **kw)
         cached = evaluate_partition(*args, **kw, cache_replays=True)
+        auto = evaluate_partition(*args, **kw, cache_replays="auto")
+        self.assertEqual(auto, baseline)
+        self.assertEqual(auto.common_return, baseline.common_return)
         self.assertEqual(cached, baseline)
         self.assertEqual(cached.common_return, baseline.common_return)
         self.assertEqual(dict(initial.known), {})

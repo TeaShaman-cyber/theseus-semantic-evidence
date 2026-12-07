@@ -23,6 +23,7 @@ from theseus_semantic_evidence.memory_partition import (
     PartitionBudget,
     _guard_class,
     _replay_key,
+    _reuse_replay,
     evaluate_partition,
 )
 
@@ -278,3 +279,74 @@ class PartitionTests(unittest.TestCase):
         ):
             result = self.run_partition(((0, (0, 1)),))
             self.assertEqual(len(result.cases), 2)
+
+    def test_auto_admits_only_prefixes_with_possible_reuse(self):
+        domains = ((0, (0, 1, 2)), (99, (7,)))
+        # First repeat is at rank 2. Two cases cannot hit, three can.
+        for cap, calls, reuse in ((2, 2, 0), (3, 2, 3)):
+            with self.subTest(cap=cap):
+                budget = PartitionBudget(cases=cap)
+                expected = self.run_partition(domains, budget=budget)
+                with patch(
+                    "theseus_semantic_evidence.memory_partition._reuse_replay",
+                    wraps=_reuse_replay,
+                ) as cache:
+                    with patch(
+                        "theseus_semantic_evidence.memory_partition._replay_prepared",
+                        wraps=_replay_prepared,
+                    ) as replay:
+                        actual = self.run_partition(domains, budget=budget, cache="auto")
+                        self.assertEqual(replay.call_count, calls)
+                    self.assertEqual(cache.call_count, reuse)
+                self.assertEqual(actual, expected)
+
+    def test_auto_exact_domains_do_not_enter_cache(self):
+        blocks = diamond()
+        blocks[0]["ops"].insert(0, op("exposed", "COPY", [param(0)], var("exposed", 20)))
+        with patch(
+            "theseus_semantic_evidence.memory_partition._reuse_replay",
+            side_effect=AssertionError("injective key cannot hit"),
+        ):
+            actual = self.run_partition(((0, (0, 1, 2)),), blocks=blocks, cache="auto")
+        self.assertEqual(actual, self.run_partition(((0, (0, 1, 2)),), blocks=blocks))
+
+    def test_auto_mixed_radix_and_unused_coordinate(self):
+        for domains, cap, first in (
+            (((0, (0, 1, 2)), (1, (4, 5, 6))), 6, 6),
+            (((0, (0, 1, 2)), (1, (4, 5, 6))), 7, 6),
+            (((0, (0, 1)), (99, (4, 5))), 1, 1),
+            (((0, (0, 1)), (99, (4, 5))), 2, 1),
+        ):
+            blocks = diamond()
+            for i in (1, 2):
+                blocks[i]["ops"][0]["inputs"][2] = param(1, 2)
+            with self.subTest(domains=domains, cap=cap):
+                with patch(
+                    "theseus_semantic_evidence.memory_partition._reuse_replay",
+                    wraps=_reuse_replay,
+                ) as cache:
+                    actual = self.run_partition(
+                        domains, blocks=blocks, budget=PartitionBudget(cases=cap), cache="auto"
+                    )
+                    self.assertEqual(bool(cache.call_count), cap > first)
+                self.assertEqual(
+                    actual,
+                    self.run_partition(domains, blocks=blocks, budget=PartitionBudget(cases=cap)),
+                )
+
+    def test_auto_limits_do_not_create_false_hits(self):
+        for budget in (
+            PartitionBudget(operations=7),
+            PartitionBudget(blocks=4),
+            PartitionBudget(cases=0),
+        ):
+            domains = ((0, (1, 2)),)
+            self.assertEqual(
+                self.run_partition(domains, budget=budget, cache="auto"),
+                self.run_partition(domains, budget=budget),
+            )
+
+    def test_auto_rejects_other_strings(self):
+        for mode in ("on", "AUTO", ""):
+            with self.assertRaisesRegex(ValueError, "^cache mode$"):
+                self.run_partition((), cache=mode)

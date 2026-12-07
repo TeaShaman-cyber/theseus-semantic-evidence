@@ -262,3 +262,20 @@ ObservationKey.lean theorems establish an abstract observation-machine
 congruence, conditional on complete observation classification, not a
 machine-checked equivalence of the Python evaluator. Differential tests
 and independent benchmark controls qualify the implementation.
+
+### Opt-in automatic replay cache admission (Research #159)
+
+cache_replays="auto" reuses the already prepared CFG and validated finite
+domains. It checks whether the prefix admitted by the case limit can contain
+two equal projected keys. Scan coordinates from right to left, using the
+product of later domain lengths as the stride. Exact coordinates are already
+distinct; unused coordinates repeat after one stride if they contain multiple
+values. Guard-only coordinates are scanned up to the reachable prefix bound.
+If no possible repeated key exists, use ordinary exact replay without cache
+lookups. Effective operation and block budgets may prevent a predicted hit,
+but cannot create one. This is a conservative admission decision, not a
+guarantee of profitability or runtime improvement. The default False and
+explicit True modes remain unchanged. No repeated capture preparation,
+Cartesian-product preflight, or change in logical charges or returned
+evidence. CacheAdmission.lean states the conditional mathematical lemmas;
+the implementation is qualified by differential and finite oracle controls.
