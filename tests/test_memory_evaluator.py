@@ -288,3 +288,21 @@ class MemoryEvaluatorTests(unittest.TestCase):
         spaces = ChangingMapping({1: "ram"}, {-1: "ram"})
         with self.assertRaisesRegex(ValueError, "^space mapping$"):
             self.run_ops(spaces=spaces)
+
+    def test_oversized_assumptions_rejected_before_copy(self):
+        from collections.abc import Mapping
+
+        class Oversized(Mapping):
+            def __len__(self):
+                return 4097
+
+            def __iter__(self):
+                raise AssertionError("oversized assumptions must not be copied")
+
+            def __getitem__(self, key):
+                raise KeyError(key)
+
+        with self.assertRaisesRegex(ValueError, "^assumption limit$"):
+            self.run_ops(seeds=Oversized())
+        with self.assertRaisesRegex(ValueError, "^assumption limit$"):
+            self.run_ops(spaces=Oversized())

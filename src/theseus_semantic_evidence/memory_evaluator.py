@@ -149,6 +149,8 @@ def evaluate_memory(
     """
     if len(raw) > budget.capture_bytes:
         raise ValueError("capture limit")
+    if len(seeds) + len(spaces) + len(memory.spaces) > budget.assumptions:
+        raise ValueError("assumption limit")
     seeds, spaces = dict(seeds), dict(spaces)
     _inputs(seeds, spaces, memory, budget)
     packet = verify_capture(raw, record)
