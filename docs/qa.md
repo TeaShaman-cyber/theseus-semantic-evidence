@@ -290,6 +290,9 @@ ordered events, block history and selected edges, with the original exact
 assignment scope. The prior trace does not influence block transitions in
 this evaluator. Exact values remain exact whenever observed as data.
 
+With zero retention or at most one admitted case, prefix mode uses direct
+replay without preparing the prefix cache.
+
 prefix_nodes (default 4096) limits retained cache entries, not all allocated
 nodes or bytes. The local expiry heap uses the last potentially matching
 Cartesian rank, computed from compatible coordinate maxima. Entries with

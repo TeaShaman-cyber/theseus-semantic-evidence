@@ -42,14 +42,19 @@ class PrefixTests(unittest.TestCase):
             "replay_budget": MemoryBudget() if replay is None else replay,
         }
         baseline = evaluate_partition(*args, **kw)
-        with patch(
-            "theseus_semantic_evidence.memory_prefix._execute_block", wraps=_execute_block
-        ) as call:
+        with (
+            patch(
+                "theseus_semantic_evidence.memory_prefix._execute_block", wraps=_execute_block
+            ) as call,
+            patch(
+                "theseus_semantic_evidence.memory_evaluator._execute_block", wraps=_execute_block
+            ) as direct,
+        ):
             actual = evaluate_partition(*args, **kw, cache_replays="prefix", prefix_nodes=cap)
         self.assertEqual(actual, baseline)
         self.assertEqual(actual.common_return, baseline.common_return)
         self.assertEqual(dict(initial.known), {("ram", 0): 23})
-        return actual, call.call_count
+        return actual, call.call_count + direct.call_count
 
     def test_expiry_reuses_capacity_for_later_groups(self):
         dom = ((0, (1, 2, 3)), (99, (4, 5, 6)))
@@ -281,3 +286,24 @@ class PrefixTests(unittest.TestCase):
             cache = _PrefixCache(packet, scope, domains, 8, 5)
             cache.replay(replace(scope, seeds=((0, 1), (99, 0))), 0)
             self.assertEqual({serial: expiry for expiry, serial, _ in cache.expiry}, expected)
+
+    def test_no_prefix_preparation_when_reuse_impossible(self):
+        for domains, cap, case_cap in (
+            (((0, (1, 2)),), 0, 16),
+            (((0, (1, 2)),), 8, 0),
+            (((0, (1, 2)),), 8, 1),
+            (((0, (1,)),), 8, 16),
+            ((), 8, 16),
+        ):
+            with (
+                self.subTest(domains=domains, cap=cap, case_cap=case_cap),
+                patch(
+                    "theseus_semantic_evidence.memory_partition._PrefixCache",
+                    side_effect=AssertionError("impossible reuse"),
+                ),
+                patch(
+                    "theseus_semantic_evidence.memory_partition._seed_kinds",
+                    side_effect=AssertionError("no whole-cache scan"),
+                ),
+            ):
+                self.compare(grouped(), domains, cap, budget=PartitionBudget(cases=case_cap))
