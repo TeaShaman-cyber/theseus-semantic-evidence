@@ -43,22 +43,45 @@ theorem refined_key_collision {K B : Type} (key : Nat → K)
   exact ⟨i, hi, congrArg Prod.fst he⟩
 
 -- A witness varying one coordinate gives a collision at its weighted rank.
--- These hypotheses are satisfied by the all-zero other digits in a
--- nonempty Cartesian product; the concrete arithmetic is checked separately.
+-- Require embedding identities only for that selected pair of valid digits.
 theorem embedded_repeat {K : Type} (key : Nat → Nat → K)
     (project : Nat → Nat → K) (stride : Nat → Nat)
-    (atDigit : ∀ d i, key (i * stride d) d = project d i)
-    (other : ∀ d e i j, e ≠ d → key (i * stride d) e = key (j * stride d) e)
     (d i j : Nat) (hstride : 0 < stride d) (hlt : i < j)
-    (hrep : project d i = project d j) :
+    (hrep : project d i = project d j)
+    (atI : key (i * stride d) d = project d i)
+    (atJ : key (j * stride d) d = project d j)
+    (other : ∀ e, e ≠ d → key (i * stride d) e = key (j * stride d) e) :
     CollidesAt key (j * stride d) := by
   refine ⟨i * stride d, Nat.mul_lt_mul_of_pos_right hlt hstride, ?_⟩
   funext e
   by_cases h : e = d
   · subst e
-    rw [atDigit, atDigit, hrep]
-  · exact other d e i j h
+    rw [atI, atJ, hrep]
+  · exact other e h
 
+-- Domains (0,1,2) and (4,5), first coordinate guard-class projected.
+def exampleKey (rank coord : Nat) : Nat :=
+  if coord = 0 then (if rank / 2 = 0 then 0 else 1)
+  else if coord = 1 then 4 + rank % 2 else 0
+
+def exampleProject (coord digit : Nat) : Nat :=
+  if coord = 0 then (if digit = 0 then 0 else 1)
+  else if coord = 1 then 4 + digit else 0
+
+theorem concrete_repeat : CollidesAt exampleKey 4 := by
+  apply embedded_repeat exampleKey exampleProject (fun d => if d = 0 then 2 else 1) 0 1 2
+  · decide
+  · decide
+  · decide
+  · decide
+  · decide
+  · intro e he
+    by_cases h : e = 1
+    · subst e
+      decide
+    · simp [exampleKey, he, h]
+
+#print axioms concrete_repeat
 #print axioms collision_lower_bound
 #print axioms prefix_no_collision
 #print axioms refined_key_collision
