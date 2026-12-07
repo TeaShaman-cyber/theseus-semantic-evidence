@@ -107,25 +107,35 @@ class PartitionTests(unittest.TestCase):
         self.assertEqual((len(r.cases), r.unvisited, r.common_return), (1, 0, 0))
 
     def test_invalid_domains_and_limits(self):
-        for d in (
-            [(0, (1,))],
-            ((0, [1]),),
-            ((0, ()),),
-            ((0, (1, 1)),),
-            ((0, (1,)), (0, (2,))),
-            ((True, (1,)),),
-            ((-1, (1,)),),
-            ((2**64, (1,)),),
-            ((0, (True,)),),
-            ((0, (-1,)),),
-            ((0, (2**64,)),),
+        for d, error in (
+            ([(0, (1,))], "domain tuple"),
+            (([0, (1,)],), "domain row"),
+            (((0,),), "domain row"),
+            (((0, [1]),), "domain values"),
+            (((0, ()),), "domain values"),
+            (((0, (1, 1)),), "domain duplicate"),
+            (((0, (1,)), (0, (2,))), "domain parameter"),
+            (((True, (1,)),), "domain parameter"),
+            (((-1, (1,)),), "domain parameter"),
+            (((2**64, (1,)),), "domain parameter"),
+            (((0, (True,)),), "domain value"),
+            (((0, (-1,)),), "domain value"),
+            (((0, (2**64,)),), "domain value"),
         ):
-            with self.subTest(d=d), self.assertRaisesRegex(ValueError, "domain"):
+            with self.subTest(d=d), self.assertRaisesRegex(ValueError, f"^{error}$"):
                 self.run_partition(d)
-        with self.assertRaisesRegex(ValueError, "domain"):
+        with self.assertRaisesRegex(ValueError, "^domain parameter$"):
             self.run_partition(((0, (1,)),), seeds={0: 1})
-        with self.assertRaisesRegex(ValueError, "assumption limit"):
+        with self.assertRaisesRegex(ValueError, "^assumption limit$"):
             self.run_partition(((0, (1, 2)),), replay=MemoryBudget(assumptions=4))
         for kw in ({"cases": -1}, {"operations": True}, {"blocks": -1}):
-            with self.assertRaisesRegex(ValueError, "partition budget"):
+            with self.assertRaisesRegex(ValueError, "^partition budget$"):
                 PartitionBudget(**kw)
+
+    def test_exact_assumption_limit_and_uint64_endpoints(self):
+        ret = [block(0, [op("r", "RETURN", [const(0), param(2**64 - 1, 8)])])]
+        r = self.run_partition(
+            ((2**64 - 1, (2**64 - 1,)),), ret, replay=MemoryBudget(assumptions=4)
+        )
+        self.assertEqual(r.common_return, 2**64 - 1)
+        self.assertEqual(r.cases[0].scope.seeds, ((2**64 - 1, 2**64 - 1),))
