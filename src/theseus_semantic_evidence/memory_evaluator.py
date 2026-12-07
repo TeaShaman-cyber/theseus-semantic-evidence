@@ -298,6 +298,19 @@ def evaluate_memory(
     Address validity and work limits are separate. All events are logical
     candidates; an incomplete result retains the evaluated prefix.
     """
+    packet, scope = _prepare_memory(raw, record, seeds, memory, spaces, budget, follow_cfg)
+    return _replay_prepared(packet, scope)
+
+
+def _prepare_memory(
+    raw: bytes,
+    record: dict[str, Any],
+    seeds: Mapping[int, int],
+    memory: ByteMemory,
+    spaces: Mapping[int, str],
+    budget: MemoryBudget,
+    follow_cfg: bool,
+) -> tuple[dict[str, Any], MemoryScope]:
     if type(follow_cfg) is not bool:
         raise ValueError("CFG mode")
     if len(raw) > budget.capture_bytes:
@@ -321,6 +334,12 @@ def evaluate_memory(
         budget,
         follow_cfg,
     )
+    return packet, scope
+
+
+def _replay_prepared(packet: dict[str, Any], scope: MemoryScope) -> MemoryEvaluation:
+    memory, budget, follow_cfg = scope.initial, scope.budget, scope.follow_cfg
+    seeds, spaces = dict(scope.seeds), dict(scope.spaces)
     state = _Replay(memory, {}, [], scope)
     blocks = {b["id"]: b for b in packet["blocks"]}
     if not follow_cfg and (len(blocks) != 1 or blocks[0]["edges"]):

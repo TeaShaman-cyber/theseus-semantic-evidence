@@ -1,0 +1,141 @@
+"""Finite conditional replay, with explicit domain and unresolved cases."""
+
+import unittest
+
+from test_memory_path import RAM, block, capture, const, diamond, edge, guard, op, param
+
+from theseus_semantic_evidence.memory import ByteMemory
+from theseus_semantic_evidence.memory_evaluator import MemoryBudget
+from theseus_semantic_evidence.memory_partition import PartitionBudget, evaluate_partition
+
+
+class PartitionTests(unittest.TestCase):
+    def run_partition(self, domains, blocks=None, seeds=None, budget=None, replay=None):
+        return evaluate_partition(
+            *capture(diamond() if blocks is None else blocks),
+            {} if seeds is None else seeds,
+            ByteMemory("fixture", "big", {"ram": RAM}, {}),
+            spaces={1: "ram"},
+            domains=domains,
+            budget=PartitionBudget() if budget is None else budget,
+            replay_budget=MemoryBudget() if replay is None else replay,
+        )
+
+    def test_diamond_preserves_each_memory_and_exact_nonzero_seed(self):
+        result = self.run_partition(((0, (0, 7)),))
+        self.assertEqual(result.domains, ((0, (0, 7)),))
+        self.assertEqual(result.scope.seeds, ())
+        self.assertTrue(result.scope.follow_cfg)
+        self.assertEqual((result.unvisited, result.operations, result.blocks), (0, 10, 6))
+        a, b = result.cases
+        self.assertEqual((a.scope.seeds, b.scope.seeds), (((0, 0),), ((0, 7),)))
+        self.assertEqual((a.return_value, b.return_value), (0x5678, 0x1234))
+        self.assertEqual(a.memory.read_int("ram", 8, 2), 0x5678)
+        self.assertIsNone(a.memory.read_int("ram", 6, 2))
+        self.assertEqual(b.memory.read_int("ram", 6, 2), 0x1234)
+        self.assertIsNone(b.memory.read_int("ram", 8, 2))
+        self.assertEqual(dict(result.scope.initial.known), {})
+        self.assertIsNone(result.common_return)
+
+    def test_repeated_parameter_is_stable_and_common_return_is_conditional(self):
+        blocks = [
+            block(0, [guard("g0", param(0), 1, 2)], [edge(0, 2, 0), edge(1, 1, 0)]),
+            block(1, [guard("g1", param(0), 3, 4)], [edge(0, 4, 0), edge(1, 3, 0)]),
+            block(2, [guard("g2", param(0), 5, 6)], [edge(0, 6, 0), edge(1, 5, 0)]),
+            block(3, [op("r3", "RETURN", [const(0), const(9)])]),
+            block(4, [op("r4", "RETURN", [const(0), const(0)])]),
+            block(5, [op("r5", "RETURN", [const(0), const(0)])]),
+            block(6, [op("r6", "RETURN", [const(0), const(9)])]),
+        ]
+        result = self.run_partition(((0, (0, 2, 255)),), blocks)
+        self.assertEqual(tuple(c.history for c in result.cases), ((0, 2, 6), (0, 1, 3), (0, 1, 3)))
+        self.assertEqual(result.common_return, 9)
+        self.assertEqual(result.unvisited, 0)
+
+    def test_case_budget_keeps_unvisited_domain_even_when_first_returns(self):
+        ret = [block(0, [op("r", "RETURN", [const(0), const(7)])])]
+        result = self.run_partition(
+            ((0, (1, 2)), (1, (3, 4, 5))), ret, seeds={2: 6}, budget=PartitionBudget(cases=2)
+        )
+        self.assertEqual(result.unvisited, 4)
+        self.assertEqual(
+            [x.scope.seeds for x in result.cases],
+            [((0, 1), (1, 3), (2, 6)), ((0, 1), (1, 4), (2, 6))],
+        )
+        self.assertEqual(result.scope.seeds, ((2, 6),))
+        self.assertIsNone(result.common_return)
+        self.assertEqual(result.budget.cases, 2)
+
+    def test_aggregate_operation_and_block_caps(self):
+        domains = ((0, (0, 1, 2)),)
+        r = self.run_partition(domains, budget=PartitionBudget(operations=7))
+        self.assertEqual((r.operations, r.unvisited, r.blocks), (7, 1, 6))
+        self.assertEqual([c.status for c in r.cases], ["RETURN", "OP_LIMIT"])
+        self.assertEqual(r.cases[1].scope.budget.operations, 2)
+        self.assertIsNone(r.common_return)
+        r = self.run_partition(domains, budget=PartitionBudget(blocks=4))
+        self.assertEqual((r.blocks, r.unvisited, r.operations), (4, 1, 6))
+        self.assertEqual([c.status for c in r.cases], ["RETURN", "BLOCK_LIMIT"])
+        self.assertEqual(r.cases[1].scope.budget.blocks, 1)
+        self.assertIsNone(r.common_return)
+
+    def test_per_replay_cap_and_unknown_are_not_completed_claims(self):
+        r = self.run_partition(((0, (0, 1)),), replay=MemoryBudget(operations=1))
+        self.assertEqual([c.status for c in r.cases], ["OP_LIMIT", "OP_LIMIT"])
+        self.assertEqual((r.operations, r.unvisited, r.common_return), (2, 0, None))
+        r = self.run_partition(())
+        self.assertEqual(
+            (r.cases[0].status, r.unvisited, r.common_return), ("UNKNOWN_GUARD", 0, None)
+        )
+        ret = [block(0, [op("r", "RETURN", [const(0), param(8)])])]
+        r = self.run_partition((), ret)
+        self.assertTrue(r.cases[0].return_reached)
+        self.assertEqual((r.cases[0].status, r.common_return), ("UNKNOWN_RETURN", None))
+
+    def test_zero_aggregate_budget_and_empty_domain_product(self):
+        ret = [block(0, [op("r", "RETURN", [const(0), const(0)])])]
+        for b in (
+            PartitionBudget(cases=0),
+            PartitionBudget(operations=0),
+            PartitionBudget(blocks=0),
+        ):
+            r = self.run_partition((), ret, budget=b)
+            self.assertEqual(
+                (r.cases, r.unvisited, r.operations, r.blocks, r.common_return), ((), 1, 0, 0, None)
+            )
+        r = self.run_partition((), ret)
+        self.assertEqual((len(r.cases), r.unvisited, r.common_return), (1, 0, 0))
+
+    def test_invalid_domains_and_limits(self):
+        for d, error in (
+            ([(0, (1,))], "domain tuple"),
+            (([0, (1,)],), "domain row"),
+            (((0,),), "domain row"),
+            (((0, [1]),), "domain values"),
+            (((0, ()),), "domain values"),
+            (((0, (1, 1)),), "domain duplicate"),
+            (((0, (1,)), (0, (2,))), "domain parameter"),
+            (((True, (1,)),), "domain parameter"),
+            (((-1, (1,)),), "domain parameter"),
+            (((2**64, (1,)),), "domain parameter"),
+            (((0, (True,)),), "domain value"),
+            (((0, (-1,)),), "domain value"),
+            (((0, (2**64,)),), "domain value"),
+        ):
+            with self.subTest(d=d), self.assertRaisesRegex(ValueError, f"^{error}$"):
+                self.run_partition(d)
+        with self.assertRaisesRegex(ValueError, "^domain parameter$"):
+            self.run_partition(((0, (1,)),), seeds={0: 1})
+        with self.assertRaisesRegex(ValueError, "^assumption limit$"):
+            self.run_partition(((0, (1, 2)),), replay=MemoryBudget(assumptions=4))
+        for kw in ({"cases": -1}, {"operations": True}, {"blocks": -1}):
+            with self.assertRaisesRegex(ValueError, "^partition budget$"):
+                PartitionBudget(**kw)
+
+    def test_exact_assumption_limit_and_uint64_endpoints(self):
+        ret = [block(0, [op("r", "RETURN", [const(0), param(2**64 - 1, 8)])])]
+        r = self.run_partition(
+            ((2**64 - 1, (2**64 - 1,)),), ret, replay=MemoryBudget(assumptions=4)
+        )
+        self.assertEqual(r.common_return, 2**64 - 1)
+        self.assertEqual(r.cases[0].scope.seeds, ((2**64 - 1, 2**64 - 1),))
