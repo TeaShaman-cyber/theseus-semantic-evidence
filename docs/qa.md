@@ -7,7 +7,7 @@ Bootstrap: #1; research: Theseus Research #153. Reuse shared project-family QA r
 | Canonical QA | `tools/dev/check` | Offline unit + review/receipt contract tests; committed, staged, working-tree and untracked whitespace; base ref required |
 | Heavy Python | `tools/ci/heavy-python` | Ruff, strict mypy on core; tests linted; engineering helper tests separate |
 | Property | `tools/ci/property-test` | Hypothesis, deterministic 200 examples/property, scope and bound invariants |
-| Mutation | `tools/ci/mutation-test` | mutmut 3.8.0, exact clean head, fusion.py and access.py with their respective unit tests; explicit CLEAN/SURVIVORS/INCOMPLETE/RUNTIME_FAILED; receipts are not coverage claims |
+| Mutation | `tools/ci/mutation-test` | mutmut 3.8.0, exact clean head, fusion, access, CFG, evaluator and memory modules with their respective unit tests; explicit CLEAN/SURVIVORS/INCOMPLETE/RUNTIME_FAILED; receipts are not coverage claims |
 | CRAP | `qa/crap/run.sh` | pinned crapper revision and branch-first per-function LCOV; missing data UNKNOWN; advisory threshold 30, no artificial complexity refactors |
 | Sonar | CRAP workflow second job | same-head coverage inventory; explicit unmeasured coverage exclusions, static analysis retained; OIDC, real quality gate |
 | Dependency security | shared reusable dependency workflow | hash locks and source-identity receipt |
@@ -133,3 +133,29 @@ with GitHub comments/checks and independent QA. Record unavailable, skipped,
 failed, pending and completed states separately. An absent review is not clean.
 Keep the repository-specific provenance, CFG/SSA and QA-evidence rules advisory;
 no reviewer changes promotion authority or permits paid overages.
+
+
+### Scoped abstract byte memory (Research #159)
+
+ByteMemory is a standalone immutable ordinary-RAM model, not an evaluator
+extension. Its scope is caller-established; space geometry and language-wide
+byte order are copied into each snapshot. Its sparse known-byte map omits
+unknown bytes. All addresses are already normalized byte offsets and checked
+against AddressSpaceSpec before access. Exact writes replace only their byte
+footprint, including forgetting known values overwritten with unknown bytes.
+Finite nonempty may_write targets are alternatives for one write; each starts
+from the same input snapshot. The pointwise join retains only equal known
+bytes and rejects mismatched scope, geometry or endian. It loses correlations
+between bytes; it is not the exact set of possible concrete states.
+Integer reads return unknown if any requested byte is unknown. Integer writes
+require a fitting unsigned value or explicit unknown, and use the declared
+byte order. Byte reads/writes do not perform endian conversion.
+
+The 18 theorems in docs/formal/ByteMemory.lean establish footprint, ordered
+overwrite, isolation, disjoint commutation, refinement and least-upper-bound
+properties of the abstract model (Lean 4.28.0). Run lean on that file separately;
+this is not a proof of Python equivalence. Unit regressions and independent
+concrete-oracle property tests check the implementation. Mutation QA includes
+memory.py and test_memory.py. No new dependency or required gate.
+No SSA STORE integration, access-witness promotion, hardware, MMIO, automatic
+pointer normalization, unbounded alias modeling or exception delivery.
