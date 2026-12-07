@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from itertools import product
 from math import prod
-from typing import Any
+from typing import Any, Literal
 
 from .memory import ByteMemory
 from .memory_evaluator import (
@@ -99,6 +99,32 @@ def _guard_class(value: int) -> int | None:
     return int(value != 0) if value < 256 else None
 
 
+def _possible_reuse(kinds: Mapping[int, bool], domains: Domains, cap: int) -> bool:
+    """Could the first cap assignments repeat an observation key?
+
+    Domains have already been validated distinct and nonempty. Exact
+    coordinates cannot collide, and effective budgets only refine keys.
+    """
+    stride = 1
+    for key, values in reversed(domains):
+        if stride >= cap:
+            return False
+        if key not in kinds:
+            if len(values) > 1:
+                return True
+        elif kinds[key]:
+            seen: set[int | None] = set()
+            for j, value in enumerate(values):
+                if j * stride >= cap:
+                    break
+                cls = _guard_class(value)
+                if cls in seen:
+                    return True
+                seen.add(cls)
+        stride *= len(values)
+    return False
+
+
 ReplayKey = tuple[tuple[int | None, ...], MemoryBudget]
 
 
@@ -140,7 +166,7 @@ def evaluate_partition(
     domains: Domains,
     budget: PartitionBudget,
     replay_budget: MemoryBudget,
-    cache_replays: bool = False,
+    cache_replays: bool | Literal["auto"] = False,
 ) -> PartitionEvaluation:
     """Replay the declared Cartesian seed domain, preserving per-case provenance.
 
@@ -148,14 +174,20 @@ def evaluate_partition(
     Unvisited assignments and incomplete attempted cases are never discarded.
     Aggregate budgets count logical dispatches and entered blocks, not runtime.
     Opt-in replay reuse is local to this invocation and preserves case scopes.
+    Auto mode skips reuse when the case-budget prefix cannot repeat a key.
     """
-    if type(cache_replays) is not bool:
+    if type(cache_replays) is not bool and not (
+        type(cache_replays) is str and cache_replays == "auto"
+    ):
         raise ValueError("cache mode")
     packet, scope = _prepare_memory(raw, record, seeds, memory, spaces, replay_budget, True)
     total = _domain_size(domains, scope)
     keys = tuple(key for key, _ in domains)
     cases: list[MemoryEvaluation] = []
     kinds = _seed_kinds(packet) if cache_replays else {}
+    use_cache = (
+        _possible_reuse(kinds, domains, budget.cases) if cache_replays == "auto" else cache_replays
+    )
     cache: dict[ReplayKey, MemoryEvaluation] = {}
     operations = blocks = 0
     for assignment in product(*(values for _, values in domains)):
@@ -169,7 +201,7 @@ def evaluate_partition(
             blocks=min(replay_budget.blocks, budget.blocks - blocks),
         )
         actual_scope = replace(scope, seeds=tuple(sorted(concrete.items())), budget=limits)
-        if cache_replays:
+        if use_cache:
             result = _reuse_replay(
                 packet, actual_scope, _replay_key(kinds, keys, assignment, limits), cache
             )
