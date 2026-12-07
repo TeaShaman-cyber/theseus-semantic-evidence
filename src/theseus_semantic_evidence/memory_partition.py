@@ -168,19 +168,19 @@ def evaluate_partition(
         raise ValueError("prefix nodes")
     packet, scope = _prepare_memory(raw, record, seeds, memory, spaces, replay_budget, True)
     total = _domain_size(domains, scope)
-    # No inter-case reuse is possible with zero retention or at most one case.
-    if cache_replays == "prefix" and (prefix_nodes == 0 or min(total, budget.cases) <= 1):
-        cache_replays = False
     keys = tuple(key for key, _ in domains)
     cases: list[MemoryEvaluation] = []
+    # No inter-case reuse is possible with zero retention or at most one case.
     prefix = (
         _PrefixCache(packet, scope, domains, prefix_nodes, min(total, budget.cases))
-        if cache_replays == "prefix"
+        if cache_replays == "prefix" and prefix_nodes > 0 and min(total, budget.cases) > 1
         else None
     )
-    kinds = _seed_kinds(packet) if cache_replays and prefix is None else {}
+    kinds = _seed_kinds(packet) if cache_replays in (True, "auto") else {}
     use_cache = (
-        _possible_reuse(kinds, domains, budget.cases) if cache_replays == "auto" else cache_replays
+        _possible_reuse(kinds, domains, budget.cases)
+        if cache_replays == "auto"
+        else cache_replays is True
     )
     cache: dict[ReplayKey, MemoryEvaluation] = {}
     operations = blocks = 0
