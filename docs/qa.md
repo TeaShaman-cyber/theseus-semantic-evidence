@@ -183,3 +183,33 @@ records dispatch count and RETURN reachability independently of status.
 The scope retains initial memory, identity, exact packet digest, copied
 seeds/mapping and budget. No inference of rollback. Mutation scope includes
 memory_evaluator.py and test_memory_evaluator.py.
+
+### Opt-in exact-path CFG memory replay (Research #159)
+
+evaluate_memory(..., follow_cfg=True) additionally admits direct BRANCH,
+CBRANCH with a known one-byte guard, ordered fallthrough and leading
+scalar MULTIEQUAL groups. Default mode still rejects multi-block and
+self-edge captures. Mode and block-visit budget (default 256) are part of
+the result scope. Edge identities come from the verified capture, not
+inference from code-target varnode offsets. Direct RAM/constant branch
+destination metadata is not a data memory read. Correct CFG address
+mapping and SSA validity/dominance remain caller qualifications, not
+properties established by the structural importer.
+
+A phi group reads only the selected incoming-slot operands from one
+predecessor snapshot. Shape checks cover every member; definition
+availability checks use the selected operands. Reject before committing
+any phi if the group is invalid or exceeds the remaining dispatch budget.
+On admitted block entry, previous same-block definitions are invalidated
+after phi reads, before executing ordinary operations. Nonselected
+definition availability is not required. The result retains immutable
+block-entry history, chosen edges (source, outgoing slot, destination,
+incoming slot), and the available scalar definition map. A chosen edge
+may lead to a block not yet entered when the visit limit is reached.
+Dispatch counts include admitted phi groups and attempted ordinary ops,
+not a rejected phi group. Memory and logical events retain the executed
+prefix. Unknown guard stops without selecting an edge or joining paths.
+Block limit bounds even empty-block cycles. No arithmetic extension,
+unknown-guard forking, direct RAM SSA effects, memory phi, machine
+execution or new authority. The separate Lean PhiSnapshot model proves
+eight snapshot/edge/budget properties, not Python equivalence.
