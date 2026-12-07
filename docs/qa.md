@@ -159,3 +159,27 @@ concrete-oracle property tests check the implementation. Mutation QA includes
 memory.py and test_memory.py. No new dependency or required gate.
 No SSA STORE integration, access-witness promotion, hardware, MMIO, automatic
 pointer normalization, unbounded alias modeling or exception delivery.
+
+### Exact-target memory evaluator pilot (Research #159)
+
+The separate evaluate_memory entry point accepts verified single-block v0
+captures and immutable ByteMemory ordinary-RAM snapshots. It admits scalar
+COPY, LOAD, STORE and two-operand RETURN only. LOAD/STORE space ID is an
+explicit four-byte constant; the caller qualifies the mapping and geometry.
+Pointers are word offsets, normalized once. Direct RAM varnodes, dead ops,
+forward definitions and unsupported shapes/control flow stop explicitly.
+No physical access witnesses, no exception delivery, no general CFG or phi
+semantics. The legacy evaluate entry point retains its byte-addressed contract.
+
+MemoryBudget bounds admitted capture bytes (default 65536), dispatched
+operations (256), live known cells (4096) and assumption rows (4096).
+The existing v0 importer bounds operand width to eight bytes. Known-cell
+growth is checked before STORE. The counters bound logical work under
+caller-qualified inputs, not wall time, process memory or arbitrary
+untrusted objects; defaults are provisional engineering limits, not
+performance certification. On a stop, the immutable result retains the
+completed prefix, ordered logical events and the memory snapshot. It also
+records dispatch count and RETURN reachability independently of status.
+The scope retains initial memory, identity, exact packet digest, copied
+seeds/mapping and budget. No inference of rollback. Mutation scope includes
+memory_evaluator.py and test_memory_evaluator.py.
