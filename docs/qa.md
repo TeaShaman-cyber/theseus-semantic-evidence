@@ -279,3 +279,26 @@ explicit True modes remain unchanged. No repeated capture preparation,
 Cartesian-product preflight, or change in logical charges or returned
 evidence. CacheAdmission.lean states the conditional mathematical lemmas;
 the implementation is qualified by differential and finite oracle controls.
+
+### Opt-in bounded segmented prefix replay (Research #159)
+
+cache_replays="prefix" shares deterministic block transitions under the
+same parent identity, block-local conservative observation classes and full
+effective replay budget. The immutable parent chain retains only local
+trace segments plus full memory and SSA snapshots. Materialization restores
+ordered events, block history and selected edges, with the original exact
+assignment scope. The prior trace does not influence block transitions in
+this evaluator. Exact values remain exact whenever observed as data.
+
+prefix_nodes (default 4096) limits retained cache entries, not all allocated
+nodes or bytes. The local expiry heap uses the last potentially matching
+Cartesian rank, computed from compatible coordinate maxima. Entries with
+no possible later use are not admitted; expired entries are removed before
+the next assignment. Descendant expiry cannot exceed ancestor expiry.
+Uncached parents have no reusable identity; their descendants are not
+retained. Parent links are one-way, without parent-child reference cycles.
+The case order, effective limits, logical charges and unvisited count are
+unchanged. No guaranteed performance win, byte cap or default change.
+PrefixReplay, TraceSegments and PrefixLiveness are conditional mathematical
+models, not formal proofs of Python equivalence. Differential tests exercise
+the actual public interface.

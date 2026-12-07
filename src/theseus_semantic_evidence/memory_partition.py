@@ -14,6 +14,7 @@ from .memory_evaluator import (
     _prepare_memory,
     _replay_prepared,
 )
+from .memory_prefix import _guard_class, _PrefixCache, _seed_kinds
 
 Domains = tuple[tuple[int, tuple[int, ...]], ...]
 
@@ -73,30 +74,6 @@ def _domain_size(domains: Domains, scope: MemoryScope) -> int:
             raise ValueError("domain duplicate")
         seen.add(key)
     return prod(len(values) for _, values in domains)
-
-
-def _seed_kinds(packet: dict[str, Any]) -> dict[int, bool]:
-    """True means every occurrence is a direct one-byte branch guard."""
-    kinds: dict[int, bool] = {}
-    for block in packet["blocks"]:
-        for op in block["ops"]:
-            for index, operand in enumerate(op["inputs"]):
-                if "param" not in operand:
-                    continue
-                key = operand["param"]
-                guard = (
-                    op["code"] == "CBRANCH"
-                    and index == 1
-                    and operand["size"] == 1
-                    and operand["space"] in ("register", "unique")
-                    and "def" not in operand
-                )
-                kinds[key] = kinds.get(key, True) and guard
-    return kinds
-
-
-def _guard_class(value: int) -> int | None:
-    return int(value != 0) if value < 256 else None
 
 
 def _possible_reuse(kinds: Mapping[int, bool], domains: Domains, cap: int) -> bool:
@@ -166,7 +143,8 @@ def evaluate_partition(
     domains: Domains,
     budget: PartitionBudget,
     replay_budget: MemoryBudget,
-    cache_replays: bool | Literal["auto"] = False,
+    cache_replays: bool | Literal["auto", "prefix"] = False,
+    prefix_nodes: int = 4096,
 ) -> PartitionEvaluation:
     """Replay the declared Cartesian seed domain, preserving per-case provenance.
 
@@ -175,22 +153,34 @@ def evaluate_partition(
     Aggregate budgets count logical dispatches and entered blocks, not runtime.
     Opt-in replay reuse is local to this invocation and preserves case scopes.
     Auto mode skips reuse when the case-budget prefix cannot repeat a key.
+    Prefix mode shares block-local observations and expires dead cache entries.
+    prefix_nodes bounds retained entries, not total memory or logical work.
     """
-    if type(cache_replays) is not bool and not (
-        type(cache_replays) is str and cache_replays == "auto"
+    if type(cache_replays) not in (bool, str) or cache_replays not in (
+        False,
+        True,
+        "auto",
+        "prefix",
     ):
         raise ValueError("cache mode")
+    if type(prefix_nodes) is not int or prefix_nodes < 0:
+        raise ValueError("prefix nodes")
     packet, scope = _prepare_memory(raw, record, seeds, memory, spaces, replay_budget, True)
     total = _domain_size(domains, scope)
     keys = tuple(key for key, _ in domains)
     cases: list[MemoryEvaluation] = []
-    kinds = _seed_kinds(packet) if cache_replays else {}
+    prefix = (
+        _PrefixCache(packet, scope, domains, prefix_nodes, min(total, budget.cases))
+        if cache_replays == "prefix"
+        else None
+    )
+    kinds = _seed_kinds(packet) if cache_replays and prefix is None else {}
     use_cache = (
         _possible_reuse(kinds, domains, budget.cases) if cache_replays == "auto" else cache_replays
     )
     cache: dict[ReplayKey, MemoryEvaluation] = {}
     operations = blocks = 0
-    for assignment in product(*(values for _, values in domains)):
+    for rank, assignment in enumerate(product(*(values for _, values in domains))):
         if len(cases) == budget.cases or operations == budget.operations or blocks == budget.blocks:
             break
         concrete = dict(scope.seeds)
@@ -201,7 +191,9 @@ def evaluate_partition(
             blocks=min(replay_budget.blocks, budget.blocks - blocks),
         )
         actual_scope = replace(scope, seeds=tuple(sorted(concrete.items())), budget=limits)
-        if use_cache:
+        if prefix is not None:
+            result = prefix.replay(actual_scope, rank)
+        elif use_cache:
             result = _reuse_replay(
                 packet, actual_scope, _replay_key(kinds, keys, assignment, limits), cache
             )
