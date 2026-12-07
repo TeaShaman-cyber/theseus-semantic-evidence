@@ -1,6 +1,6 @@
 import unittest
 
-from theseus_semantic_evidence.access import merge
+from theseus_semantic_evidence.access import AddressSpaceSpec, merge
 
 SCOPE = "fixture/capture/profile/pc/context/seed/projection"
 A = ["ram", "READ", 8196, 4]
@@ -161,3 +161,77 @@ class AccessTests(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "^" + reason + "$"):
                 merge(SCOPE, [bad])
+
+
+class AddressGeometryTests(unittest.TestCase):
+    def test_cp1600_normalizes_before_range_check(self):
+        spec = AddressSpaceSpec(16, 2)
+        self.assertEqual(spec.capacity, 131072)
+        self.assertEqual(spec.normalize(0x10, 2, 2), 0x20)
+        self.assertEqual(spec.normalize(0xFFFE, 4, 2), 0x1FFFC)
+        self.assertEqual(spec.normalize(0xFFFF, 2, 2), 0x1FFFE)
+        with self.assertRaisesRegex(ValueError, "^address range$"):
+            spec.normalize(0xFFFF, 4, 2)
+
+    def test_byte_geometry_and_nonstandard_units(self):
+        byte_space = AddressSpaceSpec(64, 1)
+        self.assertEqual(byte_space.normalize(2**64 - 1, 1, 8), 2**64 - 1)
+        self.assertEqual(byte_space.normalize(0, 2**64, 8), 0)
+        three = AddressSpaceSpec(9, 3)
+        self.assertEqual(three.capacity, 1536)
+        self.assertEqual(three.normalize(511, 3, 2), 1533)
+        self.assertEqual(three.normalize(0, 1536, 2), 0)
+
+    def test_invalid_geometry(self):
+        for bits, unit in (
+            (0, 1),
+            (-1, 1),
+            (65, 1),
+            (64, 2),
+            (1, 0),
+            (1, -1),
+            (True, 1),
+            (1, True),
+            (1.0, 1),
+            (1, 1.0),
+        ):
+            with (
+                self.subTest(bits=bits, unit=unit),
+                self.assertRaisesRegex(ValueError, "^geometry$"),
+            ):
+                AddressSpaceSpec(bits, unit)
+
+    def test_invalid_pointer_and_range(self):
+        spec = AddressSpaceSpec(9, 2)
+        for raw, width, pointer in (
+            (-1, 1, 2),
+            (512, 1, 2),
+            (0, 0, 2),
+            (0, -1, 2),
+            (0, 1025, 2),
+            (True, 1, 2),
+            (0.0, 1, 2),
+            (0, True, 2),
+            (0, 1.0, 2),
+        ):
+            with (
+                self.subTest(raw=raw, width=width),
+                self.assertRaisesRegex(ValueError, "^address range$"),
+            ):
+                spec.normalize(raw, width, pointer)
+        for pointer in (0, 1, 3, 2.0, True):
+            with (
+                self.subTest(pointer=pointer),
+                self.assertRaisesRegex(ValueError, "^pointer width$"),
+            ):
+                spec.normalize(0, 1, pointer)
+
+    def test_byte_range_does_not_scale_again(self):
+        spec = AddressSpaceSpec(16, 2)
+        self.assertTrue(spec.contains_byte_range(0x1FFFF, 1))
+        self.assertFalse(spec.contains_byte_range(0x1FFFF, 2))
+        self.assertFalse(spec.contains_byte_range(0x20000, 1))
+        self.assertFalse(spec.contains_byte_range(-1, 1))
+        self.assertFalse(spec.contains_byte_range(0, 0))
+        self.assertFalse(spec.contains_byte_range(True, 1))
+        self.assertFalse(spec.contains_byte_range(0, True))
