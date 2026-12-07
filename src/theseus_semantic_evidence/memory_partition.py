@@ -17,6 +17,7 @@ from .memory_evaluator import (
 from .memory_prefix import _guard_class, _PrefixCache, _seed_kinds
 
 Domains = tuple[tuple[int, tuple[int, ...]], ...]
+DEFAULT_PREFIX_NODES = 4096
 
 
 @dataclass(frozen=True)
@@ -144,7 +145,7 @@ def evaluate_partition(
     budget: PartitionBudget,
     replay_budget: MemoryBudget,
     cache_replays: bool | Literal["auto", "prefix"] = False,
-    prefix_nodes: int = 4096,
+    prefix_nodes: int = DEFAULT_PREFIX_NODES,
 ) -> PartitionEvaluation:
     """Replay the declared Cartesian seed domain, preserving per-case provenance.
 

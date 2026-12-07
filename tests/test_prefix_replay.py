@@ -183,3 +183,11 @@ class PrefixTests(unittest.TestCase):
         c = _PrefixCache(packet, scope, ((0, (1, 2)),), 3, 2)
         c.replay(replace(scope, seeds=((0, 1),)), 0)
         self.assertEqual(len(c.entries), 0)
+
+    def test_interleaved_exact_values_with_live_intervals(self):
+        # The first exact-value entry remains live when the other value is
+        # encountered: expiry alone is not a substitute for exact key equality.
+        bs = [block(0, [op("ret", "RETURN", [const(0), param(0)])])]
+        r, n = self.compare(bs, ((99, (4, 5)), (0, (1, 2))), 8)
+        self.assertEqual(n, 2)
+        self.assertEqual([x.return_value for x in r.cases], [1, 2, 1, 2])
