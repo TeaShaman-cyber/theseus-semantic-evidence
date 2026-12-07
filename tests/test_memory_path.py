@@ -317,3 +317,216 @@ class MemoryPathTests(unittest.TestCase):
         self.assertEqual(default.return_value, explicit.return_value)
         stopped = self.run_path(blocks, follow_cfg=False, budget=MemoryBudget(operations=1))
         self.assertEqual((stopped.status, stopped.values), ("OP_LIMIT", ()))
+
+
+class QualifiedScalarTests(unittest.TestCase):
+    def run_op(self, code, inputs, out_width, seeds=None):
+        value = var("a", 20, out_width)
+        bs = [block(0, [op("a", code, inputs, value), op("r", "RETURN", [const(0), value])])]
+        return evaluate_memory(
+            *capture(bs),
+            seeds or {},
+            ByteMemory("fixture", "big", {"ram": RAM}, {}),
+            spaces={1: "ram"},
+            budget=MemoryBudget(),
+            follow_cfg=True,
+        )
+
+    def test_equal(self):
+        for width in (1, 2, 4, 8):
+            limit = 2 ** (8 * width) - 1
+            for a, b in ((0, 0), (0, 1), (limit, limit), (1, limit)):
+                self.assertEqual(
+                    self.run_op("INT_EQUAL", [const(a, width), const(b, width)], 1).return_value,
+                    int(a == b),
+                )
+
+    def test_ptradd(self):
+        for width in (1, 2, 4, 8):
+            self.assertEqual(
+                self.run_op(
+                    "PTRADD", [const(5, width), const(3, width), const(4, width)], width
+                ).return_value,
+                17,
+            )
+            limit = 2 ** (8 * width) - 1
+            self.assertEqual(
+                self.run_op(
+                    "PTRADD", [const(limit, width), const(1, width), const(4, width)], width
+                ).status,
+                "POINTER_OVERFLOW",
+            )
+
+    def test_zext(self):
+        for a, b in ((1, 2), (1, 8), (2, 4), (4, 8)):
+            v = 2 ** (8 * a) - 1
+            self.assertEqual(self.run_op("INT_ZEXT", [const(v, a)], b).return_value, v)
+
+    def test_shapes_and_unknown(self):
+        for code, inputs, width in (
+            ("INT_EQUAL", [const(1), const(1, 2)], 1),
+            ("INT_EQUAL", [const(1), const(1)], 2),
+            ("PTRADD", [const(1, 2), const(1), const(4, 2)], 2),
+            ("PTRADD", [const(1, 2), const(1, 2), param(0, 2)], 2),
+            ("PTRADD", [const(1, 2), const(1, 2), const(0, 2)], 2),
+            ("INT_ZEXT", [const(1, 2)], 2),
+        ):
+            self.assertEqual(self.run_op(code, inputs, width).status, "UNSUPPORTED_SHAPE")
+        for code, inputs, width in (
+            ("INT_EQUAL", [param(0), const(0)], 1),
+            ("PTRADD", [param(0, 2), const(1, 2), const(4, 2)], 2),
+            ("INT_ZEXT", [param(0)], 2),
+        ):
+            self.assertEqual(self.run_op(code, inputs, width).status, "UNKNOWN_RETURN")
+
+    def test_add_wrap(self):
+        for width in (1, 2, 4, 8):
+            limit = (1 << (8 * width)) - 1
+            self.assertEqual(
+                self.run_op("INT_ADD", [const(limit, width), const(1, width)], width).return_value,
+                0,
+            )
+            self.assertEqual(
+                self.run_op("INT_ADD", [const(2, width), const(3, width)], width).return_value, 5
+            )
+
+    def test_notequal(self):
+        for width in (1, 2, 4, 8):
+            self.assertEqual(
+                self.run_op("INT_NOTEQUAL", [const(1, width), const(2, width)], 1).return_value, 1
+            )
+            self.assertEqual(
+                self.run_op("INT_NOTEQUAL", [const(1, width), const(1, width)], 1).return_value, 0
+            )
+
+    def test_shapes_unknown(self):
+        for code in ("INT_ADD", "INT_NOTEQUAL"):
+            self.assertEqual(
+                self.run_op(code, [const(1), const(1, 2)], 1).status, "UNSUPPORTED_SHAPE"
+            )
+            self.assertEqual(self.run_op(code, [param(0), const(1)], 1).status, "UNKNOWN_RETURN")
+        self.assertEqual(
+            self.run_op("INT_ADD", [const(1), const(1)], 2).status, "UNSUPPORTED_SHAPE"
+        )
+        self.assertEqual(
+            self.run_op("INT_NOTEQUAL", [const(1), const(1)], 2).status, "UNSUPPORTED_SHAPE"
+        )
+
+    def test_unsigned_less(self):
+        for w in (1, 2, 4, 8):
+            m = (1 << (8 * w)) - 1
+            for a, b in ((0, m), (m, 0), (m, m)):
+                self.assertEqual(
+                    self.run_op("INT_LESS", [const(a, w), const(b, w)], 1).return_value, int(a < b)
+                )
+
+    def test_multiply_wrap(self):
+        for w in (1, 2, 4, 8):
+            m = (1 << (8 * w)) - 1
+            self.assertEqual(
+                self.run_op("INT_MULT", [const(m, w), const(2, w)], w).return_value, m - 1
+            )
+
+    def test_cast_same_width(self):
+        self.assertEqual(self.run_op("CAST", [const(255)], 1).return_value, 255)
+        self.assertEqual(self.run_op("CAST", [const(255)], 2).status, "UNSUPPORTED_SHAPE")
+
+    def test_unknown_and_malformed(self):
+        for code in ("INT_LESS", "INT_MULT"):
+            self.assertEqual(self.run_op(code, [param(0), const(1)], 1).status, "UNKNOWN_RETURN")
+            self.assertEqual(
+                self.run_op(code, [const(1), const(1, 2)], 1).status, "UNSUPPORTED_SHAPE"
+            )
+        self.assertEqual(
+            self.run_op("INT_LESS", [const(1), const(2)], 2).status, "UNSUPPORTED_SHAPE"
+        )
+
+    def test_exact_seed_cache_modes(self):
+        from theseus_semantic_evidence.memory_partition import PartitionBudget, evaluate_partition
+
+        v, w = var("v", 10), var("w", 11)
+        bs = [
+            block(0, [op("v", "INT_ADD", [param(0), const(1)], v)], [edge(0, 1, 0)]),
+            block(1, [op("w", "INT_MULT", [v, const(3)], w), op("r", "RETURN", [const(0), w])]),
+        ]
+        memory = ByteMemory("fixture", "big", {"ram": RAM}, {})
+        args = (*capture(bs), {}, memory)
+        kw = {
+            "spaces": {1: "ram"},
+            "domains": ((0, (0, 1, 254, 255)), (99, (0, 1))),
+            "budget": PartitionBudget(),
+            "replay_budget": MemoryBudget(),
+        }
+        base = evaluate_partition(*args, **kw)
+        self.assertEqual([x.return_value for x in base.cases], [3, 3, 6, 6, 253, 253, 0, 0])
+        for mode in (True, "auto", "prefix"):
+            self.assertEqual(evaluate_partition(*args, **kw, cache_replays=mode), base)
+
+    def test_scalar_arity_and_missing_output(self):
+        for code, n in (
+            ("CAST", 1),
+            ("INT_ZEXT", 1),
+            ("INT_EQUAL", 2),
+            ("INT_NOTEQUAL", 2),
+            ("INT_LESS", 2),
+            ("INT_ADD", 2),
+            ("INT_MULT", 2),
+            ("PTRADD", 3),
+        ):
+            inputs = [const(1)] * n
+            self.assertEqual(self.run_op(code, inputs + [const(1)], 1).status, "UNSUPPORTED_SHAPE")
+            raw, record = capture([block(0, [op("x", code, inputs)])])
+            result = evaluate_memory(
+                raw,
+                record,
+                {},
+                ByteMemory("fixture", "big", {"ram": RAM}, {}),
+                spaces={1: "ram"},
+                budget=MemoryBudget(),
+                follow_cfg=True,
+            )
+            self.assertEqual(result.status, "UNSUPPORTED_SHAPE")
+
+    def test_ptradd_boundaries_and_literal_metadata(self):
+        for inputs, expected in (
+            ([const(250), const(1), const(5)], ("RETURN", 255)),
+            ([const(250), const(1), const(6)], ("POINTER_OVERFLOW", None)),
+            ([const(250), param(1), const(5)], ("UNKNOWN_RETURN", None)),
+            ([const(250), const(0), const(256)], ("UNSUPPORTED_SHAPE", None)),
+            ([const(250), const(0), {**const(5), "param": 0}], ("UNSUPPORTED_SHAPE", None)),
+        ):
+            r = self.run_op("PTRADD", inputs, 1)
+            self.assertEqual((r.status, r.return_value), expected)
+        r = self.run_op("PTRADD", [const(10), const(2), const(3)], 2)
+        self.assertEqual(r.status, "UNSUPPORTED_SHAPE")
+
+    def test_binary_unknown_second_operand_and_bounds(self):
+        for code in ("INT_ADD", "INT_MULT", "INT_EQUAL", "INT_NOTEQUAL", "INT_LESS"):
+            self.assertEqual(self.run_op(code, [const(1), param(0)], 1).status, "UNKNOWN_RETURN")
+        self.assertEqual(self.run_op("INT_ZEXT", [const(1, 4)], 2).status, "UNSUPPORTED_SHAPE")
+        self.assertEqual(self.run_op("CAST", [param(0)], 1).status, "UNKNOWN_RETURN")
+
+    def test_scalar_pointer_overflow_retains_memory_prefix(self):
+        v = var("v", 10)
+        bs = [
+            block(
+                0,
+                [
+                    op("s", "STORE", [SID, const(2), const(12)]),
+                    op("v", "PTRADD", [const(255), const(1), const(1)], v),
+                    op("r", "RETURN", [const(0), v]),
+                ],
+            )
+        ]
+        r = evaluate_memory(
+            *capture(bs),
+            {},
+            ByteMemory("fixture", "big", {"ram": RAM}, {}),
+            spaces={1: "ram"},
+            budget=MemoryBudget(),
+        )
+        self.assertEqual(
+            (r.status, r.dispatched, r.events, r.return_reached),
+            ("POINTER_OVERFLOW", 2, (("ram", "WRITE", 4, 1),), False),
+        )
+        self.assertEqual(r.memory.read_int("ram", 4, 1), 12)

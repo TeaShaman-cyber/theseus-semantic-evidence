@@ -85,3 +85,59 @@ class MemoryEvaluatorProperties(unittest.TestCase):
         else:
             self.assertEqual((r.events, r.memory, r.return_reached), ((), initial, False))
         self.assertEqual(dict(initial.known), {})
+
+    @settings(max_examples=300, deadline=None, derandomize=True)
+    @given(st.integers(1, 8), st.integers(0, 2**64 - 1), st.integers(0, 2**64 - 1))
+    def test_scalars_against_unsigned_oracle(self, width, left, right):
+        mask = (1 << (8 * width)) - 1
+        left, right = left & mask, right & mask
+        initial = ByteMemory("scalar fixture", "little", {"ram": AddressSpaceSpec(64, 1)}, {})
+        ident = {
+            "capture": "scalar-property",
+            "target_sha256": "a" * 64,
+            "language": "synthetic",
+            "compiler": "default",
+            "procedure": "fixture",
+        }
+        a = {"space": "register", "offset": "0", "size": width, "param": 0}
+        b = {"space": "register", "offset": "8", "size": width, "param": 1}
+        for code, size, expected in (
+            ("INT_ADD", width, (left + right) & mask),
+            ("INT_MULT", width, (left * right) & mask),
+            ("INT_EQUAL", 1, int(left == right)),
+            ("INT_NOTEQUAL", 1, int(left != right)),
+            ("INT_LESS", 1, int(left < right)),
+        ):
+            out = {"space": "unique", "offset": "10", "size": size, "def": "calc"}
+            ops = [
+                {"id": "calc", "code": code, "dead": False, "inputs": [a, b], "output": out},
+                {
+                    "id": "ret",
+                    "code": "RETURN",
+                    "dead": False,
+                    "inputs": [{"space": "const", "offset": "0", "size": 1}, out],
+                },
+            ]
+            raw = json.dumps(
+                {
+                    **ident,
+                    "schema": "theseus.high-cfg-ssa.v0",
+                    "coverage": "block-members",
+                    "blocks": [{"id": 0, "edges": [], "ops": ops}],
+                }
+            ).encode()
+            record = {"identity": ident, "sha256": hashlib.sha256(raw).hexdigest()}
+            for cfg in (False, True):
+                result = evaluate_memory(
+                    raw,
+                    record,
+                    {0: left, 1: right},
+                    initial,
+                    spaces={1: "ram"},
+                    budget=MemoryBudget(),
+                    follow_cfg=cfg,
+                )
+                self.assertEqual((result.status, result.return_value), ("RETURN", expected))
+                self.assertEqual(
+                    (result.events, result.memory, result.dispatched), ((), initial, 2)
+                )

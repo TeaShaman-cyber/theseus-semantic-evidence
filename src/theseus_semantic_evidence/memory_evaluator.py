@@ -232,6 +232,51 @@ def _branch(
     return int(op["true"] if guard != 0 else op["false"])
 
 
+def _scalar_value(
+    code: str, inputs: list[dict[str, Any]], width: int, args: list[int | None]
+) -> tuple[str | None, int | None]:
+    """Evaluate the width-qualified subset, retaining unknown inputs."""
+    sizes = [v["size"] for v in inputs]
+    if code == "INT_ZEXT":
+        if len(args) != 1 or sizes[0] >= width:
+            return "UNSUPPORTED_SHAPE", None
+        return None, args[0]
+    if code == "PTRADD":
+        if (
+            len(args) != 3
+            or any(size != width for size in sizes)
+            or inputs[2]["space"] != "const"
+            or "param" in inputs[2]
+            or "def" in inputs[2]
+        ):
+            return "UNSUPPORTED_SHAPE", None
+        base, index, scale = args
+        if scale is None or scale == 0:
+            return "UNSUPPORTED_SHAPE", None
+        if base is None or index is None:
+            return None, None
+        address = base + index * scale
+        if address >= 1 << (8 * width):
+            return "POINTER_OVERFLOW", None
+        return None, address
+    if len(args) != 2 or sizes[0] != sizes[1]:
+        return "UNSUPPORTED_SHAPE", None
+    comparison = code in ("INT_EQUAL", "INT_NOTEQUAL", "INT_LESS")
+    if width != (1 if comparison else sizes[0]):
+        return "UNSUPPORTED_SHAPE", None
+    a, b = args
+    if a is None or b is None:
+        return None, None
+    if code == "INT_EQUAL":
+        return None, int(a == b)
+    if code == "INT_NOTEQUAL":
+        return None, int(a != b)
+    if code == "INT_LESS":
+        return None, int(a < b)
+    value = a + b if code == "INT_ADD" else a * b
+    return None, value % (1 << (8 * width))
+
+
 def _execute_block(
     block: dict[str, Any],
     slot: int | None,
@@ -265,10 +310,25 @@ def _execute_block(
             error = state.effect(op, args, spaces)
             if error is not None:
                 return state.result(error)
-        elif code == "COPY":
+        elif code in ("COPY", "CAST"):
             if len(args) != 1 or output is None or output["size"] != op["inputs"][0]["size"]:
                 return state.result("UNSUPPORTED_SHAPE")
             state.values[op["id"]] = args[0]
+        elif code in (
+            "INT_EQUAL",
+            "INT_NOTEQUAL",
+            "INT_LESS",
+            "INT_ADD",
+            "INT_MULT",
+            "INT_ZEXT",
+            "PTRADD",
+        ):
+            if output is None:
+                return state.result("UNSUPPORTED_SHAPE")
+            error, value = _scalar_value(code, op["inputs"], output["size"], args)
+            if error is not None:
+                return state.result(error)
+            state.values[op["id"]] = value
         elif code == "RETURN":
             if len(args) != 2 or output is not None:
                 return state.result("UNSUPPORTED_SHAPE", reached=True)
