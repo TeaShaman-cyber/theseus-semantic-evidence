@@ -101,3 +101,85 @@ class PrefixTests(unittest.TestCase):
                     cache_replays="prefix",
                     prefix_nodes=cap,
                 )
+
+    def test_guard_class_reuse_and_missing_seed(self):
+        r, n = self.compare(diamond(), ((0, (1, 2, 255)),), 16)
+        self.assertEqual(n, 3)
+        self.assertEqual([x.return_value for x in r.cases], [0x1234] * 3)
+        r, n = self.compare(diamond(), ((99, (1, 2)),), 16)
+        self.assertEqual(n, 1)
+        self.assertEqual([x.status for x in r.cases], ["UNKNOWN_GUARD"] * 2)
+
+    def test_missing_return(self):
+        r, n = self.compare([block(0, [])], ((99, (1, 2)),))
+        self.assertEqual(n, 1)
+        self.assertEqual([x.status for x in r.cases], ["MISSING_RETURN"] * 2)
+
+    def test_fixed_seed_and_three_dimensions(self):
+        bs = [
+            block(
+                0,
+                [
+                    op("save", "COPY", [param(0)], var("save", 1)),
+                    op("ret", "RETURN", [const(0), param(1)]),
+                ],
+            )
+        ]
+        r, n = self.compare(bs, ((1, (4, 5)), (2, (6, 7)), (3, (8, 9))), 1, seeds={0: 12})
+        self.assertEqual(n, 2)
+        self.assertEqual([x.return_value for x in r.cases], [4] * 4 + [5] * 4)
+
+    def test_cap_validation_and_default_contract(self):
+        from inspect import signature
+
+        self.assertEqual(signature(evaluate_partition).parameters["prefix_nodes"].default, 4096)
+        with self.assertRaisesRegex(ValueError, "^prefix nodes$"):
+            evaluate_partition(
+                *capture(diamond()),
+                {},
+                ByteMemory("fixture", "big", {"ram": RAM}, {}),
+                spaces={1: "ram"},
+                domains=(),
+                budget=PartitionBudget(),
+                replay_budget=MemoryBudget(),
+                prefix_nodes=-1,
+            )
+
+    def test_retention_and_rank_boundary(self):
+        from dataclasses import replace
+
+        from theseus_semantic_evidence.memory_evaluator import _prepare_memory
+        from theseus_semantic_evidence.memory_prefix import _PrefixCache
+
+        raw, rec = capture(grouped())
+        initial = ByteMemory("fixture", "big", {"ram": RAM}, {})
+        packet, scope = _prepare_memory(raw, rec, {}, initial, {1: "ram"}, MemoryBudget(), True)
+        domains = ((0, (1, 2)), (99, (4, 5)), (100, (6, 7)))
+        cache = _PrefixCache(packet, scope, domains, 3, 8)
+        self.assertEqual(cache.root.token, 0)
+        self.assertEqual(cache.serial, 0)
+        self.assertEqual(cache.coordinates[0].stride, 4)
+        cache.replay(replace(scope, seeds=((0, 1), (99, 4), (100, 6))), 0)
+        self.assertEqual(sorted(n.token for n in cache.entries.values()), [1, 2, 3])
+        self.assertEqual(len(cache.entries), 3)
+        self.assertEqual({expiry for expiry, _, _ in cache.expiry}, {3})
+        cache.replay(replace(scope, seeds=((0, 2), (99, 4), (100, 6))), 4)
+        self.assertEqual(sorted(n.token for n in cache.entries.values()), [4, 5, 6])
+        self.assertEqual({expiry for expiry, _, _ in cache.expiry}, {7})
+        # A two-case prefix can reuse, a one-case prefix cannot.
+        for cap, n in ((1, 0), (2, 3)):
+            c = _PrefixCache(packet, scope, domains, 3, cap)
+            c.replay(replace(scope, seeds=((0, 1), (99, 4), (100, 6))), 0)
+            self.assertEqual(len(c.entries), n)
+        # Exact terminal key cannot recur even when more cases are admitted.
+        packet, scope = _prepare_memory(
+            *capture([block(0, [op("r", "RETURN", [const(0), param(0)])])]),
+            {},
+            initial,
+            {1: "ram"},
+            MemoryBudget(),
+            True,
+        )
+        c = _PrefixCache(packet, scope, ((0, (1, 2)),), 3, 2)
+        c.replay(replace(scope, seeds=((0, 1),)), 0)
+        self.assertEqual(len(c.entries), 0)

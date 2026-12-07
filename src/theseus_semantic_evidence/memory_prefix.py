@@ -62,7 +62,6 @@ class _Node:
     local: MemoryEvaluation
     bid: int
     slot: int | None
-    depth: int
     maxima: tuple[int, ...]
     parent: "_Node | None"
     token: int | None
@@ -96,7 +95,7 @@ def _advance(
     spaces: Mapping[int, str],
 ) -> tuple[MemoryEvaluation, int, int | None]:
     snap = node.local
-    state = _Replay(snap.memory, dict(snap.values), [], scope, snap.dispatched, [node.bid], [])
+    state = _Replay(snap.memory, dict(snap.values), [], scope, snap.dispatched, [node.bid])
     choice = _execute_block(block, node.slot, state, seeds, spaces)
     if isinstance(choice, MemoryEvaluation):
         return choice, node.bid, node.slot
@@ -132,7 +131,6 @@ class _PrefixCache:
             _Replay(scope.initial, {}, [], scope).result("PREFIX"),
             0,
             None,
-            0,
             tuple(len(v) - 1 for _, v in domains),
             None,
             0,
@@ -192,7 +190,7 @@ class _PrefixCache:
                 self.serial += 1
                 token = self.serial
                 heappush(self.expiry, (latest, token, key))
-        child = _Node(local, bid, slot, node.depth + 1, maxima, node, token)
+        child = _Node(local, bid, slot, maxima, node, token)
         if token is not None:
             assert key is not None
             self.entries[key] = child
@@ -202,6 +200,8 @@ class _PrefixCache:
         self._expire(rank)
         seeds = dict(scope.seeds)
         node = self.root
-        while node.local.status == "PREFIX" and node.depth < scope.budget.blocks:
+        for _ in range(scope.budget.blocks):
+            if node.local.status != "PREFIX":
+                break
             node = self._child(node, scope, seeds, rank)
         return _materialize(node, scope)
