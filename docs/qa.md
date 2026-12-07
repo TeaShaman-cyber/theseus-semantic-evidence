@@ -241,3 +241,24 @@ It does not qualify machine behavior, feasibility, actual input-domain
 coverage or physical evidence. Unknown guards outside the supplied finite
 domain still stop. No path merging or new dependencies. PathPartition.lean
 checks the generic split/union/projection properties, not Python equivalence.
+
+### Opt-in observation-key replay reuse (Research #159)
+
+evaluate_partition(..., cache_replays=True) uses a per-invocation cache.
+Default is unchanged. For each domain parameter, scan all verified CFG input
+occurrences. Only parameters used exclusively as direct one-byte scalar
+CBRANCH guards (not definition references) are classified into zero, valid
+nonzero byte, and out-of-range/unknown. Every other observed parameter is
+keyed by its exact value. Unused parameters need not enter the key.
+The effective MemoryBudget is part of every cache key. The capture, initial
+memory, fixed seeds and space mappings are fixed within an invocation.
+Cache hits reattach the exact current assignment scope, never replace
+assumptions by a representative. All returned evidence fields, order,
+logical work charges, incomplete results, and unvisited count are unchanged.
+The cache has at most one entry per attempted case, no persistence or
+cross-call reuse. This saves physical replay work, not logical budget.
+No automatic default or hard runtime/memory guarantee. The seven checked
+ObservationKey.lean theorems establish an abstract observation-machine
+congruence, conditional on complete observation classification, not a
+machine-checked equivalence of the Python evaluator. Differential tests
+and independent benchmark controls qualify the implementation.
