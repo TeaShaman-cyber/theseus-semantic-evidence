@@ -109,6 +109,10 @@ class PartitionCacheProperties(unittest.TestCase):
         baseline = evaluate_partition(*args, **kw)
         cached = evaluate_partition(*args, **kw, cache_replays=True)
         auto = evaluate_partition(*args, **kw, cache_replays="auto")
+        for cap in (0, 3, 32):
+            prefix = evaluate_partition(*args, **kw, cache_replays="prefix", prefix_nodes=cap)
+            self.assertEqual(prefix, baseline)
+            self.assertEqual(prefix.common_return, baseline.common_return)
         self.assertEqual(auto, baseline)
         self.assertEqual(auto.common_return, baseline.common_return)
         self.assertEqual(cached, baseline)
