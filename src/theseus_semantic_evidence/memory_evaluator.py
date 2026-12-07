@@ -242,12 +242,13 @@ def _scalar_value(
             return "UNSUPPORTED_SHAPE", None
         return None, args[0]
     if code == "PTRADD":
+        # Capture validation and _scalar_shape already exclude reached constant
+        # definitions: admitted outputs are register or unique storage only.
         if (
             len(args) != 3
             or any(size != width for size in sizes)
             or inputs[2]["space"] != "const"
             or "param" in inputs[2]
-            or "def" in inputs[2]
         ):
             return "UNSUPPORTED_SHAPE", None
         base, index, scale = args
@@ -259,10 +260,12 @@ def _scalar_value(
         if address >= 1 << (8 * width):
             return "POINTER_OVERFLOW", None
         return None, address
-    if len(args) != 2 or sizes[0] != sizes[1]:
+    if len(args) != 2:
         return "UNSUPPORTED_SHAPE", None
-    comparison = code in ("INT_EQUAL", "INT_NOTEQUAL", "INT_LESS")
-    if width != (1 if comparison else sizes[0]):
+    if code in ("INT_EQUAL", "INT_NOTEQUAL", "INT_LESS"):
+        if width != 1 or sizes[0] != sizes[1]:
+            return "UNSUPPORTED_SHAPE", None
+    elif any(size != width for size in sizes):
         return "UNSUPPORTED_SHAPE", None
     a, b = args
     if a is None or b is None:

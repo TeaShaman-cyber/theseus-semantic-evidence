@@ -530,3 +530,18 @@ class QualifiedScalarTests(unittest.TestCase):
             ("POINTER_OVERFLOW", 2, (("ram", "WRITE", 4, 1),), False),
         )
         self.assertEqual(r.memory.read_int("ram", 4, 1), 12)
+
+    def test_constant_definition_cannot_be_a_pointer_scale(self):
+        scale = {**const(5), "def": "scale"}
+        v = var("v", 10)
+        calc = op("v", "PTRADD", [const(10), const(2), scale], v)
+        definition = op("scale", "COPY", [const(5)], scale)
+        initial = ByteMemory("fixture", "big", {"ram": RAM}, {})
+        for ops, expected in (
+            ([calc, definition], "UNSUPPORTED_DEFINITION"),
+            ([definition, calc], "UNSUPPORTED_VARNODE"),
+        ):
+            r = evaluate_memory(
+                *capture([block(0, ops)]), {}, initial, spaces={1: "ram"}, budget=MemoryBudget()
+            )
+            self.assertEqual((r.status, r.events, r.memory), (expected, (), initial))
