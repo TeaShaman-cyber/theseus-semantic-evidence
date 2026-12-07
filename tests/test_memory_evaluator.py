@@ -294,7 +294,7 @@ class MemoryEvaluatorTests(unittest.TestCase):
 
         class Oversized(Mapping):
             def __len__(self):
-                return 4097
+                return 4096
 
             def __iter__(self):
                 raise AssertionError("oversized assumptions must not be copied")
