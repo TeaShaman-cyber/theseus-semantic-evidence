@@ -25,7 +25,7 @@ class AddressSpaceSpec:
         if (
             type(self.address_bits) is not int
             or type(self.unit_bytes) is not int
-            or not 1 <= self.address_bits <= 64
+            or self.address_bits <= 0
             or self.unit_bytes <= 0
             or self.unit_bytes > ADDRESS_LIMIT >> self.address_bits
         ):

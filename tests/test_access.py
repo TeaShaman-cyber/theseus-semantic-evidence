@@ -174,6 +174,7 @@ class AddressGeometryTests(unittest.TestCase):
             spec.normalize(0xFFFF, 4, 2)
 
     def test_byte_geometry_and_nonstandard_units(self):
+        self.assertEqual(AddressSpaceSpec(1, 1).normalize(1, 1, 1), 1)
         byte_space = AddressSpaceSpec(64, 1)
         self.assertEqual(byte_space.normalize(2**64 - 1, 1, 8), 2**64 - 1)
         self.assertEqual(byte_space.normalize(0, 2**64, 8), 0)
