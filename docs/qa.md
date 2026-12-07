@@ -213,3 +213,31 @@ Block limit bounds even empty-block cycles. No arithmetic extension,
 unknown-guard forking, direct RAM SSA effects, memory phi, machine
 execution or new authority. The separate Lean PhiSnapshot model proves
 eight snapshot/edge/budget properties, not Python equivalence.
+
+### Finite seed partition pilot (Research #159)
+
+evaluate_partition enumerates the caller-declared Cartesian product of exact
+finite initial parameter values, in the supplied domain/value order. Domains
+are immutable tuples, distinct parameter IDs, nonempty distinct uint64 value
+tuples, disjoint from fixed seeds. No automatic domain inference or claim of
+coverage of actual target inputs. One verified capture and one original
+immutable memory snapshot are shared; each assignment gets separate values,
+memory, trace, scope and effective per-replay budgets. In particular, nonzero
+values are not collapsed to 1. This preserves repeated initial-parameter
+identity without a general symbolic solver. The empty domain tuple means one
+assignment of the fixed seeds.
+
+PartitionBudget limits attempted cases, aggregate dispatched operations and
+aggregate entered blocks. Replay limits are capped by the remaining aggregate
+budgets. The per-replay cell limit remains independent. Admission counts fixed
+seeds, space mappings, geometry, domain IDs and domain values against the
+replay assumption budget. Product enumeration is lazy; no product-size
+allocation. These are logical work limits for ordinary caller inputs, not
+hard runtime or aggregate memory guarantees. Stops with incomplete attempted
+cases retain their prefix evidence; unvisited counts all unattempted
+assignments. common_return is only a conditional common result when every
+declared assignment returned the same concrete value and none are unvisited.
+It does not qualify machine behavior, feasibility, actual input-domain
+coverage or physical evidence. Unknown guards outside the supplied finite
+domain still stop. No path merging or new dependencies. PathPartition.lean
+checks the generic split/union/projection properties, not Python equivalence.
