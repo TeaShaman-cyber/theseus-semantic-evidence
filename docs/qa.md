@@ -52,6 +52,30 @@ transactions. The archived synthetic replay checks 21 aggregate cases and one
 explicit empty-run control; it does not rerun providers. Mutation v2 records both
 source files and test selection from the exact committed mutmut configuration.
 
+### Explicit address geometry (Research #159)
+
+AddressSpaceSpec describes a caller-established nonwrapping space using positive
+address bits and bytes per addressable unit; capacity is capped at the existing
+64-bit byte projection limit. normalize takes an explicitly raw word pointer,
+positive byte width and pointer size in bytes (ceil(address_bits / 8)).
+It scales first and checks the resulting entire footprint, rejecting invalid
+geometry, pointer widths and out-of-model ranges. contains_byte_range checks
+already normalized byte offsets without scaling. Existing Access tuples remain
+byte-addressed and retain their original scope contract; the caller must include
+geometry and normalization provenance in that scope when used.
+
+The CP1600 Ghidra 12.2 boundary experiment in Research #159 demonstrated that
+the provider accepts a quantized 4-byte LOAD/STORE at the final 2-byte word,
+although direct byte access rejects that range. The conservative contract
+rejects this case; it does not assert target wrap or rollback behavior.
+The Lean model in docs/formal/AddressGeometry.lean is checked separately using
+Lean 4.28.0 (lean docs/formal/AddressGeometry.lean). It proves footprint bounds,
+last-word behavior and unit-one compatibility; it is not a proof of Python
+implementation equivalence. Unit and property tests check the implementation.
+No new mandatory QA gate or runtime dependency. HighFunction evaluator offsets
+remain under the existing caller-established byte-space assumptions; this
+change does not infer that they are raw pointers or add STORE semantics.
+
 ### Atomic CFG/SSA capture (#5)
 
 The v0 importer verifies the original bytes against a separately trusted

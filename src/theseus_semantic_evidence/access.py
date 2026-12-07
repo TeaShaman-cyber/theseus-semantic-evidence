@@ -5,12 +5,58 @@ projection does not certify analyzer semantics or physical transaction order.
 """
 
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
 from typing import TypedDict
 
 from .fusion import combine
 
 Access = tuple[str, str, int, int]
 ADDRESS_LIMIT = 2**64
+
+
+@dataclass(frozen=True)
+class AddressSpaceSpec:
+    """Explicit geometry of a nonwrapping space within the byte projection limit."""
+
+    address_bits: int
+    unit_bytes: int
+
+    def __post_init__(self) -> None:
+        if (
+            type(self.address_bits) is not int
+            or type(self.unit_bytes) is not int
+            or self.address_bits <= 0
+            or self.unit_bytes <= 0
+            or self.unit_bytes > ADDRESS_LIMIT >> self.address_bits
+        ):
+            raise ValueError("geometry")
+
+    @property
+    def capacity(self) -> int:
+        return (1 << self.address_bits) * self.unit_bytes
+
+    def contains_byte_range(self, address: int, width: int) -> bool:
+        """Validate an already normalized byte range without scaling again."""
+        return (
+            type(address) is int
+            and type(width) is int
+            and address >= 0
+            and 0 < width <= self.capacity - address
+        )
+
+    def normalize(self, raw_offset: int, width: int, pointer_size: int) -> int:
+        """Normalize an explicitly raw word pointer; reject out-of-model ranges."""
+        if type(pointer_size) is not int or pointer_size != (self.address_bits + 7) // 8:
+            raise ValueError("pointer width")
+        if type(raw_offset) is not int:
+            raise ValueError("address range")
+        address = raw_offset * self.unit_bytes
+        if not self.contains_byte_range(address, width):
+            raise ValueError("address range")
+        return address
+
+
+_BYTE_PROJECTION = AddressSpaceSpec(64, 1)
 
 
 class AccessEvidence(TypedDict):
@@ -42,9 +88,7 @@ def _access(value: object) -> Access:
     space, direction, address, width = value
     if not isinstance(space, str) or not space or direction not in ("READ", "WRITE"):
         raise ValueError("access fields")
-    if type(address) is not int or type(width) is not int:
-        raise ValueError("access fields")
-    if address < 0 or not 0 < width <= ADDRESS_LIMIT - address:
+    if not _BYTE_PROJECTION.contains_byte_range(address, width):
         raise ValueError("access fields")
     return space, direction, address, width
 
