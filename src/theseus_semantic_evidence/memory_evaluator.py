@@ -335,10 +335,10 @@ def evaluate_memory(
         edges = block["edges"]
         if not edges:
             return state.result("MISSING_RETURN")
-        selected = [e for e in edges if choice is None or e["dst"] == choice]
-        if len(selected) != 1:
-            return state.result("UNKNOWN_SUCCESSOR")
-        edge = selected[0]
+        # verify_capture and _branch establish a unique successor.
+        # Fail closed if that invariant is ever violated; never choose the first
+        # of an ambiguous set or fabricate an edge.
+        (edge,) = [e for e in edges if choice is None or e["dst"] == choice]
         state.edges.append((bid, edge["out"], edge["dst"], edge["in"]))
         bid, slot = edge["dst"], edge["in"]
     return state.result("BLOCK_LIMIT")

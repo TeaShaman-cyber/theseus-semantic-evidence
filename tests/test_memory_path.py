@@ -256,3 +256,45 @@ class MemoryPathTests(unittest.TestCase):
         self.assertEqual((result.status, result.history), ("BLOCK_LIMIT", (0, 1)))
         self.assertEqual(result.edges, ((0, 1, 1, 0), (1, 0, 3, 1)))
         self.assertEqual(result.events, (("ram", "WRITE", 6, 2),))
+
+    def test_selected_phi_seed_and_reentry_definition_snapshot(self):
+        blocks = diamond()
+        blocks[3]["ops"][0]["inputs"][1] = param(1)
+        result = self.run_path(blocks, {0: 1, 1: 3})
+        self.assertEqual((result.status, result.return_value), ("RETURN", 0x1234))
+        result = self.run_path(blocks, {0: 1})
+        self.assertEqual(
+            (result.status, result.events), ("UNKNOWN_ADDRESS", (("ram", "WRITE", 6, 2),))
+        )
+        blocks = swap_loop()
+        a = blocks[1]["ops"][0]["output"]
+        blocks[1]["ops"].insert(3, op("temp", "COPY", [a], var("temp", 8)))
+        result = self.run_path(blocks, budget=MemoryBudget(operations=10))
+        self.assertEqual((result.status, result.dispatched), ("OP_LIMIT", 10))
+        self.assertEqual(dict(result.values), {"a": 22, "b": 11, "again": 0})
+        self.assertEqual(result.memory.read("ram", 0, 3), (11, None, 22))
+
+    def test_branch_target_metadata_and_guard_are_distinct(self):
+        ret = block(1, [op("return", "RETURN", [const(0), const(7)])])
+        result = self.run_path(
+            [block(0, [op("branch", "BRANCH", [const(0)])], [edge(0, 1, 0)]), ret]
+        )
+        self.assertEqual((result.status, result.return_value), ("RETURN", 7))
+        invalid = {"space": "register", "offset": "10", "size": 1}
+        result = self.run_path(
+            [block(0, [op("branch", "BRANCH", [invalid])], [edge(0, 1, 0)]), ret]
+        )
+        self.assertEqual((result.status, result.edges), ("UNSUPPORTED_VARNODE", ()))
+        defined = {"space": "ram", "offset": "100", "size": 1, "def": "unvisited"}
+        result = self.run_path(
+            [
+                block(0, [op("branch", "BRANCH", [defined])], [edge(0, 1, 0)]),
+                ret,
+                block(2, [op("unvisited", "COPY", [const(0)], defined)]),
+            ]
+        )
+        self.assertEqual((result.status, result.edges), ("UNSUPPORTED_VARNODE", ()))
+        blocks = diamond()
+        blocks[0]["ops"][0]["inputs"][1] = {"space": "ram", "offset": "4", "size": 1}
+        result = self.run_path(blocks)
+        self.assertEqual((result.status, result.edges), ("UNSUPPORTED_VARNODE", ()))
