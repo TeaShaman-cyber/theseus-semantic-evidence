@@ -231,3 +231,53 @@ class PrefixTests(unittest.TestCase):
         ]
         for cap in (3, 4, 5, 6):
             self.compare(bs, ((99, (0, 1)), (0, (1, 0, 2))), 8, budget=PartitionBudget(cases=cap))
+
+    def test_bounded_rank_rejects_mismatched_coordinates(self):
+        from theseus_semantic_evidence.memory_prefix import _last_rank_within
+
+        for choices, strides in ((((0,),), (1, 2)), (((0,), (1,)), (1,))):
+            with self.assertRaises(ValueError):
+                _last_rank_within(choices, strides, 3)
+
+    def test_last_case_never_computes_new_retention_bounds(self):
+        from dataclasses import replace
+
+        from theseus_semantic_evidence.memory_evaluator import _prepare_memory
+        from theseus_semantic_evidence.memory_prefix import _PrefixCache
+
+        initial = ByteMemory("fixture", "big", {"ram": RAM}, {})
+        packet, scope = _prepare_memory(
+            *capture(diamond()), {}, initial, {1: "ram"}, MemoryBudget(), True
+        )
+        cache = _PrefixCache(packet, scope, ((0, (1, 2)),), 3, 1)
+        with patch.object(cache, "_refine", side_effect=AssertionError("no future case")):
+            cache.replay(replace(scope, seeds=((0, 1),)), 0)
+        self.assertEqual(len(cache.entries), 0)
+
+    def test_bounded_expiry_preserves_ancestor_exact_and_guard_constraints(self):
+        from dataclasses import replace
+
+        from theseus_semantic_evidence.memory_evaluator import _prepare_memory
+        from theseus_semantic_evidence.memory_prefix import _PrefixCache
+
+        initial = ByteMemory("fixture", "big", {"ram": RAM}, {})
+        domains = ((99, (0, 1, 2)), (0, (1, 2, 0)))
+        exact_first = [
+            block(0, [op("save", "COPY", [param(0)], var("save", 1))], [edge(0, 1, 0)]),
+            block(1, [guard("g", param(0), 2, 3)], [edge(0, 3, 0), edge(1, 2, 0)]),
+            block(2, [op("r", "RETURN", [const(0), var("save", 1)])]),
+            block(3, [op("r0", "RETURN", [const(0), const(0)])]),
+        ]
+        guard_first = [
+            block(0, [guard("g", param(0), 1, 3)], [edge(0, 3, 0), edge(1, 1, 0)]),
+            block(1, [op("save", "COPY", [param(0)], var("save", 1))], [edge(0, 2, 0)]),
+            block(2, [op("r", "RETURN", [const(0), var("save", 1)])]),
+            block(3, [op("r0", "RETURN", [const(0), const(0)])]),
+        ]
+        for bs, expected in ((exact_first, {1: 3, 2: 3, 3: 3}), (guard_first, {1: 4, 2: 3, 3: 3})):
+            packet, scope = _prepare_memory(
+                *capture(bs), {}, initial, {1: "ram"}, MemoryBudget(), True
+            )
+            cache = _PrefixCache(packet, scope, domains, 8, 5)
+            cache.replay(replace(scope, seeds=((0, 1), (99, 0))), 0)
+            self.assertEqual({serial: expiry for expiry, serial, _ in cache.expiry}, expected)

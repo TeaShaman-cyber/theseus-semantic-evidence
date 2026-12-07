@@ -69,11 +69,12 @@ def _last_rank_within(
     coordinate, a smaller digit allows the maximal suffix. A matching digit
     instead continues the search under the remaining upper bound.
     """
-    suffix = sum(xs[-1] * stride for xs, stride in zip(choices, strides, strict=True))
+    pairs = tuple(zip(choices, strides, strict=True))
+    suffix = sum(xs[-1] * stride for xs, stride in pairs)
     prefix = 0
     remainder = case_cap - 1
     best = -1
-    for xs, stride in zip(choices, strides, strict=True):
+    for xs, stride in pairs:
         suffix -= xs[-1] * stride
         digit, remainder = divmod(remainder, stride)
         pos = bisect_left(xs, digit)
