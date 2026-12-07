@@ -22,6 +22,7 @@ from theseus_semantic_evidence.memory_evaluator import MemoryBudget, _replay_pre
 from theseus_semantic_evidence.memory_partition import (
     PartitionBudget,
     _guard_class,
+    _possible_reuse,
     _replay_key,
     _reuse_replay,
     evaluate_partition,
@@ -350,3 +351,17 @@ class PartitionTests(unittest.TestCase):
         for mode in ("on", "AUTO", ""):
             with self.assertRaisesRegex(ValueError, "^cache mode$"):
                 self.run_partition((), cache=mode)
+
+    def test_auto_admission_multiple_suffix_dimensions(self):
+        domains = ((0, (0, 1, 2)), (1, (4, 5)), (2, (6, 7, 8)))
+        kinds = {0: True, 1: False, 2: False}
+        # First repeated guard is at index 2, suffix stride is 2*3.
+        for cap in (0, 1, 6, 7, 12):
+            self.assertIs(_possible_reuse(kinds, domains, cap), False)
+        self.assertIs(_possible_reuse(kinds, domains, 13), True)
+
+    def test_auto_admission_truncated_guard_domain(self):
+        domains = ((0, (0, 1, 2, 255)),)
+        self.assertIs(_possible_reuse({0: True}, domains, 2), False)
+        self.assertIs(_possible_reuse({0: True}, domains, 3), True)
+        self.assertIs(_possible_reuse({}, (), 10), False)
