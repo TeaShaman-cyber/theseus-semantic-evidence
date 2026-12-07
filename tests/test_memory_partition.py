@@ -19,7 +19,12 @@ from test_memory_path import (
 
 from theseus_semantic_evidence.memory import ByteMemory
 from theseus_semantic_evidence.memory_evaluator import MemoryBudget, _replay_prepared
-from theseus_semantic_evidence.memory_partition import PartitionBudget, evaluate_partition
+from theseus_semantic_evidence.memory_partition import (
+    PartitionBudget,
+    _guard_class,
+    _replay_key,
+    evaluate_partition,
+)
 
 
 class PartitionTests(unittest.TestCase):
@@ -255,3 +260,21 @@ class PartitionTests(unittest.TestCase):
             block(4, [op("r4", "RETURN", [const(0), const(2)])]),
         ]
         self.assert_cached(((0, (0, 1, 2, 255, 256)),), 3, blocks=blocks)
+
+    def test_guard_class_matches_formal_model(self):
+        self.assertEqual(
+            [_guard_class(v) for v in (0, 1, 2, 255, 256, 2**64 - 1)], [0, 1, 1, 1, None, None]
+        )
+
+    def test_replay_key_rejects_mismatched_assignment_arity(self):
+        for keys, values in (((0, 1), (1,)), ((0,), (1, 2))):
+            with self.assertRaises(ValueError):
+                _replay_key({0: True, 1: False}, keys, values, MemoryBudget())
+
+    def test_disabled_cache_does_not_scan_observation_keys(self):
+        with patch(
+            "theseus_semantic_evidence.memory_partition._seed_kinds",
+            side_effect=AssertionError("disabled cache must not scan"),
+        ):
+            result = self.run_partition(((0, (0, 1)),))
+            self.assertEqual(len(result.cases), 2)
