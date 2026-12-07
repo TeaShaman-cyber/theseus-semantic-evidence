@@ -56,7 +56,7 @@ def _scalar_shape(op: dict[str, Any], values: Values) -> str | None:
     if output is not None and output["space"] not in ("register", "unique"):
         return "UNSUPPORTED_VARNODE"
     for v in operands:
-        if "def" in v and ("param" in v or v["space"] == "const" or v["def"] not in values):
+        if "def" in v and ("param" in v or v["def"] not in values):
             return "UNSUPPORTED_DEFINITION"
     return None
 
@@ -78,7 +78,10 @@ class _Replay:
         inputs = op["inputs"]
         if inputs[0]["space"] != "const" or inputs[0]["size"] != 4:
             return "UNSUPPORTED_SHAPE"
-        space = spaces.get(args[0]) if args[0] is not None else None
+        sid = args[0]
+        if sid is None:
+            return "UNKNOWN_SPACE"
+        space = spaces.get(sid)
         if space is None or space not in self.memory.spaces:
             return "UNKNOWN_SPACE"
         if args[1] is None:

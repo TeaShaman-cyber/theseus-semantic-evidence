@@ -106,12 +106,12 @@ class MemoryEvaluatorTests(unittest.TestCase):
         self.assertNotEqual(
             self.run_ops().scope, self.run_ops(budget=MemoryBudget(operations=4)).scope
         )
-        with self.assertRaisesRegex(ValueError, "capture limit"):
+        with self.assertRaisesRegex(ValueError, "^capture limit$"):
             self.run_ops(budget=MemoryBudget(capture_bytes=1))
-        with self.assertRaisesRegex(ValueError, "budget"):
+        with self.assertRaisesRegex(ValueError, "^budget$"):
             MemoryBudget(operations=-1)
         initial = ByteMemory("fixture", "big", {"ram": AddressSpaceSpec(16, 2)}, {("ram", 0): 1})
-        with self.assertRaisesRegex(ValueError, "initial cell limit"):
+        with self.assertRaisesRegex(ValueError, "^initial cell limit$"):
             self.run_ops(memory=initial, budget=MemoryBudget(cells=0))
 
     def test_partial_overlap_and_order(self):
@@ -139,7 +139,8 @@ class MemoryEvaluatorTests(unittest.TestCase):
         self.assertEqual((r.status, r.dispatched, r.return_reached), ("OP_LIMIT", 1, False))
         r = self.run_ops(budget=MemoryBudget(operations=0))
         self.assertEqual((r.status, r.dispatched, r.events), ("OP_LIMIT", 0, ()))
-        self.assertEqual(self.run_ops([copy]).status, "MISSING_RETURN")
+        r = self.run_ops([copy])
+        self.assertEqual((r.status, r.dispatched), ("MISSING_RETURN", 1))
 
     def test_stop_reasons_and_return_reachability(self):
         for changed, expected in (
@@ -161,7 +162,7 @@ class MemoryEvaluatorTests(unittest.TestCase):
     def test_definition_and_scope_rejection(self):
         before = op("first", "STORE", [SID, param(0), OUT])
         r = self.run_ops([before, LOAD, RET])
-        self.assertEqual((r.status, r.events), ("UNSUPPORTED_DEFINITION", ()))
+        self.assertEqual((r.status, r.events, r.dispatched), ("UNSUPPORTED_DEFINITION", (), 1))
         r = self.run_ops([STORE, LOAD, {**RET, "inputs": [const(0), {**OUT, "param": 0}]}])
         self.assertEqual((r.status, r.return_reached), ("UNSUPPORTED_DEFINITION", True))
         for seeds in ({-1: 0}, {0: -1}, {True: 1}, {0: True}, {0: 2**64}):
@@ -186,6 +187,9 @@ class MemoryEvaluatorTests(unittest.TestCase):
         self.assertEqual(r.scope.seeds, ((0, 0x1234), (1, 0xABCD)))
         self.assertEqual(r.scope.spaces, ((1, "ram"),))
         self.assertEqual(r.scope.initial, initial)
+        raw, record = capture(OPS)
+        self.assertEqual(r.scope.packet_sha256, hashlib.sha256(raw).hexdigest())
+        self.assertEqual(r.scope.identity, tuple(sorted(record["identity"].items())))
         self.assertEqual(r.memory.read("ram", 0x2468, 2), (0xCD, 0xAB))
         self.assertEqual(r.return_value, 0xABCD)
         self.assertEqual(dict(initial.known), {})
@@ -199,3 +203,58 @@ class MemoryEvaluatorTests(unittest.TestCase):
         initial = ByteMemory("fixture", "big", {"ram": AddressSpaceSpec(16, 2)}, {})
         r = evaluate_memory(raw, rec, {}, initial, spaces={1: "ram"}, budget=MemoryBudget())
         self.assertEqual((r.status, r.dispatched, r.events), ("UNSUPPORTED_CFG", 0, ()))
+
+    def test_exact_admission_limits_and_unknown_write(self):
+        raw, _ = capture(OPS)
+        r = self.run_ops(budget=MemoryBudget(capture_bytes=len(raw), assumptions=4, cells=2))
+        self.assertEqual(r.status, "RETURN")
+        with self.assertRaisesRegex(ValueError, "^assumption limit$"):
+            self.run_ops(budget=MemoryBudget(assumptions=3))
+        r = self.run_ops(seeds={0: 0x1234}, budget=MemoryBudget(cells=0))
+        self.assertEqual(
+            (r.status, r.dispatched, r.events),
+            ("UNKNOWN_RETURN", 3, (("ram", "WRITE", 0x2468, 2), ("ram", "READ", 0x2468, 2))),
+        )
+        initial = ByteMemory("fixture", "big", {"ram": AddressSpaceSpec(16, 2)}, {("ram", 0): 1})
+        r = self.run_ops(seeds={0: 0x1234}, memory=initial, budget=MemoryBudget(cells=1))
+        self.assertEqual(r.memory, initial)
+        self.assertEqual(r.status, "UNKNOWN_RETURN")
+
+    def test_assumption_integer_boundaries(self):
+        r = self.run_ops(
+            seeds={0: 0, 1: 0, 2**64 - 1: 2**64 - 1}, spaces={1: "ram", 0: "ram", 2**64 - 1: "ram"}
+        )
+        self.assertEqual((r.status, r.return_value), ("RETURN", 0))
+        for seeds in ({2**64: 0},):
+            with self.assertRaisesRegex(ValueError, "^seed$"):
+                self.run_ops(seeds=seeds)
+        for mapping in ({-1: "ram"}, {2**64: "ram"}, {1: 2}):
+            with self.assertRaisesRegex(ValueError, "^space mapping$"):
+                self.run_ops(spaces=mapping)
+        self.assertEqual(self.run_ops(spaces={1: "missing"}).status, "UNKNOWN_SPACE")
+
+    def test_pointer_and_space_id_boundary(self):
+        initial = ByteMemory("fixture", "big", {"ram": AddressSpaceSpec(9, 2)}, {})
+        r = self.run_ops(seeds={0: 511, 1: 1}, memory=initial)
+        self.assertEqual((r.status, r.return_value), ("RETURN", 1))
+        r = self.run_ops([op("write", "STORE", [const(2**32, 4), param(0), param(1)]), LOAD, RET])
+        self.assertEqual((r.status, r.events), ("UNKNOWN_SPACE", ()))
+
+    def test_output_shapes(self):
+        for output in ({**OUT, "space": "ram"}, {**OUT, "space": "const"}):
+            r = self.run_ops([op("read", "COPY", [const(1)], output)])
+            self.assertEqual((r.status, r.dispatched, r.events), ("UNSUPPORTED_VARNODE", 1, ()))
+        output = {**OUT, "space": "register"}
+        r = self.run_ops(
+            [op("read", "COPY", [const(1)], output), {**RET, "inputs": [const(0), output]}]
+        )
+        self.assertEqual((r.status, r.return_value), ("RETURN", 1))
+        for bad in (
+            op("read", "COPY", [], OUT),
+            op("read", "COPY", [const(1)]),
+            op("read", "COPY", [const(1, 1)], OUT),
+        ):
+            r = self.run_ops([bad])
+            self.assertEqual(
+                (r.status, r.dispatched, r.return_reached), ("UNSUPPORTED_SHAPE", 1, False)
+            )
