@@ -61,17 +61,18 @@ class Evaluation:
     reads: list[Access]
     history: list[int]
     scope: EvaluationScope
+    return_reached: bool
 
     @property
     def path_outcome(self) -> Literal["RETURN_REACHED", "INCOMPLETE"]:
-        """Report CFG return reachability separately from value knowledge.
+        """Report RETURN instruction reachability separately from evaluation status.
 
-        INCOMPLETE means this bounded evaluator stopped before a RETURN op.
-        It is not a target exception, an atomic rollback, or a hardware result.
+        RETURN_REACHED means the evaluator dispatched a RETURN operation, even
+        if its shape is unsupported or its return value is unknown. INCOMPLETE
+        means evaluation stopped before dispatching RETURN. Neither outcome is
+        a target exception, an atomic rollback, or a hardware result.
         """
-        if self.status in ("RETURN", "UNKNOWN_RETURN"):
-            return "RETURN_REACHED"
-        return "INCOMPLETE"
+        return "RETURN_REACHED" if self.return_reached else "INCOMPLETE"
 
 
 def _bounded(value: object, size: int) -> int | None:
@@ -119,11 +120,13 @@ class _State:
     values: Values
     reads: list[Access]
     history: list[int]
-
     scope: EvaluationScope
+    return_reached: bool = False
 
     def result(self, status: str, value: int | None = None) -> Evaluation:
-        return Evaluation(status, value, self.reads, self.history, self.scope)
+        return Evaluation(
+            status, value, self.reads, self.history, self.scope, self.return_reached
+        )
 
 
 def _data(
@@ -174,6 +177,8 @@ def _step(
         code = op["code"]
         if code == "MULTIEQUAL":
             continue
+        if code == "RETURN":
+            state.return_reached = True
         args = [_operand(v, state.values, seeds) for v in op["inputs"]]
         if code in ("CBRANCH", "BRANCH", "RETURN") and op.get("output") is not None:
             return state.result("UNSUPPORTED_SHAPE")

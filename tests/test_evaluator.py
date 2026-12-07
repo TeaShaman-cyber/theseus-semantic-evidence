@@ -96,6 +96,16 @@ class EvaluatorTests(unittest.TestCase):
         )
         self.assertEqual((stopped.status, stopped.path_outcome), ("BLOCK_LIMIT", "INCOMPLETE"))
 
+    def test_path_outcome_records_malformed_return_instruction_reached(self):
+        def bad_return(packet):
+            packet["blocks"][-1]["ops"][-1]["inputs"].pop()
+
+        result = self.changed("loop", bad_return, {0: 0x2000, 1: 0})
+        self.assertEqual(
+            (result.status, result.path_outcome),
+            ("UNSUPPORTED_SHAPE", "RETURN_REACHED"),
+        )
+
     def test_incomplete_result_preserves_prefix_reads_before_unsupported_operation(self):
         raw, record = capture("loop")
         packet = json.loads(raw)
