@@ -1,0 +1,171 @@
+{
+  "counts": {
+    "transfer_boundaries": 216,
+    "transfer_memory": 1222,
+    "transfer_scenarios": 2,
+    "transfer_states": 2426
+  },
+  "duckdb": "1.5.5",
+  "logical_sha256": "4df0bd8da4cfee9d8c37d6e6be50d457de47fbec28389fbb70aa2694c49285ed",
+  "samples": [
+    {
+      "order": [
+        "json512",
+        "batch128",
+        "strict512"
+      ],
+      "results": {
+        "batch128": {
+          "connect_checkpoint_close_ns": 51398199,
+          "cpu_ns": 4000343651,
+          "database_bytes": 1585152,
+          "export_ns": 12771122,
+          "materialize_ns": 3770485838,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 194363844,
+          "wall_ns": 4029024802
+        },
+        "json512": {
+          "connect_checkpoint_close_ns": 55026148,
+          "cpu_ns": 647486039,
+          "database_bytes": 1585152,
+          "export_ns": 25826527,
+          "materialize_ns": 330965809,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 247386663,
+          "wall_ns": 659211246
+        },
+        "strict512": {
+          "connect_checkpoint_close_ns": 55524877,
+          "cpu_ns": 602615753,
+          "database_bytes": 1585152,
+          "export_ns": 15679768,
+          "materialize_ns": 308932022,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 233372731,
+          "wall_ns": 613515417
+        }
+      }
+    },
+    {
+      "order": [
+        "strict512",
+        "batch128",
+        "json512"
+      ],
+      "results": {
+        "batch128": {
+          "connect_checkpoint_close_ns": 65081748,
+          "cpu_ns": 3771690854,
+          "database_bytes": 1585152,
+          "export_ns": 11827948,
+          "materialize_ns": 3507504552,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 195039512,
+          "wall_ns": 3779460491
+        },
+        "json512": {
+          "connect_checkpoint_close_ns": 34697626,
+          "cpu_ns": 699451306,
+          "database_bytes": 1585152,
+          "export_ns": 37161185,
+          "materialize_ns": 329187723,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 307320751,
+          "wall_ns": 708374055
+        },
+        "strict512": {
+          "connect_checkpoint_close_ns": 40297988,
+          "cpu_ns": 604353217,
+          "database_bytes": 1585152,
+          "export_ns": 12134954,
+          "materialize_ns": 347622563,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 215514598,
+          "wall_ns": 615575922
+        }
+      }
+    },
+    {
+      "order": [
+        "batch128",
+        "strict512",
+        "json512"
+      ],
+      "results": {
+        "batch128": {
+          "connect_checkpoint_close_ns": 69913933,
+          "cpu_ns": 5373413921,
+          "database_bytes": 1585152,
+          "export_ns": 12020801,
+          "materialize_ns": 5172935285,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 178630485,
+          "wall_ns": 5433505211
+        },
+        "json512": {
+          "connect_checkpoint_close_ns": 55690719,
+          "cpu_ns": 595511039,
+          "database_bytes": 1585152,
+          "export_ns": 16378190,
+          "materialize_ns": 347172010,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 180011708,
+          "wall_ns": 599256973
+        },
+        "strict512": {
+          "connect_checkpoint_close_ns": 39816223,
+          "cpu_ns": 610120896,
+          "database_bytes": 1585152,
+          "export_ns": 14333611,
+          "materialize_ns": 382033164,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 185605479,
+          "wall_ns": 621793405
+        }
+      }
+    },
+    {
+      "order": [
+        "json512",
+        "strict512",
+        "batch128"
+      ],
+      "results": {
+        "batch128": {
+          "connect_checkpoint_close_ns": 62312436,
+          "cpu_ns": 4863637203,
+          "database_bytes": 1585152,
+          "export_ns": 20492792,
+          "materialize_ns": 4556401558,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 240794044,
+          "wall_ns": 4880006399
+        },
+        "json512": {
+          "connect_checkpoint_close_ns": 67590655,
+          "cpu_ns": 619665119,
+          "database_bytes": 1585152,
+          "export_ns": 19295220,
+          "materialize_ns": 340465695,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 200392259,
+          "wall_ns": 627748095
+        },
+        "strict512": {
+          "connect_checkpoint_close_ns": 54601512,
+          "cpu_ns": 616574772,
+          "database_bytes": 1585152,
+          "export_ns": 18476384,
+          "materialize_ns": 348925357,
+          "parquet_bytes": 17262,
+          "reopen_verify_ns": 215812101,
+          "wall_ns": 637819370
+        }
+      }
+    }
+  ],
+  "source_analyzer_sha256": "5d847758f512c3432fe8e87437a85e7154db5bf7333f97e09662008650eaee4a",
+  "source_files_unchanged": true,
+  "verified_builds": 15
+}
