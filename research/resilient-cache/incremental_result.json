@@ -1,0 +1,181 @@
+{
+  "archive_bytes": 39846,
+  "final_rules": {
+    "consensus": [
+      [
+        [
+          2,
+          2,
+          1
+        ],
+        "direct"
+      ]
+    ],
+    "strict": []
+  },
+  "fresh": [
+    {
+      "capture_ns": 58456,
+      "case": {
+        "exact": {
+          "compact": 12000670,
+          "direct": 47314462,
+          "journal": 4551591
+        },
+        "ident": "fresh:1592036:0",
+        "key": [
+          0,
+          0,
+          0
+        ],
+        "lower": {},
+        "seed": "1592036"
+      },
+      "phase": "warm",
+      "update_ns": 149828
+    },
+    {
+      "capture_ns": 69686,
+      "case": {
+        "exact": {
+          "compact": 6676176,
+          "direct": 4860578,
+          "journal": 6151542
+        },
+        "ident": "fresh:1592036:8",
+        "key": [
+          2,
+          2,
+          1
+        ],
+        "lower": {},
+        "seed": "1592036"
+      },
+      "phase": "cold",
+      "update_ns": 163519
+    },
+    {
+      "capture_ns": 60858,
+      "case": {
+        "exact": {
+          "compact": 7481021,
+          "direct": 45224822,
+          "journal": 5845936
+        },
+        "ident": "fresh:1592036:16",
+        "key": [
+          0,
+          0,
+          0
+        ],
+        "lower": {},
+        "seed": "1592036"
+      },
+      "phase": "warm",
+      "update_ns": 159883
+    },
+    {
+      "capture_ns": 50130,
+      "case": {
+        "exact": {
+          "compact": 6514540,
+          "direct": 31916808,
+          "journal": 5091686
+        },
+        "ident": "fresh:1592037:0",
+        "key": [
+          0,
+          0,
+          0
+        ],
+        "lower": {},
+        "seed": "1592037"
+      },
+      "phase": "warm",
+      "update_ns": 112932
+    },
+    {
+      "capture_ns": 33428,
+      "case": {
+        "exact": {
+          "compact": 2447371,
+          "direct": 1295731,
+          "journal": 2247865
+        },
+        "ident": "fresh:1592037:8",
+        "key": [
+          2,
+          2,
+          1
+        ],
+        "lower": {},
+        "seed": "1592037"
+      },
+      "phase": "cold",
+      "update_ns": 257852
+    },
+    {
+      "capture_ns": 41197,
+      "case": {
+        "exact": {
+          "compact": 4713744,
+          "direct": 33550811,
+          "journal": 4720848
+        },
+        "ident": "fresh:1592037:16",
+        "key": [
+          0,
+          0,
+          0
+        ],
+        "lower": {},
+        "seed": "1592037"
+      },
+      "phase": "warm",
+      "update_ns": 93543
+    }
+  ],
+  "fresh_queries": 4608,
+  "historical_cases": 184,
+  "prefix_checks": 3312,
+  "restore_ns": 4679959,
+  "source_sha256": "34fe76d454d1b89e446c359298fa3fb252a847c66c8c758105e8abc404852204",
+  "timings": [
+    {
+      "batch_ns": 106682862,
+      "incremental_ns": 6835313
+    },
+    {
+      "batch_ns": 104563199,
+      "incremental_ns": 6216557
+    },
+    {
+      "batch_ns": 98015505,
+      "incremental_ns": 6093091
+    },
+    {
+      "batch_ns": 97549808,
+      "incremental_ns": 5716009
+    },
+    {
+      "batch_ns": 120066527,
+      "incremental_ns": 7708573
+    },
+    {
+      "batch_ns": 103579734,
+      "incremental_ns": 6739660
+    },
+    {
+      "batch_ns": 117541906,
+      "incremental_ns": 7880818
+    },
+    {
+      "batch_ns": 142862797,
+      "incremental_ns": 14555122
+    },
+    {
+      "batch_ns": 110549972,
+      "incremental_ns": 8113990
+    }
+  ]
+}
