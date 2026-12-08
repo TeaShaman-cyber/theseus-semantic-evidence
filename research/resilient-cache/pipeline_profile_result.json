@@ -1,0 +1,2221 @@
+{
+  "affinity": [
+    0
+  ],
+  "checks": {
+    "archived": 1212,
+    "boundary": 3636,
+    "timed": 10908
+  },
+  "memory_sha256": "d407f4dcde9b6c67d7f2fea24df936504d4ba55fec65585287244c122b88957c",
+  "profile": [
+    {
+      "calls": 606,
+      "cumulative_s": 10.972710236000001,
+      "file": "criteria_capture.py",
+      "function": "analyze_path",
+      "line": 10,
+      "primitive_calls": 606,
+      "self_s": 0.094869729
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 5.42252679,
+      "file": "slice_replay.py",
+      "function": "run",
+      "line": 15,
+      "primitive_calls": 1212,
+      "self_s": 0.10602
+    },
+    {
+      "calls": 37628,
+      "cumulative_s": 4.699872991,
+      "file": "slice_replay.py",
+      "function": "put",
+      "line": 20,
+      "primitive_calls": 37628,
+      "self_s": 0.0326185
+    },
+    {
+      "calls": 37628,
+      "cumulative_s": 4.6672544910000004,
+      "file": "memory.py",
+      "function": "write_int",
+      "line": 91,
+      "primitive_calls": 37628,
+      "self_s": 0.07997119000000001
+    },
+    {
+      "calls": 37628,
+      "cumulative_s": 4.522178086,
+      "file": "memory.py",
+      "function": "write",
+      "line": 57,
+      "primitive_calls": 37628,
+      "self_s": 0.250012632
+    },
+    {
+      "calls": 38840,
+      "cumulative_s": 4.219708033,
+      "file": "<string>",
+      "function": "__init__",
+      "line": 2,
+      "primitive_calls": 38840,
+      "self_s": 0.034711965000000004
+    },
+    {
+      "calls": 38840,
+      "cumulative_s": 4.184996068,
+      "file": "memory.py",
+      "function": "__post_init__",
+      "line": 31,
+      "primitive_calls": 38840,
+      "self_s": 1.197330131
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 3.399981994,
+      "file": "value_slice.py",
+      "function": "analyze",
+      "line": 10,
+      "primitive_calls": 606,
+      "self_s": 0.084707533
+    },
+    {
+      "calls": 19532,
+      "cumulative_s": 3.2492958130000003,
+      "file": "slice_replay.py",
+      "function": "write",
+      "line": 32,
+      "primitive_calls": 19532,
+      "self_s": 0.015443825000000001
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 3.2111529450000003,
+      "file": "criteria_capture.py",
+      "function": "<dictcomp>",
+      "line": 16,
+      "primitive_calls": 606,
+      "self_s": 0.181252247
+    },
+    {
+      "calls": 287126,
+      "cumulative_s": 3.029900698,
+      "file": "ast.py",
+      "function": "literal_eval",
+      "line": 54,
+      "primitive_calls": 287126,
+      "self_s": 0.5643130740000001
+    },
+    {
+      "calls": 2606164,
+      "cumulative_s": 2.7321867770000003,
+      "file": "memory.py",
+      "function": "_range",
+      "line": 48,
+      "primitive_calls": 2606164,
+      "self_s": 0.971243556
+    },
+    {
+      "calls": 287126,
+      "cumulative_s": 1.6470525580000002,
+      "file": "ast.py",
+      "function": "parse",
+      "line": 33,
+      "primitive_calls": 287126,
+      "self_s": 0.112442835
+    },
+    {
+      "calls": 2606164,
+      "cumulative_s": 1.547443388,
+      "file": "access.py",
+      "function": "contains_byte_range",
+      "line": 38,
+      "primitive_calls": 2606164,
+      "self_s": 1.124204766
+    },
+    {
+      "calls": 287126,
+      "cumulative_s": 1.5102012550000001,
+      "file": "~",
+      "function": "<built-in method builtins.compile>",
+      "line": 0,
+      "primitive_calls": 287126,
+      "self_s": 1.5102012550000001
+    },
+    {
+      "calls": 6538,
+      "cumulative_s": 0.817818825,
+      "file": "criteria_capture.py",
+      "function": "record",
+      "line": 65,
+      "primitive_calls": 6538,
+      "self_s": 0.02768999
+    },
+    {
+      "calls": 1249974,
+      "cumulative_s": 0.772142414,
+      "file": "ast.py",
+      "function": "_convert",
+      "line": 84,
+      "primitive_calls": 287126,
+      "self_s": 0.6883748540000001
+    },
+    {
+      "calls": 13076,
+      "cumulative_s": 0.7539686590000001,
+      "file": "criteria_capture.py",
+      "function": "closure",
+      "line": 50,
+      "primitive_calls": 13076,
+      "self_s": 0.39713545800000005
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.58339279,
+      "file": "criteria_capture.py",
+      "function": "<dictcomp>",
+      "line": 76,
+      "primitive_calls": 606,
+      "self_s": 0.24704397600000003
+    },
+    {
+      "calls": 2606164,
+      "cumulative_s": 0.423238622,
+      "file": "access.py",
+      "function": "capacity",
+      "line": 34,
+      "primitive_calls": 2606164,
+      "self_s": 0.423238622
+    },
+    {
+      "calls": 2486152,
+      "cumulative_s": 0.399856241,
+      "file": "memory.py",
+      "function": "_known_byte",
+      "line": 14,
+      "primitive_calls": 2486152,
+      "self_s": 0.399856241
+    },
+    {
+      "calls": 44756,
+      "cumulative_s": 0.33473646,
+      "file": "memory.py",
+      "function": "read_int",
+      "line": 83,
+      "primitive_calls": 44756,
+      "self_s": 0.077666709
+    },
+    {
+      "calls": 464644,
+      "cumulative_s": 0.291536689,
+      "file": "~",
+      "function": "<built-in method builtins.sorted>",
+      "line": 0,
+      "primitive_calls": 464644,
+      "self_s": 0.197492203
+    },
+    {
+      "calls": 20292,
+      "cumulative_s": 0.273640586,
+      "file": "slice_replay.py",
+      "function": "<listcomp>",
+      "line": 65,
+      "primitive_calls": 20292,
+      "self_s": 0.015925945
+    },
+    {
+      "calls": 36956,
+      "cumulative_s": 0.258824525,
+      "file": "slice_replay.py",
+      "function": "read",
+      "line": 27,
+      "primitive_calls": 36956,
+      "self_s": 0.032066204
+    },
+    {
+      "calls": 28632,
+      "cumulative_s": 0.25333046800000003,
+      "file": "slice_replay.py",
+      "function": "get",
+      "line": 23,
+      "primitive_calls": 28632,
+      "self_s": 0.013347900000000001
+    },
+    {
+      "calls": 2816692,
+      "cumulative_s": 0.24423016800000003,
+      "file": "~",
+      "function": "<method 'get' of 'mappingproxy' objects>",
+      "line": 0,
+      "primitive_calls": 2816692,
+      "self_s": 0.24423016800000003
+    },
+    {
+      "calls": 44756,
+      "cumulative_s": 0.227381887,
+      "file": "memory.py",
+      "function": "read",
+      "line": 53,
+      "primitive_calls": 44756,
+      "self_s": 0.074198285
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.19749481600000002,
+      "file": "value_slice.py",
+      "function": "<dictcomp>",
+      "line": 98,
+      "primitive_calls": 606,
+      "self_s": 0.065869788
+    },
+    {
+      "calls": 5932,
+      "cumulative_s": 0.16225729,
+      "file": "value_slice.py",
+      "function": "closure",
+      "line": 81,
+      "primitive_calls": 5932,
+      "self_s": 0.08906136
+    },
+    {
+      "calls": 2675078,
+      "cumulative_s": 0.152253294,
+      "file": "~",
+      "function": "<built-in method builtins.isinstance>",
+      "line": 0,
+      "primitive_calls": 2675078,
+      "self_s": 0.152253294
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.149968166,
+      "file": "slice_replay.py",
+      "function": "digest",
+      "line": 10,
+      "primitive_calls": 1212,
+      "self_s": 0.007956204
+    },
+    {
+      "calls": 51028,
+      "cumulative_s": 0.147025335,
+      "file": "~",
+      "function": "<built-in method builtins.all>",
+      "line": 0,
+      "primitive_calls": 51028,
+      "self_s": 0.045423045
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.1219007,
+      "file": "__init__.py",
+      "function": "dumps",
+      "line": 183,
+      "primitive_calls": 1212,
+      "self_s": 0.010104983000000001
+    },
+    {
+      "calls": 1094516,
+      "cumulative_s": 0.11427469500000001,
+      "file": "~",
+      "function": "<method 'get' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 1094516,
+      "self_s": 0.11427469500000001
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.10906731300000001,
+      "file": "encoder.py",
+      "function": "encode",
+      "line": 183,
+      "primitive_calls": 1212,
+      "self_s": 0.010475124
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.10895283200000001,
+      "file": "slice_replay.py",
+      "function": "result",
+      "line": 35,
+      "primitive_calls": 1212,
+      "self_s": 0.006653369
+    },
+    {
+      "calls": 70462,
+      "cumulative_s": 0.105090426,
+      "file": "value_slice.py",
+      "function": "<listcomp>",
+      "line": 98,
+      "primitive_calls": 70462,
+      "self_s": 0.105090426
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.09768312900000001,
+      "file": "encoder.py",
+      "function": "iterencode",
+      "line": 205,
+      "primitive_calls": 1212,
+      "self_s": 0.09768312900000001
+    },
+    {
+      "calls": 255284,
+      "cumulative_s": 0.09621565900000001,
+      "file": "memory.py",
+      "function": "<genexpr>",
+      "line": 55,
+      "primitive_calls": 255284,
+      "self_s": 0.065485324
+    },
+    {
+      "calls": 7850,
+      "cumulative_s": 0.08859744700000001,
+      "file": "value_slice.py",
+      "function": "<listcomp>",
+      "line": 80,
+      "primitive_calls": 7850,
+      "self_s": 0.014224379
+    },
+    {
+      "calls": 72848,
+      "cumulative_s": 0.087347108,
+      "file": "criteria_capture.py",
+      "function": "<listcomp>",
+      "line": 76,
+      "primitive_calls": 72848,
+      "self_s": 0.087347108
+    },
+    {
+      "calls": 44490,
+      "cumulative_s": 0.08615249900000001,
+      "file": "value_slice.py",
+      "function": "node",
+      "line": 38,
+      "primitive_calls": 44490,
+      "self_s": 0.033608209
+    },
+    {
+      "calls": 72848,
+      "cumulative_s": 0.062142802000000004,
+      "file": "criteria_capture.py",
+      "function": "<listcomp>",
+      "line": 79,
+      "primitive_calls": 72848,
+      "self_s": 0.062142802000000004
+    },
+    {
+      "calls": 496758,
+      "cumulative_s": 0.061618977000000005,
+      "file": "~",
+      "function": "<method 'extend' of 'list' objects>",
+      "line": 0,
+      "primitive_calls": 496758,
+      "self_s": 0.061618977000000005
+    },
+    {
+      "calls": 72848,
+      "cumulative_s": 0.059494053000000005,
+      "file": "criteria_capture.py",
+      "function": "<listcomp>",
+      "line": 77,
+      "primitive_calls": 72848,
+      "self_s": 0.059494053000000005
+    },
+    {
+      "calls": 251152,
+      "cumulative_s": 0.058807641,
+      "file": "criteria_capture.py",
+      "function": "<genexpr>",
+      "line": 49,
+      "primitive_calls": 251152,
+      "self_s": 0.058372820000000006
+    },
+    {
+      "calls": 333400,
+      "cumulative_s": 0.038925875000000006,
+      "file": "~",
+      "function": "<method 'add' of 'set' objects>",
+      "line": 0,
+      "primitive_calls": 333400,
+      "self_s": 0.038925875000000006
+    },
+    {
+      "calls": 7850,
+      "cumulative_s": 0.034720898,
+      "file": "value_slice.py",
+      "function": "<listcomp>",
+      "line": 71,
+      "primitive_calls": 7850,
+      "self_s": 0.005004624
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.034270163,
+      "file": "byte_origin.py",
+      "function": "origins",
+      "line": 6,
+      "primitive_calls": 606,
+      "self_s": 0.01406038
+    },
+    {
+      "calls": 333490,
+      "cumulative_s": 0.031691281,
+      "file": "~",
+      "function": "<method 'pop' of 'list' objects>",
+      "line": 0,
+      "primitive_calls": 333490,
+      "self_s": 0.031691281
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.031323183000000004,
+      "file": "slice_replay.py",
+      "function": "<dictcomp>",
+      "line": 39,
+      "primitive_calls": 1212,
+      "self_s": 0.004659801
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.030401547,
+      "file": "slice_replay.py",
+      "function": "<dictcomp>",
+      "line": 40,
+      "primitive_calls": 1212,
+      "self_s": 0.00288577
+    },
+    {
+      "calls": 13796,
+      "cumulative_s": 0.03023651,
+      "file": "value_slice.py",
+      "function": "read",
+      "line": 30,
+      "primitive_calls": 13796,
+      "self_s": 0.015190098
+    },
+    {
+      "calls": 261154,
+      "cumulative_s": 0.028878825,
+      "file": "value_slice.py",
+      "function": "<genexpr>",
+      "line": 40,
+      "primitive_calls": 261154,
+      "self_s": 0.028878825
+    },
+    {
+      "calls": 72848,
+      "cumulative_s": 0.026570251000000003,
+      "file": "criteria_capture.py",
+      "function": "<listcomp>",
+      "line": 78,
+      "primitive_calls": 72848,
+      "self_s": 0.026570251000000003
+    },
+    {
+      "calls": 78760,
+      "cumulative_s": 0.024615982,
+      "file": "criteria_capture.py",
+      "function": "<genexpr>",
+      "line": 61,
+      "primitive_calls": 78760,
+      "self_s": 0.024615982
+    },
+    {
+      "calls": 9766,
+      "cumulative_s": 0.020355434000000002,
+      "file": "criteria_capture.py",
+      "function": "write",
+      "line": 24,
+      "primitive_calls": 9766,
+      "self_s": 0.020355434000000002
+    },
+    {
+      "calls": 13076,
+      "cumulative_s": 0.020056068,
+      "file": "criteria_capture.py",
+      "function": "<setcomp>",
+      "line": 58,
+      "primitive_calls": 13076,
+      "self_s": 0.020056068
+    },
+    {
+      "calls": 54356,
+      "cumulative_s": 0.019997075,
+      "file": "criteria_capture.py",
+      "function": "<genexpr>",
+      "line": 60,
+      "primitive_calls": 54356,
+      "self_s": 0.019997075
+    },
+    {
+      "calls": 287126,
+      "cumulative_s": 0.019756603,
+      "file": "~",
+      "function": "<method 'lstrip' of 'str' objects>",
+      "line": 0,
+      "primitive_calls": 287126,
+      "self_s": 0.019756603
+    },
+    {
+      "calls": 23000,
+      "cumulative_s": 0.018347391,
+      "file": "value_slice.py",
+      "function": "union",
+      "line": 43,
+      "primitive_calls": 23000,
+      "self_s": 0.009795684
+    },
+    {
+      "calls": 21080,
+      "cumulative_s": 0.018081187000000002,
+      "file": "criteria_capture.py",
+      "function": "<genexpr>",
+      "line": 63,
+      "primitive_calls": 21080,
+      "self_s": 0.018081187000000002
+    },
+    {
+      "calls": 13076,
+      "cumulative_s": 0.018032359,
+      "file": "criteria_capture.py",
+      "function": "<setcomp>",
+      "line": 59,
+      "primitive_calls": 13076,
+      "self_s": 0.018032359
+    },
+    {
+      "calls": 210528,
+      "cumulative_s": 0.017884381,
+      "file": "~",
+      "function": "<method 'append' of 'bytearray' objects>",
+      "line": 0,
+      "primitive_calls": 210528,
+      "self_s": 0.017884381
+    },
+    {
+      "calls": 4818,
+      "cumulative_s": 0.017621719,
+      "file": "~",
+      "function": "<built-in method builtins.any>",
+      "line": 0,
+      "primitive_calls": 4818,
+      "self_s": 0.008765644000000001
+    },
+    {
+      "calls": 9766,
+      "cumulative_s": 0.016570154,
+      "file": "value_slice.py",
+      "function": "write",
+      "line": 34,
+      "primitive_calls": 9766,
+      "self_s": 0.015073439000000001
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.015454158,
+      "file": "~",
+      "function": "<built-in method _hashlib.openssl_sha256>",
+      "line": 0,
+      "primitive_calls": 1212,
+      "self_s": 0.015454158
+    },
+    {
+      "calls": 13436,
+      "cumulative_s": 0.014927540000000001,
+      "file": "criteria_capture.py",
+      "function": "<genexpr>",
+      "line": 62,
+      "primitive_calls": 13436,
+      "self_s": 0.014927540000000001
+    },
+    {
+      "calls": 35592,
+      "cumulative_s": 0.013915824,
+      "file": "criteria_capture.py",
+      "function": "<genexpr>",
+      "line": 70,
+      "primitive_calls": 35592,
+      "self_s": 0.013915824
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.012958177000000001,
+      "file": "criteria_capture.py",
+      "function": "<dictcomp>",
+      "line": 18,
+      "primitive_calls": 606,
+      "self_s": 0.012958177000000001
+    },
+    {
+      "calls": 6538,
+      "cumulative_s": 0.012788406,
+      "file": "criteria_capture.py",
+      "function": "<listcomp>",
+      "line": 67,
+      "primitive_calls": 6538,
+      "self_s": 0.012788406
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.012753728,
+      "file": "slice_replay.py",
+      "function": "<dictcomp>",
+      "line": 18,
+      "primitive_calls": 1212,
+      "self_s": 0.003721508
+    },
+    {
+      "calls": 44756,
+      "cumulative_s": 0.011803483,
+      "file": "~",
+      "function": "<built-in method from_bytes>",
+      "line": 0,
+      "primitive_calls": 44756,
+      "self_s": 0.011803483
+    },
+    {
+      "calls": 22394,
+      "cumulative_s": 0.011348801,
+      "file": "value_slice.py",
+      "function": "<listcomp>",
+      "line": 78,
+      "primitive_calls": 22394,
+      "self_s": 0.011348801
+    },
+    {
+      "calls": 26572,
+      "cumulative_s": 0.01029879,
+      "file": "value_slice.py",
+      "function": "<genexpr>",
+      "line": 89,
+      "primitive_calls": 26572,
+      "self_s": 0.01029879
+    },
+    {
+      "calls": 10014,
+      "cumulative_s": 0.009245776,
+      "file": "value_slice.py",
+      "function": "<listcomp>",
+      "line": 33,
+      "primitive_calls": 10014,
+      "self_s": 0.009245776
+    },
+    {
+      "calls": 2386,
+      "cumulative_s": 0.009117423000000001,
+      "file": "criteria_capture.py",
+      "function": "read",
+      "line": 21,
+      "primitive_calls": 2386,
+      "self_s": 0.002871325
+    },
+    {
+      "calls": 89792,
+      "cumulative_s": 0.008659373,
+      "file": "~",
+      "function": "<method 'items' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 89792,
+      "self_s": 0.008659373
+    },
+    {
+      "calls": 69586,
+      "cumulative_s": 0.00789978,
+      "file": "~",
+      "function": "<built-in method builtins.len>",
+      "line": 0,
+      "primitive_calls": 69586,
+      "self_s": 0.00789978
+    },
+    {
+      "calls": 23000,
+      "cumulative_s": 0.007881456,
+      "file": "~",
+      "function": "<method 'union' of 'set' objects>",
+      "line": 0,
+      "primitive_calls": 23000,
+      "self_s": 0.007881456
+    },
+    {
+      "calls": 5932,
+      "cumulative_s": 0.007777815,
+      "file": "value_slice.py",
+      "function": "<setcomp>",
+      "line": 87,
+      "primitive_calls": 5932,
+      "self_s": 0.007777815
+    },
+    {
+      "calls": 42532,
+      "cumulative_s": 0.007267746,
+      "file": "~",
+      "function": "<method 'to_bytes' of 'int' objects>",
+      "line": 0,
+      "primitive_calls": 42532,
+      "self_s": 0.007267746
+    },
+    {
+      "calls": 666,
+      "cumulative_s": 0.006327594000000001,
+      "file": "criteria_capture.py",
+      "function": "<dictcomp>",
+      "line": 28,
+      "primitive_calls": 666,
+      "self_s": 0.006327594000000001
+    },
+    {
+      "calls": 2386,
+      "cumulative_s": 0.006246098,
+      "file": "criteria_capture.py",
+      "function": "<setcomp>",
+      "line": 23,
+      "primitive_calls": 2386,
+      "self_s": 0.006246098
+    },
+    {
+      "calls": 16378,
+      "cumulative_s": 0.0061239120000000005,
+      "file": "value_slice.py",
+      "function": "<genexpr>",
+      "line": 90,
+      "primitive_calls": 16378,
+      "self_s": 0.0061239120000000005
+    },
+    {
+      "calls": 3782,
+      "cumulative_s": 0.0058006360000000005,
+      "file": "value_slice.py",
+      "function": "<listcomp>",
+      "line": 32,
+      "primitive_calls": 3782,
+      "self_s": 0.0058006360000000005
+    },
+    {
+      "calls": 5932,
+      "cumulative_s": 0.00569253,
+      "file": "value_slice.py",
+      "function": "<setcomp>",
+      "line": 88,
+      "primitive_calls": 5932,
+      "self_s": 0.00569253
+    },
+    {
+      "calls": 34854,
+      "cumulative_s": 0.004718015,
+      "file": "~",
+      "function": "<method 'append' of 'list' objects>",
+      "line": 0,
+      "primitive_calls": 34854,
+      "self_s": 0.004718015
+    },
+    {
+      "calls": 37628,
+      "cumulative_s": 0.004408605,
+      "file": "~",
+      "function": "<method 'bit_length' of 'int' objects>",
+      "line": 0,
+      "primitive_calls": 37628,
+      "self_s": 0.004408605
+    },
+    {
+      "calls": 9580,
+      "cumulative_s": 0.004183317000000001,
+      "file": "byte_origin.py",
+      "function": "<genexpr>",
+      "line": 34,
+      "primitive_calls": 9580,
+      "self_s": 0.003497351
+    },
+    {
+      "calls": 666,
+      "cumulative_s": 0.004154924,
+      "file": "value_slice.py",
+      "function": "<dictcomp>",
+      "line": 50,
+      "primitive_calls": 666,
+      "self_s": 0.004154924
+    },
+    {
+      "calls": 7850,
+      "cumulative_s": 0.003918812,
+      "file": "criteria_capture.py",
+      "function": "<listcomp>",
+      "line": 43,
+      "primitive_calls": 7850,
+      "self_s": 0.003918812
+    },
+    {
+      "calls": 3636,
+      "cumulative_s": 0.003807485,
+      "file": "access.py",
+      "function": "__post_init__",
+      "line": 24,
+      "primitive_calls": 3636,
+      "self_s": 0.003807485
+    },
+    {
+      "calls": 11038,
+      "cumulative_s": 0.0035873800000000003,
+      "file": "byte_origin.py",
+      "function": "<genexpr>",
+      "line": 7,
+      "primitive_calls": 11038,
+      "self_s": 0.0035873800000000003
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.0035867060000000003,
+      "file": "~",
+      "function": "<method 'hexdigest' of '_hashlib.HASH' objects>",
+      "line": 0,
+      "primitive_calls": 1212,
+      "self_s": 0.0035867060000000003
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.003007584,
+      "file": "value_slice.py",
+      "function": "<dictcomp>",
+      "line": 15,
+      "primitive_calls": 606,
+      "self_s": 0.002637973
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.0027284040000000002,
+      "file": "encoder.py",
+      "function": "__init__",
+      "line": 105,
+      "primitive_calls": 1212,
+      "self_s": 0.0027284040000000002
+    },
+    {
+      "calls": 2688,
+      "cumulative_s": 0.002593941,
+      "file": "slice_replay.py",
+      "function": "<genexpr>",
+      "line": 93,
+      "primitive_calls": 2688,
+      "self_s": 0.0012546990000000002
+    },
+    {
+      "calls": 11480,
+      "cumulative_s": 0.0022978960000000002,
+      "file": "criteria_capture.py",
+      "function": "<genexpr>",
+      "line": 72,
+      "primitive_calls": 11480,
+      "self_s": 0.0022978960000000002
+    },
+    {
+      "calls": 2296,
+      "cumulative_s": 0.0021300110000000002,
+      "file": "criteria_capture.py",
+      "function": "<listcomp>",
+      "line": 41,
+      "primitive_calls": 2296,
+      "self_s": 0.0021300110000000002
+    },
+    {
+      "calls": 3584,
+      "cumulative_s": 0.002087083,
+      "file": "slice_replay.py",
+      "function": "signed",
+      "line": 41,
+      "primitive_calls": 3584,
+      "self_s": 0.002087083
+    },
+    {
+      "calls": 11480,
+      "cumulative_s": 0.0017751190000000001,
+      "file": "value_slice.py",
+      "function": "<genexpr>",
+      "line": 94,
+      "primitive_calls": 11480,
+      "self_s": 0.0017751190000000001
+    },
+    {
+      "calls": 5312,
+      "cumulative_s": 0.0017330190000000001,
+      "file": "~",
+      "function": "<method 'setdefault' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 5312,
+      "self_s": 0.0017330190000000001
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.001508959,
+      "file": "criteria_capture.py",
+      "function": "<dictcomp>",
+      "line": 15,
+      "primitive_calls": 606,
+      "self_s": 0.001508959
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.001325084,
+      "file": "criteria_capture.py",
+      "function": "<dictcomp>",
+      "line": 19,
+      "primitive_calls": 606,
+      "self_s": 0.001325084
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.001321623,
+      "file": "value_slice.py",
+      "function": "<dictcomp>",
+      "line": 99,
+      "primitive_calls": 606,
+      "self_s": 0.001321623
+    },
+    {
+      "calls": 1916,
+      "cumulative_s": 0.0012310140000000001,
+      "file": "byte_origin.py",
+      "function": "<listcomp>",
+      "line": 36,
+      "primitive_calls": 1916,
+      "self_s": 0.0012310140000000001
+    },
+    {
+      "calls": 6888,
+      "cumulative_s": 0.0010853780000000001,
+      "file": "byte_origin.py",
+      "function": "<genexpr>",
+      "line": 17,
+      "primitive_calls": 6888,
+      "self_s": 0.0010853780000000001
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.001070398,
+      "file": "~",
+      "function": "<method 'encode' of 'str' objects>",
+      "line": 0,
+      "primitive_calls": 1212,
+      "self_s": 0.001070398
+    },
+    {
+      "calls": 4242,
+      "cumulative_s": 0.000817063,
+      "file": "value_slice.py",
+      "function": "<genexpr>",
+      "line": 25,
+      "primitive_calls": 4242,
+      "self_s": 0.000817063
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.0007288630000000001,
+      "file": "~",
+      "function": "<built-in method fromhex>",
+      "line": 0,
+      "primitive_calls": 1212,
+      "self_s": 0.0007288630000000001
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.000671754,
+      "file": "byte_origin.py",
+      "function": "<dictcomp>",
+      "line": 10,
+      "primitive_calls": 606,
+      "self_s": 0.000671754
+    },
+    {
+      "calls": 3030,
+      "cumulative_s": 0.0006702510000000001,
+      "file": "value_slice.py",
+      "function": "<genexpr>",
+      "line": 95,
+      "primitive_calls": 3030,
+      "self_s": 0.0006702510000000001
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.000639433,
+      "file": "value_slice.py",
+      "function": "<dictcomp>",
+      "line": 19,
+      "primitive_calls": 606,
+      "self_s": 0.000639433
+    },
+    {
+      "calls": 3030,
+      "cumulative_s": 0.000636219,
+      "file": "criteria_capture.py",
+      "function": "<genexpr>",
+      "line": 73,
+      "primitive_calls": 3030,
+      "self_s": 0.000636219
+    },
+    {
+      "calls": 760,
+      "cumulative_s": 0.00046911,
+      "file": "value_slice.py",
+      "function": "<listcomp>",
+      "line": 75,
+      "primitive_calls": 760,
+      "self_s": 0.00046911
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.00045643400000000003,
+      "file": "value_slice.py",
+      "function": "<dictcomp>",
+      "line": 18,
+      "primitive_calls": 606,
+      "self_s": 0.00045643400000000003
+    },
+    {
+      "calls": 2425,
+      "cumulative_s": 0.00043510200000000004,
+      "file": "~",
+      "function": "<method 'values' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 2425,
+      "self_s": 0.00043510200000000004
+    },
+    {
+      "calls": 896,
+      "cumulative_s": 0.000333861,
+      "file": "~",
+      "function": "<method 'bit_count' of 'int' objects>",
+      "line": 0,
+      "primitive_calls": 896,
+      "self_s": 0.000333861
+    },
+    {
+      "calls": 1212,
+      "cumulative_s": 0.000181773,
+      "file": "~",
+      "function": "<method 'join' of 'str' objects>",
+      "line": 0,
+      "primitive_calls": 1212,
+      "self_s": 0.000181773
+    },
+    {
+      "calls": 1,
+      "cumulative_s": 1.212e-06,
+      "file": "~",
+      "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+      "line": 0,
+      "primitive_calls": 1,
+      "self_s": 1.212e-06
+    }
+  ],
+  "profile_total_s": 10.955947384,
+  "reference_sources": {
+    "byte_origin.py": "ed1feeed9000c968def7278a1a26609424e3b10df0d65cdbec88c62130d5cab3",
+    "epoch_replay.py": "43f5b1be7da7acc8d08e9228ff17c29023fda42e822230cb979c0c1d726c36a1",
+    "qualify_effects.py": "6aa5009ba0f078bf7afbc5bcc9b56b40a3734c000d91d31e6085c8ad7f081a12",
+    "slice_control.py": "d9371aa8914ec654ec80dd2f3683b4c6c934acbbfe21469a09d8d4e9b29044e5",
+    "slice_replay.py": "efd8c24d8698d03e9c24c81ddb37a3cce5a22cfc43e75482edd51b20203f032d",
+    "suppression/criteria_capture.py": "cbeb14a30c68330252f6455b741ce8161ae170ae46a49cb7b37e96428aaf7da2",
+    "test_epoch_replay.py": "9991be710f746723577af94d859043646e65e1d222613d1890576a95cb7bff84",
+    "test_qualify.py": "04ca0472606c6a93ac02458024c7df1c8d67d01f98b6ab0ceef47608228df0d3",
+    "value_slice.py": "4a674ea536c8a54736276d7d851f41c37582bbd5af023377c63109d44cd97eb0"
+  },
+  "results": [
+    {
+      "cases": 64,
+      "group": "add-src",
+      "median_cpu_ns": {
+        "reference": 336234393.5,
+        "typed_double": 196425550.5,
+        "typed_single": 166971035.0
+      },
+      "rounds": [
+        {
+          "order": [
+            "typed_single",
+            "reference",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 277972178,
+              "wall_ns": 277999817
+            },
+            "typed_double": {
+              "cpu_ns": 229616505,
+              "wall_ns": 229943158
+            },
+            "typed_single": {
+              "cpu_ns": 146802219,
+              "wall_ns": 146887996
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "reference",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 412522991,
+              "wall_ns": 412540288
+            },
+            "typed_double": {
+              "cpu_ns": 170871278,
+              "wall_ns": 170922617
+            },
+            "typed_single": {
+              "cpu_ns": 239245503,
+              "wall_ns": 239365584
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_single",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 306753278,
+              "wall_ns": 306821892
+            },
+            "typed_double": {
+              "cpu_ns": 173789707,
+              "wall_ns": 173798702
+            },
+            "typed_single": {
+              "cpu_ns": 187139851,
+              "wall_ns": 187216888
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "typed_single",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 365715509,
+              "wall_ns": 365756883
+            },
+            "typed_double": {
+              "cpu_ns": 232366800,
+              "wall_ns": 232784732
+            },
+            "typed_single": {
+              "cpu_ns": 131213525,
+              "wall_ns": 131319999
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "typed_double",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 421871959,
+              "wall_ns": 422173283
+            },
+            "typed_double": {
+              "cpu_ns": 172967453,
+              "wall_ns": 172978363
+            },
+            "typed_single": {
+              "cpu_ns": 199260549,
+              "wall_ns": 199272641
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_double",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 239908559,
+              "wall_ns": 240000080
+            },
+            "typed_double": {
+              "cpu_ns": 219061394,
+              "wall_ns": 219935671
+            },
+            "typed_single": {
+              "cpu_ns": 102014327,
+              "wall_ns": 102022852
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 64,
+      "group": "sub-src",
+      "median_cpu_ns": {
+        "reference": 380773470.5,
+        "typed_double": 230627735.5,
+        "typed_single": 193455462.5
+      },
+      "rounds": [
+        {
+          "order": [
+            "reference",
+            "typed_single",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 443882378,
+              "wall_ns": 449792637
+            },
+            "typed_double": {
+              "cpu_ns": 344525581,
+              "wall_ns": 344540593
+            },
+            "typed_single": {
+              "cpu_ns": 158284208,
+              "wall_ns": 158858820
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "typed_single",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 381521658,
+              "wall_ns": 381618948
+            },
+            "typed_double": {
+              "cpu_ns": 258247197,
+              "wall_ns": 258572238
+            },
+            "typed_single": {
+              "cpu_ns": 286849378,
+              "wall_ns": 286934281
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "typed_double",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 380025283,
+              "wall_ns": 380058043
+            },
+            "typed_double": {
+              "cpu_ns": 163291342,
+              "wall_ns": 163352617
+            },
+            "typed_single": {
+              "cpu_ns": 287122730,
+              "wall_ns": 287425789
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_double",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 325584867,
+              "wall_ns": 325920501
+            },
+            "typed_double": {
+              "cpu_ns": 203008274,
+              "wall_ns": 203379710
+            },
+            "typed_single": {
+              "cpu_ns": 141531339,
+              "wall_ns": 142266724
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_double",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 423730667,
+              "wall_ns": 424412550
+            },
+            "typed_double": {
+              "cpu_ns": 173598790,
+              "wall_ns": 174873306
+            },
+            "typed_single": {
+              "cpu_ns": 228626717,
+              "wall_ns": 230378079
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "typed_double",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 346343860,
+              "wall_ns": 357042995
+            },
+            "typed_double": {
+              "cpu_ns": 273919396,
+              "wall_ns": 274190131
+            },
+            "typed_single": {
+              "cpu_ns": 158068515,
+              "wall_ns": 159278930
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 64,
+      "group": "add-dst",
+      "median_cpu_ns": {
+        "reference": 416801128.5,
+        "typed_double": 292323834.0,
+        "typed_single": 179328778.0
+      },
+      "rounds": [
+        {
+          "order": [
+            "typed_single",
+            "typed_double",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 389119585,
+              "wall_ns": 389719543
+            },
+            "typed_double": {
+              "cpu_ns": 293990334,
+              "wall_ns": 296620629
+            },
+            "typed_single": {
+              "cpu_ns": 161838174,
+              "wall_ns": 164949257
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_double",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 497717326,
+              "wall_ns": 499185239
+            },
+            "typed_double": {
+              "cpu_ns": 315301996,
+              "wall_ns": 315459903
+            },
+            "typed_single": {
+              "cpu_ns": 178819614,
+              "wall_ns": 189924117
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_single",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 590892559,
+              "wall_ns": 597530956
+            },
+            "typed_double": {
+              "cpu_ns": 298949188,
+              "wall_ns": 299285673
+            },
+            "typed_single": {
+              "cpu_ns": 177746151,
+              "wall_ns": 179301514
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "typed_single",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 367935309,
+              "wall_ns": 376270510
+            },
+            "typed_double": {
+              "cpu_ns": 223607178,
+              "wall_ns": 233827887
+            },
+            "typed_single": {
+              "cpu_ns": 234737108,
+              "wall_ns": 234771061
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "reference",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 444482672,
+              "wall_ns": 445298797
+            },
+            "typed_double": {
+              "cpu_ns": 213272918,
+              "wall_ns": 213591897
+            },
+            "typed_single": {
+              "cpu_ns": 179837942,
+              "wall_ns": 179924622
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "reference",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 345145141,
+              "wall_ns": 345213434
+            },
+            "typed_double": {
+              "cpu_ns": 290657334,
+              "wall_ns": 290734533
+            },
+            "typed_single": {
+              "cpu_ns": 248285739,
+              "wall_ns": 248569307
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 64,
+      "group": "sub-dst",
+      "median_cpu_ns": {
+        "reference": 453472916.0,
+        "typed_double": 275143265.5,
+        "typed_single": 199552126.5
+      },
+      "rounds": [
+        {
+          "order": [
+            "typed_single",
+            "typed_double",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 460788430,
+              "wall_ns": 460971453
+            },
+            "typed_double": {
+              "cpu_ns": 269686493,
+              "wall_ns": 269784707
+            },
+            "typed_single": {
+              "cpu_ns": 146368327,
+              "wall_ns": 146423588
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_double",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 471187064,
+              "wall_ns": 471316906
+            },
+            "typed_double": {
+              "cpu_ns": 279626089,
+              "wall_ns": 279688196
+            },
+            "typed_single": {
+              "cpu_ns": 231836516,
+              "wall_ns": 232082010
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_double",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 446157402,
+              "wall_ns": 446386372
+            },
+            "typed_double": {
+              "cpu_ns": 299190399,
+              "wall_ns": 299329080
+            },
+            "typed_single": {
+              "cpu_ns": 168865247,
+              "wall_ns": 169187053
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "typed_double",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 416175947,
+              "wall_ns": 417343061
+            },
+            "typed_double": {
+              "cpu_ns": 179122971,
+              "wall_ns": 179144695
+            },
+            "typed_single": {
+              "cpu_ns": 242909406,
+              "wall_ns": 258610685
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "typed_double",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 376026370,
+              "wall_ns": 379333900
+            },
+            "typed_double": {
+              "cpu_ns": 275191452,
+              "wall_ns": 276886562
+            },
+            "typed_single": {
+              "cpu_ns": 158132349,
+              "wall_ns": 158282903
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_double",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 579900036,
+              "wall_ns": 581266175
+            },
+            "typed_double": {
+              "cpu_ns": 275095079,
+              "wall_ns": 275266297
+            },
+            "typed_single": {
+              "cpu_ns": 230239006,
+              "wall_ns": 230410258
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 64,
+      "group": "inc",
+      "median_cpu_ns": {
+        "reference": 322825340.0,
+        "typed_double": 170623420.5,
+        "typed_single": 197417219.0
+      },
+      "rounds": [
+        {
+          "order": [
+            "typed_double",
+            "reference",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 435277125,
+              "wall_ns": 435480988
+            },
+            "typed_double": {
+              "cpu_ns": 170863586,
+              "wall_ns": 170987784
+            },
+            "typed_single": {
+              "cpu_ns": 164445705,
+              "wall_ns": 164476937
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "reference",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 316098250,
+              "wall_ns": 316163713
+            },
+            "typed_double": {
+              "cpu_ns": 165106535,
+              "wall_ns": 165138713
+            },
+            "typed_single": {
+              "cpu_ns": 224184812,
+              "wall_ns": 224392520
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "typed_single",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 329552430,
+              "wall_ns": 329723254
+            },
+            "typed_double": {
+              "cpu_ns": 172552319,
+              "wall_ns": 172597343
+            },
+            "typed_single": {
+              "cpu_ns": 195541470,
+              "wall_ns": 195702889
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_single",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 307052858,
+              "wall_ns": 307151341
+            },
+            "typed_double": {
+              "cpu_ns": 164587317,
+              "wall_ns": 164801030
+            },
+            "typed_single": {
+              "cpu_ns": 200119938,
+              "wall_ns": 200161482
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "reference",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 303118574,
+              "wall_ns": 303183103
+            },
+            "typed_double": {
+              "cpu_ns": 223152563,
+              "wall_ns": 223366439
+            },
+            "typed_single": {
+              "cpu_ns": 199292968,
+              "wall_ns": 199304940
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "reference",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 403575184,
+              "wall_ns": 403772313
+            },
+            "typed_double": {
+              "cpu_ns": 170383255,
+              "wall_ns": 170476515
+            },
+            "typed_single": {
+              "cpu_ns": 127239721,
+              "wall_ns": 127355155
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 128,
+      "group": "cmps",
+      "median_cpu_ns": {
+        "reference": 2128262564.0,
+        "typed_double": 1040649094.5,
+        "typed_single": 842649185.0
+      },
+      "rounds": [
+        {
+          "order": [
+            "reference",
+            "typed_single",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 2026014300,
+              "wall_ns": 2027933922
+            },
+            "typed_double": {
+              "cpu_ns": 1062282585,
+              "wall_ns": 1065813797
+            },
+            "typed_single": {
+              "cpu_ns": 913022953,
+              "wall_ns": 914260895
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "typed_single",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 2106720317,
+              "wall_ns": 2107576105
+            },
+            "typed_double": {
+              "cpu_ns": 1019015604,
+              "wall_ns": 1019740435
+            },
+            "typed_single": {
+              "cpu_ns": 627892062,
+              "wall_ns": 628179583
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "typed_single",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 2197266263,
+              "wall_ns": 2199315716
+            },
+            "typed_double": {
+              "cpu_ns": 1145501502,
+              "wall_ns": 1148340761
+            },
+            "typed_single": {
+              "cpu_ns": 772275417,
+              "wall_ns": 776239229
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_single",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1951381009,
+              "wall_ns": 1956873713
+            },
+            "typed_double": {
+              "cpu_ns": 968556368,
+              "wall_ns": 969144035
+            },
+            "typed_single": {
+              "cpu_ns": 956581929,
+              "wall_ns": 957112449
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_single",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 2149804811,
+              "wall_ns": 2151299152
+            },
+            "typed_double": {
+              "cpu_ns": 1120551522,
+              "wall_ns": 1122004986
+            },
+            "typed_single": {
+              "cpu_ns": 971124667,
+              "wall_ns": 972072241
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "typed_single",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 2411456095,
+              "wall_ns": 2432419077
+            },
+            "typed_double": {
+              "cpu_ns": 883359279,
+              "wall_ns": 883663433
+            },
+            "typed_single": {
+              "cpu_ns": 729312529,
+              "wall_ns": 729628986
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 128,
+      "group": "movs",
+      "median_cpu_ns": {
+        "reference": 1806388957.5,
+        "typed_double": 889920784.5,
+        "typed_single": 656777655.0
+      },
+      "rounds": [
+        {
+          "order": [
+            "typed_double",
+            "typed_single",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1946039429,
+              "wall_ns": 1955250302
+            },
+            "typed_double": {
+              "cpu_ns": 899154871,
+              "wall_ns": 899667622
+            },
+            "typed_single": {
+              "cpu_ns": 751272965,
+              "wall_ns": 751721689
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_single",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1706122232,
+              "wall_ns": 1706807430
+            },
+            "typed_double": {
+              "cpu_ns": 880686698,
+              "wall_ns": 881215725
+            },
+            "typed_single": {
+              "cpu_ns": 663959678,
+              "wall_ns": 664149976
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_double",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1932768330,
+              "wall_ns": 1933918852
+            },
+            "typed_double": {
+              "cpu_ns": 857846392,
+              "wall_ns": 859280400
+            },
+            "typed_single": {
+              "cpu_ns": 555595933,
+              "wall_ns": 555880792
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "typed_double",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1800791419,
+              "wall_ns": 1802105712
+            },
+            "typed_double": {
+              "cpu_ns": 784470201,
+              "wall_ns": 784547922
+            },
+            "typed_single": {
+              "cpu_ns": 649595632,
+              "wall_ns": 650001398
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "typed_double",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1811986496,
+              "wall_ns": 1813043481
+            },
+            "typed_double": {
+              "cpu_ns": 973696252,
+              "wall_ns": 974041899
+            },
+            "typed_single": {
+              "cpu_ns": 587164475,
+              "wall_ns": 587451337
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_double",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1562216988,
+              "wall_ns": 1583538796
+            },
+            "typed_double": {
+              "cpu_ns": 1119017678,
+              "wall_ns": 1120901486
+            },
+            "typed_single": {
+              "cpu_ns": 721735099,
+              "wall_ns": 721884697
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 30,
+      "group": "rep-movs",
+      "median_cpu_ns": {
+        "reference": 843400049.0,
+        "typed_double": 352580028.0,
+        "typed_single": 248723164.5
+      },
+      "rounds": [
+        {
+          "order": [
+            "reference",
+            "typed_single",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 889463420,
+              "wall_ns": 891157528
+            },
+            "typed_double": {
+              "cpu_ns": 385282714,
+              "wall_ns": 386242704
+            },
+            "typed_single": {
+              "cpu_ns": 204105460,
+              "wall_ns": 204449192
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "typed_single",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 825537710,
+              "wall_ns": 825685239
+            },
+            "typed_double": {
+              "cpu_ns": 463710475,
+              "wall_ns": 463829833
+            },
+            "typed_single": {
+              "cpu_ns": 174694232,
+              "wall_ns": 175370678
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_single",
+            "typed_double",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 836951517,
+              "wall_ns": 837098735
+            },
+            "typed_double": {
+              "cpu_ns": 313413732,
+              "wall_ns": 313444670
+            },
+            "typed_single": {
+              "cpu_ns": 333533797,
+              "wall_ns": 333602520
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_double",
+            "typed_single"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 837710276,
+              "wall_ns": 837818600
+            },
+            "typed_double": {
+              "cpu_ns": 511657466,
+              "wall_ns": 511742602
+            },
+            "typed_single": {
+              "cpu_ns": 196559166,
+              "wall_ns": 196598898
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_single",
+            "typed_double"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 849089822,
+              "wall_ns": 849658894
+            },
+            "typed_double": {
+              "cpu_ns": 316490620,
+              "wall_ns": 316519948
+            },
+            "typed_single": {
+              "cpu_ns": 293420921,
+              "wall_ns": 293712937
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_double",
+            "typed_single",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 900861510,
+              "wall_ns": 901123138
+            },
+            "typed_double": {
+              "cpu_ns": 319877342,
+              "wall_ns": 319977770
+            },
+            "typed_single": {
+              "cpu_ns": 293340869,
+              "wall_ns": 293406941
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

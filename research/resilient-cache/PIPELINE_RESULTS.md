@@ -1,0 +1,20 @@
+# End-to-report profiling — remove duplicate replay and representation churn
+
+Continuation #159 comment7531700679. The goal is actual analyzer cost, not synthetic hit rate. Scope: full original byte-level report on already decoded owned P-code, all606 previously studied arithmetic/string instruction cases. Original private sidecar source and raw captures verified against hashes in committed capture_criteria.json.gz. Core donor worktree semantic-qualified-memory-scalars at 0c5647482926666f1fef3d9419f5493b155e382a (clean); actual memory.py SHA d407f4dcde9b6c67d7f2fea24df936504d4ba55fec65585287244c122b88957c. No new algorithmic theorem needed for removing redundant conversions.
+
+## Profile
+Initial exploratory cProfile and repeat profile both identified same hotspots. Repeat inclusive profile total10.956s; analyze_path606 calls10.973s cumulative; replay1212 calls5.423s; ByteMemory.write_int37628 calls4.667s; full snapshot post_init38840 calls4.185s; graph conversion dictcomp3.211s, literal_eval287126 calls3.030s; closure13076 calls0.754s (~6.9%). Inclusive totals overlap, not additive. Profiling overhead perturbs time; compare unprofiled runs separately. The prior graph microbenchmarks targeted a minor part of the actual report pipeline.
+
+## Changes and exact comparison
+Two narrow research-sidecar ablations, copied generic donor functions with explicit typed handoff. typed_value_slice.analyze_typed returns tuple/set graph and its internally generated concrete replay; typed_criteria.analyze_path consumes graph directly, final public report retains original serialization/order. typed_double retains second deterministic execution and equality check. typed_single reuses first internally generated replay, eliminates redundant execution; the equality assertion against the same replay is no longer an independent diagnostic. This is safe only within the tested deterministic ordinary-RAM replay boundary; do not extend to nondeterministic hardware/provider observations. Preserve graph construction, value-slice summary checks, raw memory events, partial-stop status and final report. No change to memory semantics or production core. Reference report equality for all606 cases x limits0/1/16 x2 ablations =3636 comparisons, plus1212 archived graph/criteria checks. 10908 full canonical report SHA comparisons across timed executions. Three additional failure controls (unqualified capture, unknown direction flag, unknown read) manually passed for both variants (6 comparisons). 102 existing research tests PASS. Frozen source/protocol SHA checks pass. No external issue writes or private firmware copies.
+
+## Unprofiled paired result
+Six shuffled/reverse paired rounds per instruction family, pinned one logical CPU; timing includes full report generation and accumulation, excludes capture loading, SHA verification and profiler. Sum of per-family CPU medians (not whole program wall time):
+| Variant | CPU ms |
+|---|---:|
+| Original |6688.159|
+| Typed graph, double replay |3448.294|
+| Typed graph, single replay |2684.875|
+
+Typed transport alone observed 1.94x speedup; both changes 2.49x, 59.86% lower aggregate CPU. All eight families faster than reference in both variants; single vs double not uniformly faster (INC noisy). No independent workload population or significance claim. This is actual report pipeline, not acquisition/decompilation or end-to-end REA/EC runtime speedup. 
+Next: profile remaining candidate on same inputs, isolate immutable memory snapshot validation vs necessary read/write work, and inspect the actual L14 warehouse/transfer and E490/REA consumer stages separately. Do not remove validation without preserving semantic boundary. Typed-double is lower-change candidate if repeat diagnostics are required. No promotion; research branch only. Reproduce in scratch copy: PYTHONPATH=<pinned-core-src> python3.11 pipeline_profile.py <prior-operand-probe-dir>. Requires original local sidecars/captures, verifies their hashes. No dependency install.
