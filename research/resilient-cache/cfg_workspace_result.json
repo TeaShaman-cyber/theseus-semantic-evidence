@@ -1,0 +1,3886 @@
+{
+  "limited_case_comparisons": 11904,
+  "manifest_sha256": "6b91895a44f94f512b89e88e5b997c79664709be96d02f002e86724c0c4de759",
+  "rows": [
+    {
+      "cases": 256,
+      "median_cpu_ns": {
+        "immutable_off": 10052886.0,
+        "immutable_prefix": 7214045.5,
+        "workspace_off": 10102840.5,
+        "workspace_prefix": 8154112.0
+      },
+      "packet": "choose-O0.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 10428240,
+              "wall_ns": 10433730
+            },
+            "immutable_prefix": {
+              "cpu_ns": 6187926,
+              "wall_ns": 6191430
+            },
+            "workspace_off": {
+              "cpu_ns": 7714307,
+              "wall_ns": 7749933
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8793315,
+              "wall_ns": 8797378
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 7443941,
+              "wall_ns": 7447292
+            },
+            "immutable_prefix": {
+              "cpu_ns": 6052953,
+              "wall_ns": 6056994
+            },
+            "workspace_off": {
+              "cpu_ns": 9378384,
+              "wall_ns": 9382650
+            },
+            "workspace_prefix": {
+              "cpu_ns": 9577883,
+              "wall_ns": 9583434
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 17953221,
+              "wall_ns": 17979262
+            },
+            "immutable_prefix": {
+              "cpu_ns": 8922320,
+              "wall_ns": 8927125
+            },
+            "workspace_off": {
+              "cpu_ns": 15015293,
+              "wall_ns": 15023480
+            },
+            "workspace_prefix": {
+              "cpu_ns": 15273030,
+              "wall_ns": 15311588
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 13982704,
+              "wall_ns": 13988474
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7060505,
+              "wall_ns": 7066502
+            },
+            "workspace_off": {
+              "cpu_ns": 12557634,
+              "wall_ns": 12566618
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7997582,
+              "wall_ns": 8002578
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 13057053,
+              "wall_ns": 13303700
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7899965,
+              "wall_ns": 7903557
+            },
+            "workspace_off": {
+              "cpu_ns": 11139135,
+              "wall_ns": 11143952
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7582709,
+              "wall_ns": 7586484
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 10163382,
+              "wall_ns": 10169678
+            },
+            "immutable_prefix": {
+              "cpu_ns": 10844063,
+              "wall_ns": 10848982
+            },
+            "workspace_off": {
+              "cpu_ns": 9908078,
+              "wall_ns": 9913979
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8310642,
+              "wall_ns": 8315454
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 9942390,
+              "wall_ns": 9947589
+            },
+            "immutable_prefix": {
+              "cpu_ns": 12784175,
+              "wall_ns": 12791109
+            },
+            "workspace_off": {
+              "cpu_ns": 10297603,
+              "wall_ns": 10316091
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6850990,
+              "wall_ns": 6856452
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 9818024,
+              "wall_ns": 9840346
+            },
+            "immutable_prefix": {
+              "cpu_ns": 6040755,
+              "wall_ns": 6043795
+            },
+            "workspace_off": {
+              "cpu_ns": 7951252,
+              "wall_ns": 7954143
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5487666,
+              "wall_ns": 5490542
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 8320185,
+              "wall_ns": 8323276
+            },
+            "immutable_prefix": {
+              "cpu_ns": 6114215,
+              "wall_ns": 6119009
+            },
+            "workspace_off": {
+              "cpu_ns": 10318194,
+              "wall_ns": 10325034
+            },
+            "workspace_prefix": {
+              "cpu_ns": 11394358,
+              "wall_ns": 11402375
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 8879574,
+              "wall_ns": 8904981
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7367586,
+              "wall_ns": 7371346
+            },
+            "workspace_off": {
+              "cpu_ns": 7950071,
+              "wall_ns": 7986714
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7938723,
+              "wall_ns": 7942947
+            }
+          }
+        }
+      ],
+      "source_complete": 256,
+      "source_effects": 0,
+      "status": {
+        "RETURN": 256
+      }
+    },
+    {
+      "cases": 256,
+      "median_cpu_ns": {
+        "immutable_off": 9878719.0,
+        "immutable_prefix": 7578232.5,
+        "workspace_off": 12169452.5,
+        "workspace_prefix": 7006549.5
+      },
+      "packet": "choose-O2.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 10562200,
+              "wall_ns": 10571430
+            },
+            "immutable_prefix": {
+              "cpu_ns": 13651526,
+              "wall_ns": 13658280
+            },
+            "workspace_off": {
+              "cpu_ns": 11413478,
+              "wall_ns": 11422536
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8483821,
+              "wall_ns": 8488868
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 7748136,
+              "wall_ns": 7751335
+            },
+            "immutable_prefix": {
+              "cpu_ns": 5396678,
+              "wall_ns": 5400334
+            },
+            "workspace_off": {
+              "cpu_ns": 13393238,
+              "wall_ns": 13397674
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5308967,
+              "wall_ns": 5313923
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 19688135,
+              "wall_ns": 19711489
+            },
+            "immutable_prefix": {
+              "cpu_ns": 6695408,
+              "wall_ns": 6700885
+            },
+            "workspace_off": {
+              "cpu_ns": 12925427,
+              "wall_ns": 12932806
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5966363,
+              "wall_ns": 5969612
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 10005784,
+              "wall_ns": 10011887
+            },
+            "immutable_prefix": {
+              "cpu_ns": 9705996,
+              "wall_ns": 9713864
+            },
+            "workspace_off": {
+              "cpu_ns": 9918134,
+              "wall_ns": 9921901
+            },
+            "workspace_prefix": {
+              "cpu_ns": 10999887,
+              "wall_ns": 11006452
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 18202766,
+              "wall_ns": 18212706
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7238693,
+              "wall_ns": 7246266
+            },
+            "workspace_off": {
+              "cpu_ns": 16293000,
+              "wall_ns": 16297349
+            },
+            "workspace_prefix": {
+              "cpu_ns": 9234488,
+              "wall_ns": 9239241
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 8988248,
+              "wall_ns": 8993567
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7917772,
+              "wall_ns": 7925200
+            },
+            "workspace_off": {
+              "cpu_ns": 8108187,
+              "wall_ns": 8111213
+            },
+            "workspace_prefix": {
+              "cpu_ns": 4622316,
+              "wall_ns": 4626696
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 13748792,
+              "wall_ns": 13755319
+            },
+            "immutable_prefix": {
+              "cpu_ns": 8988589,
+              "wall_ns": 8997122
+            },
+            "workspace_off": {
+              "cpu_ns": 29511036,
+              "wall_ns": 29530022
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8046736,
+              "wall_ns": 8052935
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 9751654,
+              "wall_ns": 9755658
+            },
+            "immutable_prefix": {
+              "cpu_ns": 8109029,
+              "wall_ns": 8116491
+            },
+            "workspace_off": {
+              "cpu_ns": 11399637,
+              "wall_ns": 11405139
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8667036,
+              "wall_ns": 8671746
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 7347025,
+              "wall_ns": 7371196
+            },
+            "immutable_prefix": {
+              "cpu_ns": 5193333,
+              "wall_ns": 5214211
+            },
+            "workspace_off": {
+              "cpu_ns": 6801707,
+              "wall_ns": 6813496
+            },
+            "workspace_prefix": {
+              "cpu_ns": 4935486,
+              "wall_ns": 4941225
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 8186155,
+              "wall_ns": 8190964
+            },
+            "immutable_prefix": {
+              "cpu_ns": 5415156,
+              "wall_ns": 5419443
+            },
+            "workspace_off": {
+              "cpu_ns": 21751331,
+              "wall_ns": 21758397
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5176529,
+              "wall_ns": 5181181
+            }
+          }
+        }
+      ],
+      "source_complete": 256,
+      "source_effects": 0,
+      "status": {
+        "RETURN": 256
+      }
+    },
+    {
+      "cases": 64,
+      "median_cpu_ns": {
+        "immutable_off": 9896021.0,
+        "immutable_prefix": 11342481.0,
+        "workspace_off": 6441126.0,
+        "workspace_prefix": 7306634.5
+      },
+      "packet": "common-O0.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 9938985,
+              "wall_ns": 9943133
+            },
+            "immutable_prefix": {
+              "cpu_ns": 10191184,
+              "wall_ns": 10216169
+            },
+            "workspace_off": {
+              "cpu_ns": 6391291,
+              "wall_ns": 6395650
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7000124,
+              "wall_ns": 7009555
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 9853057,
+              "wall_ns": 9856581
+            },
+            "immutable_prefix": {
+              "cpu_ns": 12121300,
+              "wall_ns": 12127740
+            },
+            "workspace_off": {
+              "cpu_ns": 5110298,
+              "wall_ns": 5113548
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5755057,
+              "wall_ns": 5757609
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 8616871,
+              "wall_ns": 8619818
+            },
+            "immutable_prefix": {
+              "cpu_ns": 11758636,
+              "wall_ns": 11779099
+            },
+            "workspace_off": {
+              "cpu_ns": 6574706,
+              "wall_ns": 6597828
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7036700,
+              "wall_ns": 7040973
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 8651243,
+              "wall_ns": 8656453
+            },
+            "immutable_prefix": {
+              "cpu_ns": 11521750,
+              "wall_ns": 11525372
+            },
+            "workspace_off": {
+              "cpu_ns": 6703690,
+              "wall_ns": 6707455
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8972836,
+              "wall_ns": 8997784
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 9668649,
+              "wall_ns": 9694174
+            },
+            "immutable_prefix": {
+              "cpu_ns": 10450923,
+              "wall_ns": 10454701
+            },
+            "workspace_off": {
+              "cpu_ns": 5668286,
+              "wall_ns": 5674272
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6656049,
+              "wall_ns": 6662887
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 9423602,
+              "wall_ns": 9428398
+            },
+            "immutable_prefix": {
+              "cpu_ns": 11912086,
+              "wall_ns": 11916428
+            },
+            "workspace_off": {
+              "cpu_ns": 5299783,
+              "wall_ns": 5303287
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6649729,
+              "wall_ns": 6654364
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 11858664,
+              "wall_ns": 11896158
+            },
+            "immutable_prefix": {
+              "cpu_ns": 10916972,
+              "wall_ns": 10920641
+            },
+            "workspace_off": {
+              "cpu_ns": 8164722,
+              "wall_ns": 8288323
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7576569,
+              "wall_ns": 7712045
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 16094012,
+              "wall_ns": 16136726
+            },
+            "immutable_prefix": {
+              "cpu_ns": 13066497,
+              "wall_ns": 13072118
+            },
+            "workspace_off": {
+              "cpu_ns": 6490961,
+              "wall_ns": 6498116
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7646526,
+              "wall_ns": 7798366
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 10774509,
+              "wall_ns": 10778876
+            },
+            "immutable_prefix": {
+              "cpu_ns": 10948019,
+              "wall_ns": 10952950
+            },
+            "workspace_off": {
+              "cpu_ns": 7054376,
+              "wall_ns": 7059331
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7990722,
+              "wall_ns": 7996738
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 13079909,
+              "wall_ns": 13084867
+            },
+            "immutable_prefix": {
+              "cpu_ns": 11163212,
+              "wall_ns": 11183472
+            },
+            "workspace_off": {
+              "cpu_ns": 6128646,
+              "wall_ns": 6133041
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8147657,
+              "wall_ns": 8153938
+            }
+          }
+        }
+      ],
+      "source_complete": 64,
+      "source_effects": 0,
+      "status": {
+        "RETURN": 64
+      }
+    },
+    {
+      "cases": 64,
+      "median_cpu_ns": {
+        "immutable_off": 10232445.0,
+        "immutable_prefix": 11995135.5,
+        "workspace_off": 6432743.0,
+        "workspace_prefix": 6864586.5
+      },
+      "packet": "common-O2.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 10331794,
+              "wall_ns": 10341390
+            },
+            "immutable_prefix": {
+              "cpu_ns": 10687248,
+              "wall_ns": 10691592
+            },
+            "workspace_off": {
+              "cpu_ns": 5990239,
+              "wall_ns": 5994789
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5783479,
+              "wall_ns": 5787484
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 14490405,
+              "wall_ns": 14494815
+            },
+            "immutable_prefix": {
+              "cpu_ns": 11596172,
+              "wall_ns": 11603762
+            },
+            "workspace_off": {
+              "cpu_ns": 6188256,
+              "wall_ns": 6194013
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6037460,
+              "wall_ns": 6042442
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 9597753,
+              "wall_ns": 9605909
+            },
+            "immutable_prefix": {
+              "cpu_ns": 15521663,
+              "wall_ns": 15527798
+            },
+            "workspace_off": {
+              "cpu_ns": 5966033,
+              "wall_ns": 5969711
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7463981,
+              "wall_ns": 7470006
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 8988449,
+              "wall_ns": 8991033
+            },
+            "immutable_prefix": {
+              "cpu_ns": 9565605,
+              "wall_ns": 9570485
+            },
+            "workspace_off": {
+              "cpu_ns": 7461437,
+              "wall_ns": 7466431
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7081086,
+              "wall_ns": 7087875
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 8572684,
+              "wall_ns": 8577223
+            },
+            "immutable_prefix": {
+              "cpu_ns": 9882490,
+              "wall_ns": 9885145
+            },
+            "workspace_off": {
+              "cpu_ns": 12235781,
+              "wall_ns": 12239890
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6120584,
+              "wall_ns": 6123436
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 9076279,
+              "wall_ns": 9097715
+            },
+            "immutable_prefix": {
+              "cpu_ns": 10045916,
+              "wall_ns": 10050136
+            },
+            "workspace_off": {
+              "cpu_ns": 5647385,
+              "wall_ns": 5649924
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6729890,
+              "wall_ns": 6733635
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 10133096,
+              "wall_ns": 10137379
+            },
+            "immutable_prefix": {
+              "cpu_ns": 14755443,
+              "wall_ns": 14761140
+            },
+            "workspace_off": {
+              "cpu_ns": 6915558,
+              "wall_ns": 6921682
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8864273,
+              "wall_ns": 8872632
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 12177444,
+              "wall_ns": 12185168
+            },
+            "immutable_prefix": {
+              "cpu_ns": 12658355,
+              "wall_ns": 12664258
+            },
+            "workspace_off": {
+              "cpu_ns": 13434151,
+              "wall_ns": 13438455
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6999283,
+              "wall_ns": 7002945
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 10962200,
+              "wall_ns": 10980573
+            },
+            "immutable_prefix": {
+              "cpu_ns": 12394099,
+              "wall_ns": 12399824
+            },
+            "workspace_off": {
+              "cpu_ns": 6677230,
+              "wall_ns": 6680074
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6506393,
+              "wall_ns": 6511687
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 11358615,
+              "wall_ns": 11379972
+            },
+            "immutable_prefix": {
+              "cpu_ns": 13162142,
+              "wall_ns": 13169587
+            },
+            "workspace_off": {
+              "cpu_ns": 5217509,
+              "wall_ns": 5221442
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8197262,
+              "wall_ns": 8203263
+            }
+          }
+        }
+      ],
+      "source_complete": 64,
+      "source_effects": 0,
+      "status": {
+        "RETURN": 64
+      }
+    },
+    {
+      "cases": 8,
+      "median_cpu_ns": {
+        "immutable_off": 281632.5,
+        "immutable_prefix": 293620.5,
+        "workspace_off": 207982.5,
+        "workspace_prefix": 302139.0
+      },
+      "packet": "read-O0.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 356204,
+              "wall_ns": 357865
+            },
+            "immutable_prefix": {
+              "cpu_ns": 377237,
+              "wall_ns": 378897
+            },
+            "workspace_off": {
+              "cpu_ns": 432169,
+              "wall_ns": 461793
+            },
+            "workspace_prefix": {
+              "cpu_ns": 302394,
+              "wall_ns": 303532
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 218047,
+              "wall_ns": 219425
+            },
+            "immutable_prefix": {
+              "cpu_ns": 310155,
+              "wall_ns": 311695
+            },
+            "workspace_off": {
+              "cpu_ns": 247452,
+              "wall_ns": 248609
+            },
+            "workspace_prefix": {
+              "cpu_ns": 417006,
+              "wall_ns": 418627
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 367982,
+              "wall_ns": 369693
+            },
+            "immutable_prefix": {
+              "cpu_ns": 264036,
+              "wall_ns": 265053
+            },
+            "workspace_off": {
+              "cpu_ns": 213871,
+              "wall_ns": 215007
+            },
+            "workspace_prefix": {
+              "cpu_ns": 310045,
+              "wall_ns": 311525
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 361823,
+              "wall_ns": 363433
+            },
+            "immutable_prefix": {
+              "cpu_ns": 361202,
+              "wall_ns": 362562
+            },
+            "workspace_off": {
+              "cpu_ns": 361853,
+              "wall_ns": 363644
+            },
+            "workspace_prefix": {
+              "cpu_ns": 305128,
+              "wall_ns": 306317
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 336044,
+              "wall_ns": 337595
+            },
+            "immutable_prefix": {
+              "cpu_ns": 277086,
+              "wall_ns": 278144
+            },
+            "workspace_off": {
+              "cpu_ns": 253381,
+              "wall_ns": 254508
+            },
+            "workspace_prefix": {
+              "cpu_ns": 2937719,
+              "wall_ns": 2968991
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 181973,
+              "wall_ns": 182959
+            },
+            "immutable_prefix": {
+              "cpu_ns": 253741,
+              "wall_ns": 254758
+            },
+            "workspace_off": {
+              "cpu_ns": 199599,
+              "wall_ns": 200626
+            },
+            "workspace_prefix": {
+              "cpu_ns": 301884,
+              "wall_ns": 303011
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 227221,
+              "wall_ns": 228478
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1477818,
+              "wall_ns": 1479383
+            },
+            "workspace_off": {
+              "cpu_ns": 202094,
+              "wall_ns": 203099
+            },
+            "workspace_prefix": {
+              "cpu_ns": 258758,
+              "wall_ns": 259786
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 177707,
+              "wall_ns": 178662
+            },
+            "immutable_prefix": {
+              "cpu_ns": 249785,
+              "wall_ns": 250832
+            },
+            "workspace_off": {
+              "cpu_ns": 201934,
+              "wall_ns": 202989
+            },
+            "workspace_prefix": {
+              "cpu_ns": 293340,
+              "wall_ns": 294499
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 199700,
+              "wall_ns": 200786
+            },
+            "immutable_prefix": {
+              "cpu_ns": 244167,
+              "wall_ns": 245194
+            },
+            "workspace_off": {
+              "cpu_ns": 182794,
+              "wall_ns": 183800
+            },
+            "workspace_prefix": {
+              "cpu_ns": 248452,
+              "wall_ns": 249460
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 498248,
+              "wall_ns": 499961
+            },
+            "immutable_prefix": {
+              "cpu_ns": 373801,
+              "wall_ns": 375622
+            },
+            "workspace_off": {
+              "cpu_ns": 180260,
+              "wall_ns": 181276
+            },
+            "workspace_prefix": {
+              "cpu_ns": 280271,
+              "wall_ns": 305515
+            }
+          }
+        }
+      ],
+      "source_complete": 8,
+      "source_effects": 0,
+      "status": {
+        "RETURN": 8
+      }
+    },
+    {
+      "cases": 8,
+      "median_cpu_ns": {
+        "immutable_off": 212784.0,
+        "immutable_prefix": 403305.0,
+        "workspace_off": 242820.0,
+        "workspace_prefix": 339780.0
+      },
+      "packet": "read-O2.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 264867,
+              "wall_ns": 271403
+            },
+            "immutable_prefix": {
+              "cpu_ns": 325699,
+              "wall_ns": 326938
+            },
+            "workspace_off": {
+              "cpu_ns": 415995,
+              "wall_ns": 417777
+            },
+            "workspace_prefix": {
+              "cpu_ns": 357757,
+              "wall_ns": 359107
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 209694,
+              "wall_ns": 218793
+            },
+            "immutable_prefix": {
+              "cpu_ns": 434602,
+              "wall_ns": 436946
+            },
+            "workspace_off": {
+              "cpu_ns": 243256,
+              "wall_ns": 244683
+            },
+            "workspace_prefix": {
+              "cpu_ns": 376505,
+              "wall_ns": 377895
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 281972,
+              "wall_ns": 285175
+            },
+            "immutable_prefix": {
+              "cpu_ns": 579410,
+              "wall_ns": 581426
+            },
+            "workspace_off": {
+              "cpu_ns": 242384,
+              "wall_ns": 243882
+            },
+            "workspace_prefix": {
+              "cpu_ns": 528965,
+              "wall_ns": 531940
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 215874,
+              "wall_ns": 217070
+            },
+            "immutable_prefix": {
+              "cpu_ns": 271277,
+              "wall_ns": 272335
+            },
+            "workspace_off": {
+              "cpu_ns": 199840,
+              "wall_ns": 200866
+            },
+            "workspace_prefix": {
+              "cpu_ns": 272109,
+              "wall_ns": 273276
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 3773683,
+              "wall_ns": 3779035
+            },
+            "immutable_prefix": {
+              "cpu_ns": 360090,
+              "wall_ns": 361511
+            },
+            "workspace_off": {
+              "cpu_ns": 5746523,
+              "wall_ns": 5749256
+            },
+            "workspace_prefix": {
+              "cpu_ns": 260561,
+              "wall_ns": 261698
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 193721,
+              "wall_ns": 194766
+            },
+            "immutable_prefix": {
+              "cpu_ns": 283596,
+              "wall_ns": 284653
+            },
+            "workspace_off": {
+              "cpu_ns": 203235,
+              "wall_ns": 204201
+            },
+            "workspace_prefix": {
+              "cpu_ns": 524877,
+              "wall_ns": 528896
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 183796,
+              "wall_ns": 184931
+            },
+            "immutable_prefix": {
+              "cpu_ns": 3464299,
+              "wall_ns": 3467601
+            },
+            "workspace_off": {
+              "cpu_ns": 202113,
+              "wall_ns": 203119
+            },
+            "workspace_prefix": {
+              "cpu_ns": 321803,
+              "wall_ns": 323152
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 205769,
+              "wall_ns": 206835
+            },
+            "immutable_prefix": {
+              "cpu_ns": 413460,
+              "wall_ns": 414811
+            },
+            "workspace_off": {
+              "cpu_ns": 219309,
+              "wall_ns": 220376
+            },
+            "workspace_prefix": {
+              "cpu_ns": 296545,
+              "wall_ns": 297753
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 188472,
+              "wall_ns": 189539
+            },
+            "immutable_prefix": {
+              "cpu_ns": 393150,
+              "wall_ns": 394801
+            },
+            "workspace_off": {
+              "cpu_ns": 5452101,
+              "wall_ns": 5496661
+            },
+            "workspace_prefix": {
+              "cpu_ns": 280511,
+              "wall_ns": 281569
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 276756,
+              "wall_ns": 278474
+            },
+            "immutable_prefix": {
+              "cpu_ns": 2746071,
+              "wall_ns": 2748536
+            },
+            "workspace_off": {
+              "cpu_ns": 448573,
+              "wall_ns": 450656
+            },
+            "workspace_prefix": {
+              "cpu_ns": 462054,
+              "wall_ns": 463977
+            }
+          }
+        }
+      ],
+      "source_complete": 8,
+      "source_effects": 0,
+      "status": {
+        "RETURN": 8
+      }
+    },
+    {
+      "cases": 32,
+      "median_cpu_ns": {
+        "immutable_off": 464382.0,
+        "immutable_prefix": 521567.5,
+        "workspace_off": 510491.0,
+        "workspace_prefix": 540981.5
+      },
+      "packet": "sum-O0.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 523446,
+              "wall_ns": 530167
+            },
+            "immutable_prefix": {
+              "cpu_ns": 554662,
+              "wall_ns": 556818
+            },
+            "workspace_off": {
+              "cpu_ns": 802293,
+              "wall_ns": 804255
+            },
+            "workspace_prefix": {
+              "cpu_ns": 805078,
+              "wall_ns": 807279
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 439249,
+              "wall_ns": 440461
+            },
+            "immutable_prefix": {
+              "cpu_ns": 617757,
+              "wall_ns": 619453
+            },
+            "workspace_off": {
+              "cpu_ns": 466329,
+              "wall_ns": 467632
+            },
+            "workspace_prefix": {
+              "cpu_ns": 593471,
+              "wall_ns": 595197
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 498308,
+              "wall_ns": 499551
+            },
+            "immutable_prefix": {
+              "cpu_ns": 511447,
+              "wall_ns": 512641
+            },
+            "workspace_off": {
+              "cpu_ns": 551017,
+              "wall_ns": 552691
+            },
+            "workspace_prefix": {
+              "cpu_ns": 532559,
+              "wall_ns": 534353
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 473180,
+              "wall_ns": 474603
+            },
+            "immutable_prefix": {
+              "cpu_ns": 654643,
+              "wall_ns": 656600
+            },
+            "workspace_off": {
+              "cpu_ns": 3022856,
+              "wall_ns": 3025397
+            },
+            "workspace_prefix": {
+              "cpu_ns": 549404,
+              "wall_ns": 551450
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 610266,
+              "wall_ns": 611982
+            },
+            "immutable_prefix": {
+              "cpu_ns": 565148,
+              "wall_ns": 566362
+            },
+            "workspace_off": {
+              "cpu_ns": 469965,
+              "wall_ns": 471188
+            },
+            "workspace_prefix": {
+              "cpu_ns": 496645,
+              "wall_ns": 497738
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 470466,
+              "wall_ns": 471729
+            },
+            "immutable_prefix": {
+              "cpu_ns": 513440,
+              "wall_ns": 514834
+            },
+            "workspace_off": {
+              "cpu_ns": 658709,
+              "wall_ns": 662008
+            },
+            "workspace_prefix": {
+              "cpu_ns": 571457,
+              "wall_ns": 573103
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 437407,
+              "wall_ns": 438478
+            },
+            "immutable_prefix": {
+              "cpu_ns": 492720,
+              "wall_ns": 493882
+            },
+            "workspace_off": {
+              "cpu_ns": 448613,
+              "wall_ns": 449755
+            },
+            "workspace_prefix": {
+              "cpu_ns": 496284,
+              "wall_ns": 497708
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 432069,
+              "wall_ns": 433109
+            },
+            "immutable_prefix": {
+              "cpu_ns": 480852,
+              "wall_ns": 481954
+            },
+            "workspace_off": {
+              "cpu_ns": 431117,
+              "wall_ns": 432168
+            },
+            "workspace_prefix": {
+              "cpu_ns": 524407,
+              "wall_ns": 525911
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 424537,
+              "wall_ns": 425588
+            },
+            "immutable_prefix": {
+              "cpu_ns": 529695,
+              "wall_ns": 531219
+            },
+            "workspace_off": {
+              "cpu_ns": 576264,
+              "wall_ns": 577930
+            },
+            "workspace_prefix": {
+              "cpu_ns": 482164,
+              "wall_ns": 483506
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 458298,
+              "wall_ns": 459480
+            },
+            "immutable_prefix": {
+              "cpu_ns": 479970,
+              "wall_ns": 481083
+            },
+            "workspace_off": {
+              "cpu_ns": 450897,
+              "wall_ns": 452048
+            },
+            "workspace_prefix": {
+              "cpu_ns": 718007,
+              "wall_ns": 719876
+            }
+          }
+        }
+      ],
+      "source_complete": 0,
+      "source_effects": 0,
+      "status": {
+        "UNSUPPORTED_VARNODE": 32
+      }
+    },
+    {
+      "cases": 32,
+      "median_cpu_ns": {
+        "immutable_off": 1157667.5,
+        "immutable_prefix": 1444778.0,
+        "workspace_off": 1270216.0,
+        "workspace_prefix": 1438073.0
+      },
+      "packet": "sum-O2.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 1165980,
+              "wall_ns": 1168710
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1642495,
+              "wall_ns": 1653708
+            },
+            "workspace_off": {
+              "cpu_ns": 1373280,
+              "wall_ns": 1375095
+            },
+            "workspace_prefix": {
+              "cpu_ns": 1479881,
+              "wall_ns": 1483649
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 2683377,
+              "wall_ns": 2702726
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1811118,
+              "wall_ns": 1813172
+            },
+            "workspace_off": {
+              "cpu_ns": 1718048,
+              "wall_ns": 1721031
+            },
+            "workspace_prefix": {
+              "cpu_ns": 1873902,
+              "wall_ns": 1876628
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 1137727,
+              "wall_ns": 1139755
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1441473,
+              "wall_ns": 1443388
+            },
+            "workspace_off": {
+              "cpu_ns": 1507633,
+              "wall_ns": 1509679
+            },
+            "workspace_prefix": {
+              "cpu_ns": 1376015,
+              "wall_ns": 1378028
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 1149355,
+              "wall_ns": 1151414
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1507161,
+              "wall_ns": 1509629
+            },
+            "workspace_off": {
+              "cpu_ns": 1998990,
+              "wall_ns": 2002790
+            },
+            "workspace_prefix": {
+              "cpu_ns": 1342825,
+              "wall_ns": 1344778
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 2366712,
+              "wall_ns": 2370089
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1508243,
+              "wall_ns": 1512213
+            },
+            "workspace_off": {
+              "cpu_ns": 1298809,
+              "wall_ns": 1300801
+            },
+            "workspace_prefix": {
+              "cpu_ns": 1932220,
+              "wall_ns": 1934696
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 1308804,
+              "wall_ns": 1310786
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1448083,
+              "wall_ns": 1449917
+            },
+            "workspace_off": {
+              "cpu_ns": 1241623,
+              "wall_ns": 1243654
+            },
+            "workspace_prefix": {
+              "cpu_ns": 1505499,
+              "wall_ns": 1508017
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 1188453,
+              "wall_ns": 1192847
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1224688,
+              "wall_ns": 1226187
+            },
+            "workspace_off": {
+              "cpu_ns": 982684,
+              "wall_ns": 999783
+            },
+            "workspace_prefix": {
+              "cpu_ns": 1129244,
+              "wall_ns": 1130602
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 876226,
+              "wall_ns": 877547
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1137216,
+              "wall_ns": 1138655
+            },
+            "workspace_off": {
+              "cpu_ns": 907271,
+              "wall_ns": 908454
+            },
+            "workspace_prefix": {
+              "cpu_ns": 1096806,
+              "wall_ns": 1098223
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 924567,
+              "wall_ns": 926080
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1148363,
+              "wall_ns": 1149881
+            },
+            "workspace_off": {
+              "cpu_ns": 949424,
+              "wall_ns": 951128
+            },
+            "workspace_prefix": {
+              "cpu_ns": 1396265,
+              "wall_ns": 1398129
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 853351,
+              "wall_ns": 854872
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1144477,
+              "wall_ns": 1145956
+            },
+            "workspace_off": {
+              "cpu_ns": 927292,
+              "wall_ns": 928674
+            },
+            "workspace_prefix": {
+              "cpu_ns": 1508404,
+              "wall_ns": 1510470
+            }
+          }
+        }
+      ],
+      "source_complete": 8,
+      "source_effects": 0,
+      "status": {
+        "RETURN": 8,
+        "UNSUPPORTED_DEFINITION": 24
+      }
+    },
+    {
+      "cases": 64,
+      "median_cpu_ns": {
+        "immutable_off": 6641712.0,
+        "immutable_prefix": 7253419.5,
+        "workspace_off": 4951175.0,
+        "workspace_prefix": 5489042.0
+      },
+      "packet": "swap-O0.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "immutable_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6852213,
+              "wall_ns": 6939338
+            },
+            "immutable_prefix": {
+              "cpu_ns": 6803840,
+              "wall_ns": 6806957
+            },
+            "workspace_off": {
+              "cpu_ns": 4705311,
+              "wall_ns": 4707549
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6294986,
+              "wall_ns": 6297070
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6532694,
+              "wall_ns": 6535704
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7158813,
+              "wall_ns": 7161706
+            },
+            "workspace_off": {
+              "cpu_ns": 4851440,
+              "wall_ns": 4857007
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5573374,
+              "wall_ns": 5577364
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6339594,
+              "wall_ns": 6342189
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7209959,
+              "wall_ns": 7230592
+            },
+            "workspace_off": {
+              "cpu_ns": 5888647,
+              "wall_ns": 5892164
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6383619,
+              "wall_ns": 6386586
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6578181,
+              "wall_ns": 6580462
+            },
+            "immutable_prefix": {
+              "cpu_ns": 9022499,
+              "wall_ns": 9026326
+            },
+            "workspace_off": {
+              "cpu_ns": 5315326,
+              "wall_ns": 5318299
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8246475,
+              "wall_ns": 8249954
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 13561651,
+              "wall_ns": 13564738
+            },
+            "immutable_prefix": {
+              "cpu_ns": 19808957,
+              "wall_ns": 19813315
+            },
+            "workspace_off": {
+              "cpu_ns": 27310583,
+              "wall_ns": 27314628
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5064680,
+              "wall_ns": 5067077
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 5947434,
+              "wall_ns": 5949841
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7437360,
+              "wall_ns": 7439610
+            },
+            "workspace_off": {
+              "cpu_ns": 4537019,
+              "wall_ns": 4539273
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5099913,
+              "wall_ns": 5102822
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6619564,
+              "wall_ns": 6622295
+            },
+            "immutable_prefix": {
+              "cpu_ns": 6693605,
+              "wall_ns": 6696068
+            },
+            "workspace_off": {
+              "cpu_ns": 4935377,
+              "wall_ns": 4937569
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5404710,
+              "wall_ns": 5406894
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6663860,
+              "wall_ns": 6666552
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7449860,
+              "wall_ns": 7453792
+            },
+            "workspace_off": {
+              "cpu_ns": 4308655,
+              "wall_ns": 4327470
+            },
+            "workspace_prefix": {
+              "cpu_ns": 4998481,
+              "wall_ns": 5001457
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6715126,
+              "wall_ns": 6717910
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7296880,
+              "wall_ns": 7300609
+            },
+            "workspace_off": {
+              "cpu_ns": 5459793,
+              "wall_ns": 5462439
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5033243,
+              "wall_ns": 5050001
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 7846705,
+              "wall_ns": 7852309
+            },
+            "immutable_prefix": {
+              "cpu_ns": 6539073,
+              "wall_ns": 6541071
+            },
+            "workspace_off": {
+              "cpu_ns": 4966973,
+              "wall_ns": 4970099
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6159573,
+              "wall_ns": 6163296
+            }
+          }
+        }
+      ],
+      "source_complete": 64,
+      "source_effects": 64,
+      "status": {
+        "RETURN": 64
+      }
+    },
+    {
+      "cases": 64,
+      "median_cpu_ns": {
+        "immutable_off": 7356449.5,
+        "immutable_prefix": 9018258.5,
+        "workspace_off": 5224605.5,
+        "workspace_prefix": 6896875.0
+      },
+      "packet": "swap-O2.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 7212143,
+              "wall_ns": 7214928
+            },
+            "immutable_prefix": {
+              "cpu_ns": 9392805,
+              "wall_ns": 9397581
+            },
+            "workspace_off": {
+              "cpu_ns": 7591993,
+              "wall_ns": 7598442
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7351882,
+              "wall_ns": 7357085
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6326324,
+              "wall_ns": 6328517
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7365532,
+              "wall_ns": 7381001
+            },
+            "workspace_off": {
+              "cpu_ns": 4670618,
+              "wall_ns": 4674038
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5604581,
+              "wall_ns": 5607269
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6409178,
+              "wall_ns": 6411685
+            },
+            "immutable_prefix": {
+              "cpu_ns": 9079155,
+              "wall_ns": 9083835
+            },
+            "workspace_off": {
+              "cpu_ns": 5096167,
+              "wall_ns": 5099176
+            },
+            "workspace_prefix": {
+              "cpu_ns": 12841381,
+              "wall_ns": 12846614
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 7500756,
+              "wall_ns": 7504569
+            },
+            "immutable_prefix": {
+              "cpu_ns": 7134737,
+              "wall_ns": 7138532
+            },
+            "workspace_off": {
+              "cpu_ns": 5254155,
+              "wall_ns": 5257156
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7525523,
+              "wall_ns": 7528946
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 8553365,
+              "wall_ns": 8557593
+            },
+            "immutable_prefix": {
+              "cpu_ns": 9692505,
+              "wall_ns": 9696357
+            },
+            "workspace_off": {
+              "cpu_ns": 6146534,
+              "wall_ns": 6149124
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5147736,
+              "wall_ns": 5150624
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6899233,
+              "wall_ns": 6902372
+            },
+            "immutable_prefix": {
+              "cpu_ns": 8910632,
+              "wall_ns": 8914796
+            },
+            "workspace_off": {
+              "cpu_ns": 5123529,
+              "wall_ns": 5126628
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5759674,
+              "wall_ns": 5763598
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 9332364,
+              "wall_ns": 9351002
+            },
+            "immutable_prefix": {
+              "cpu_ns": 10077363,
+              "wall_ns": 10083716
+            },
+            "workspace_off": {
+              "cpu_ns": 6350630,
+              "wall_ns": 6356320
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6194095,
+              "wall_ns": 6199341
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 7515798,
+              "wall_ns": 7519401
+            },
+            "immutable_prefix": {
+              "cpu_ns": 8909319,
+              "wall_ns": 8913695
+            },
+            "workspace_off": {
+              "cpu_ns": 5195056,
+              "wall_ns": 5200891
+            },
+            "workspace_prefix": {
+              "cpu_ns": 7254917,
+              "wall_ns": 7259035
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 7864372,
+              "wall_ns": 7868694
+            },
+            "immutable_prefix": {
+              "cpu_ns": 8957362,
+              "wall_ns": 8962250
+            },
+            "workspace_off": {
+              "cpu_ns": 9513147,
+              "wall_ns": 9516633
+            },
+            "workspace_prefix": {
+              "cpu_ns": 14836194,
+              "wall_ns": 14843395
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 7209829,
+              "wall_ns": 7214548
+            },
+            "immutable_prefix": {
+              "cpu_ns": 9816952,
+              "wall_ns": 9821138
+            },
+            "workspace_off": {
+              "cpu_ns": 5093934,
+              "wall_ns": 5099986
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6538833,
+              "wall_ns": 6542724
+            }
+          }
+        }
+      ],
+      "source_complete": 0,
+      "source_effects": 64,
+      "status": {
+        "UNSUPPORTED_SHAPE": 64
+      }
+    },
+    {
+      "cases": 64,
+      "median_cpu_ns": {
+        "immutable_off": 4520643.5,
+        "immutable_prefix": 5206848.5,
+        "workspace_off": 4501860.5,
+        "workspace_prefix": 5164430.0
+      },
+      "packet": "transfer-O0.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4643478,
+              "wall_ns": 4646517
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4911340,
+              "wall_ns": 4935627
+            },
+            "workspace_off": {
+              "cpu_ns": 5033403,
+              "wall_ns": 5037592
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6134426,
+              "wall_ns": 6137186
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4752082,
+              "wall_ns": 4755082
+            },
+            "immutable_prefix": {
+              "cpu_ns": 5505482,
+              "wall_ns": 5509561
+            },
+            "workspace_off": {
+              "cpu_ns": 5028106,
+              "wall_ns": 5032434
+            },
+            "workspace_prefix": {
+              "cpu_ns": 4904069,
+              "wall_ns": 4906362
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 3955585,
+              "wall_ns": 3961073
+            },
+            "immutable_prefix": {
+              "cpu_ns": 5700354,
+              "wall_ns": 5741775
+            },
+            "workspace_off": {
+              "cpu_ns": 4956558,
+              "wall_ns": 4959643
+            },
+            "workspace_prefix": {
+              "cpu_ns": 4444199,
+              "wall_ns": 4446602
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 3651069,
+              "wall_ns": 3653253
+            },
+            "immutable_prefix": {
+              "cpu_ns": 5441936,
+              "wall_ns": 5444712
+            },
+            "workspace_off": {
+              "cpu_ns": 4391069,
+              "wall_ns": 4496568
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5306924,
+              "wall_ns": 5310057
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4838491,
+              "wall_ns": 4844367
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4899262,
+              "wall_ns": 4902356
+            },
+            "workspace_off": {
+              "cpu_ns": 4138871,
+              "wall_ns": 4141547
+            },
+            "workspace_prefix": {
+              "cpu_ns": 4525051,
+              "wall_ns": 4527465
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4938210,
+              "wall_ns": 4941555
+            },
+            "immutable_prefix": {
+              "cpu_ns": 6929219,
+              "wall_ns": 6931797
+            },
+            "workspace_off": {
+              "cpu_ns": 4580364,
+              "wall_ns": 4583039
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5302708,
+              "wall_ns": 5325180
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4193983,
+              "wall_ns": 4198374
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4971761,
+              "wall_ns": 7259256
+            },
+            "workspace_off": {
+              "cpu_ns": 4551090,
+              "wall_ns": 4554475
+            },
+            "workspace_prefix": {
+              "cpu_ns": 8058733,
+              "wall_ns": 8062048
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 3764990,
+              "wall_ns": 3770893
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4541966,
+              "wall_ns": 4544611
+            },
+            "workspace_off": {
+              "cpu_ns": 4212061,
+              "wall_ns": 4215610
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5026152,
+              "wall_ns": 5029840
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4537929,
+              "wall_ns": 4540875
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4263768,
+              "wall_ns": 4266027
+            },
+            "workspace_off": {
+              "cpu_ns": 3746602,
+              "wall_ns": 3748658
+            },
+            "workspace_prefix": {
+              "cpu_ns": 4518600,
+              "wall_ns": 4520825
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4503358,
+              "wall_ns": 4506734
+            },
+            "immutable_prefix": {
+              "cpu_ns": 5567865,
+              "wall_ns": 5571345
+            },
+            "workspace_off": {
+              "cpu_ns": 4452631,
+              "wall_ns": 4456197
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5587435,
+              "wall_ns": 5594489
+            }
+          }
+        }
+      ],
+      "source_complete": 64,
+      "source_effects": 64,
+      "status": {
+        "RETURN": 64
+      }
+    },
+    {
+      "cases": 64,
+      "median_cpu_ns": {
+        "immutable_off": 4117148.5,
+        "immutable_prefix": 4373604.0,
+        "workspace_off": 3971299.5,
+        "workspace_prefix": 5230449.0
+      },
+      "packet": "transfer-O2.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 3343347,
+              "wall_ns": 3345715
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4029287,
+              "wall_ns": 4032972
+            },
+            "workspace_off": {
+              "cpu_ns": 3849827,
+              "wall_ns": 3856734
+            },
+            "workspace_prefix": {
+              "cpu_ns": 6124310,
+              "wall_ns": 6127141
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 3710048,
+              "wall_ns": 3712664
+            },
+            "immutable_prefix": {
+              "cpu_ns": 3822837,
+              "wall_ns": 3825636
+            },
+            "workspace_off": {
+              "cpu_ns": 3932922,
+              "wall_ns": 3935564
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5245431,
+              "wall_ns": 5248433
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4664990,
+              "wall_ns": 4667689
+            },
+            "immutable_prefix": {
+              "cpu_ns": 5492402,
+              "wall_ns": 5496511
+            },
+            "workspace_off": {
+              "cpu_ns": 4509688,
+              "wall_ns": 4514134
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5373423,
+              "wall_ns": 5376728
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 3954204,
+              "wall_ns": 3957738
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4411911,
+              "wall_ns": 4417638
+            },
+            "workspace_off": {
+              "cpu_ns": 3997008,
+              "wall_ns": 4002907
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5193073,
+              "wall_ns": 5195722
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 3550648,
+              "wall_ns": 3553061
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4335297,
+              "wall_ns": 4337556
+            },
+            "workspace_off": {
+              "cpu_ns": 3781344,
+              "wall_ns": 3783352
+            },
+            "workspace_prefix": {
+              "cpu_ns": 4829918,
+              "wall_ns": 4832650
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4098390,
+              "wall_ns": 4101416
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4982778,
+              "wall_ns": 4987315
+            },
+            "workspace_off": {
+              "cpu_ns": 5280624,
+              "wall_ns": 5283365
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5328836,
+              "wall_ns": 5332821
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 6830631,
+              "wall_ns": 6837013
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4836909,
+              "wall_ns": 4839250
+            },
+            "workspace_off": {
+              "cpu_ns": 3848795,
+              "wall_ns": 3865055
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5215467,
+              "wall_ns": 5219349
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4135907,
+              "wall_ns": 4139534
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4826372,
+              "wall_ns": 4829335
+            },
+            "workspace_off": {
+              "cpu_ns": 4703869,
+              "wall_ns": 4707699
+            },
+            "workspace_prefix": {
+              "cpu_ns": 5550579,
+              "wall_ns": 5553037
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "immutable_prefix",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4526092,
+              "wall_ns": 4529027
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4112442,
+              "wall_ns": 4114336
+            },
+            "workspace_off": {
+              "cpu_ns": 3945591,
+              "wall_ns": 3948393
+            },
+            "workspace_prefix": {
+              "cpu_ns": 4639822,
+              "wall_ns": 4645084
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 4352021,
+              "wall_ns": 4355704
+            },
+            "immutable_prefix": {
+              "cpu_ns": 4251019,
+              "wall_ns": 4254299
+            },
+            "workspace_off": {
+              "cpu_ns": 5624099,
+              "wall_ns": 5627230
+            },
+            "workspace_prefix": {
+              "cpu_ns": 4131330,
+              "wall_ns": 4133496
+            }
+          }
+        }
+      ],
+      "source_complete": 0,
+      "source_effects": 64,
+      "status": {
+        "UNSUPPORTED_SHAPE": 64
+      }
+    },
+    {
+      "cases": 8,
+      "median_cpu_ns": {
+        "immutable_off": 150170.5,
+        "immutable_prefix": 234316.5,
+        "workspace_off": 146320.0,
+        "workspace_prefix": 250526.0
+      },
+      "packet": "value-O0.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "immutable_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 372309,
+              "wall_ns": 379839
+            },
+            "immutable_prefix": {
+              "cpu_ns": 224327,
+              "wall_ns": 225603
+            },
+            "workspace_off": {
+              "cpu_ns": 147131,
+              "wall_ns": 148046
+            },
+            "workspace_prefix": {
+              "cpu_ns": 370646,
+              "wall_ns": 372838
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 154081,
+              "wall_ns": 155146
+            },
+            "immutable_prefix": {
+              "cpu_ns": 295043,
+              "wall_ns": 296712
+            },
+            "workspace_off": {
+              "cpu_ns": 132348,
+              "wall_ns": 133273
+            },
+            "workspace_prefix": {
+              "cpu_ns": 318258,
+              "wall_ns": 319997
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 189694,
+              "wall_ns": 191211
+            },
+            "immutable_prefix": {
+              "cpu_ns": 240130,
+              "wall_ns": 241368
+            },
+            "workspace_off": {
+              "cpu_ns": 184377,
+              "wall_ns": 186364
+            },
+            "workspace_prefix": {
+              "cpu_ns": 234552,
+              "wall_ns": 235669
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 226380,
+              "wall_ns": 227947
+            },
+            "immutable_prefix": {
+              "cpu_ns": 275433,
+              "wall_ns": 276662
+            },
+            "workspace_off": {
+              "cpu_ns": 241222,
+              "wall_ns": 242810
+            },
+            "workspace_prefix": {
+              "cpu_ns": 238278,
+              "wall_ns": 239515
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 142714,
+              "wall_ns": 143719
+            },
+            "immutable_prefix": {
+              "cpu_ns": 226460,
+              "wall_ns": 227547
+            },
+            "workspace_off": {
+              "cpu_ns": 136575,
+              "wall_ns": 137639
+            },
+            "workspace_prefix": {
+              "cpu_ns": 200361,
+              "wall_ns": 201367
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 125057,
+              "wall_ns": 126072
+            },
+            "immutable_prefix": {
+              "cpu_ns": 195153,
+              "wall_ns": 196309
+            },
+            "workspace_off": {
+              "cpu_ns": 131818,
+              "wall_ns": 132852
+            },
+            "workspace_prefix": {
+              "cpu_ns": 192449,
+              "wall_ns": 193425
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 175603,
+              "wall_ns": 176809
+            },
+            "immutable_prefix": {
+              "cpu_ns": 286521,
+              "wall_ns": 288069
+            },
+            "workspace_off": {
+              "cpu_ns": 152859,
+              "wall_ns": 153924
+            },
+            "workspace_prefix": {
+              "cpu_ns": 262784,
+              "wall_ns": 264843
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 146260,
+              "wall_ns": 147305
+            },
+            "immutable_prefix": {
+              "cpu_ns": 228503,
+              "wall_ns": 229590
+            },
+            "workspace_off": {
+              "cpu_ns": 153670,
+              "wall_ns": 154665
+            },
+            "workspace_prefix": {
+              "cpu_ns": 320501,
+              "wall_ns": 322071
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_off",
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 128352,
+              "wall_ns": 129357
+            },
+            "immutable_prefix": {
+              "cpu_ns": 193199,
+              "wall_ns": 194175
+            },
+            "workspace_off": {
+              "cpu_ns": 131287,
+              "wall_ns": 132252
+            },
+            "workspace_prefix": {
+              "cpu_ns": 196335,
+              "wall_ns": 197541
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 132548,
+              "wall_ns": 133543
+            },
+            "immutable_prefix": {
+              "cpu_ns": 1360542,
+              "wall_ns": 1363326
+            },
+            "workspace_off": {
+              "cpu_ns": 145509,
+              "wall_ns": 146543
+            },
+            "workspace_prefix": {
+              "cpu_ns": 262774,
+              "wall_ns": 264002
+            }
+          }
+        }
+      ],
+      "source_complete": 8,
+      "source_effects": 0,
+      "status": {
+        "RETURN": 8
+      }
+    },
+    {
+      "cases": 8,
+      "median_cpu_ns": {
+        "immutable_off": 144532.5,
+        "immutable_prefix": 189920.5,
+        "workspace_off": 143200.0,
+        "workspace_prefix": 233991.5
+      },
+      "packet": "value-O2.bin.packet.json",
+      "rounds": [
+        {
+          "order": [
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 139640,
+              "wall_ns": 143448
+            },
+            "immutable_prefix": {
+              "cpu_ns": 188002,
+              "wall_ns": 189078
+            },
+            "workspace_off": {
+              "cpu_ns": 244958,
+              "wall_ns": 246275
+            },
+            "workspace_prefix": {
+              "cpu_ns": 346530,
+              "wall_ns": 348340
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_prefix",
+            "immutable_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 149425,
+              "wall_ns": 150479
+            },
+            "immutable_prefix": {
+              "cpu_ns": 248704,
+              "wall_ns": 250562
+            },
+            "workspace_off": {
+              "cpu_ns": 143756,
+              "wall_ns": 144691
+            },
+            "workspace_prefix": {
+              "cpu_ns": 254132,
+              "wall_ns": 255359
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 127221,
+              "wall_ns": 128205
+            },
+            "immutable_prefix": {
+              "cpu_ns": 188813,
+              "wall_ns": 189879
+            },
+            "workspace_off": {
+              "cpu_ns": 136535,
+              "wall_ns": 137509
+            },
+            "workspace_prefix": {
+              "cpu_ns": 193510,
+              "wall_ns": 194456
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 171597,
+              "wall_ns": 172753
+            },
+            "immutable_prefix": {
+              "cpu_ns": 380691,
+              "wall_ns": 384656
+            },
+            "workspace_off": {
+              "cpu_ns": 137486,
+              "wall_ns": 138471
+            },
+            "workspace_prefix": {
+              "cpu_ns": 221733,
+              "wall_ns": 222780
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_off",
+            "workspace_prefix",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 125929,
+              "wall_ns": 126913
+            },
+            "immutable_prefix": {
+              "cpu_ns": 188252,
+              "wall_ns": 189188
+            },
+            "workspace_off": {
+              "cpu_ns": 147652,
+              "wall_ns": 148686
+            },
+            "workspace_prefix": {
+              "cpu_ns": 201893,
+              "wall_ns": 202879
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "workspace_prefix",
+            "immutable_off",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 244357,
+              "wall_ns": 247107
+            },
+            "immutable_prefix": {
+              "cpu_ns": 182574,
+              "wall_ns": 183579
+            },
+            "workspace_off": {
+              "cpu_ns": 287972,
+              "wall_ns": 289991
+            },
+            "workspace_prefix": {
+              "cpu_ns": 199510,
+              "wall_ns": 200565
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 170446,
+              "wall_ns": 171622
+            },
+            "immutable_prefix": {
+              "cpu_ns": 243736,
+              "wall_ns": 244933
+            },
+            "workspace_off": {
+              "cpu_ns": 143646,
+              "wall_ns": 144650
+            },
+            "workspace_prefix": {
+              "cpu_ns": 443536,
+              "wall_ns": 445569
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 139260,
+              "wall_ns": 140274
+            },
+            "immutable_prefix": {
+              "cpu_ns": 288633,
+              "wall_ns": 289941
+            },
+            "workspace_off": {
+              "cpu_ns": 133150,
+              "wall_ns": 134094
+            },
+            "workspace_prefix": {
+              "cpu_ns": 201472,
+              "wall_ns": 202558
+            }
+          }
+        },
+        {
+          "order": [
+            "immutable_prefix",
+            "immutable_off",
+            "workspace_prefix",
+            "workspace_off"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 231538,
+              "wall_ns": 233175
+            },
+            "immutable_prefix": {
+              "cpu_ns": 188994,
+              "wall_ns": 190009
+            },
+            "workspace_off": {
+              "cpu_ns": 142754,
+              "wall_ns": 143729
+            },
+            "workspace_prefix": {
+              "cpu_ns": 251317,
+              "wall_ns": 252445
+            }
+          }
+        },
+        {
+          "order": [
+            "workspace_off",
+            "workspace_prefix",
+            "immutable_off",
+            "immutable_prefix"
+          ],
+          "results": {
+            "immutable_off": {
+              "cpu_ns": 139119,
+              "wall_ns": 140123
+            },
+            "immutable_prefix": {
+              "cpu_ns": 190847,
+              "wall_ns": 191922
+            },
+            "workspace_off": {
+              "cpu_ns": 139489,
+              "wall_ns": 140624
+            },
+            "workspace_prefix": {
+              "cpu_ns": 246250,
+              "wall_ns": 247747
+            }
+          }
+        }
+      ],
+      "source_complete": 8,
+      "source_effects": 0,
+      "status": {
+        "RETURN": 8
+      }
+    }
+  ],
+  "timed_case_comparisons": 39680
+}
