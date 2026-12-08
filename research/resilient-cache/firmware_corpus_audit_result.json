@@ -1,0 +1,364 @@
+{
+  "e490": {
+    "criteria_by_opcode": {
+      "CALL": 37,
+      "CALLOTHER": 15,
+      "CBRANCH": 65,
+      "RETURN": 36,
+      "STORE": 1
+    },
+    "inventory": {
+      "blocks": 126,
+      "criteria_reaching_marker": 0,
+      "operations": 459,
+      "packets": 11,
+      "unresolved_unique_markers": 0
+    },
+    "measured": {
+      "audits": {
+        "hit_always": {
+          "activations": 11,
+          "admitted": 154,
+          "misses": 154
+        },
+        "hit_repeat16": {
+          "bypassed": 154,
+          "misses": 154
+        },
+        "journal": {
+          "misses": 154
+        },
+        "native_multi": {},
+        "packed_multi": {},
+        "packed_roots": {
+          "misses": 154
+        }
+      },
+      "counts": {
+        "cases": 11,
+        "criteria": 154,
+        "edges": 283,
+        "root_requests": 154,
+        "unique_roots": 154,
+        "vertices": 459
+      },
+      "group": "e490-nds32-explicit-def-use",
+      "median_cpu_ns": {
+        "hit_always": 716079.5,
+        "hit_repeat16": 572754.5,
+        "journal": 809230.0,
+        "native_multi": 102168.0,
+        "packed_multi": 342689.0,
+        "packed_roots": 465759.0
+      },
+      "rounds": [
+        {
+          "order": [
+            "journal",
+            "packed_roots",
+            "native_multi",
+            "packed_multi",
+            "hit_always",
+            "hit_repeat16"
+          ],
+          "results": {
+            "hit_always": {
+              "cpu_ns": 713010,
+              "wall_ns": 714086
+            },
+            "hit_repeat16": {
+              "cpu_ns": 573651,
+              "wall_ns": 574795
+            },
+            "journal": {
+              "cpu_ns": 797286,
+              "wall_ns": 801960
+            },
+            "native_multi": {
+              "cpu_ns": 105709,
+              "wall_ns": 106632
+            },
+            "packed_multi": {
+              "cpu_ns": 335413,
+              "wall_ns": 336292
+            },
+            "packed_roots": {
+              "cpu_ns": 530988,
+              "wall_ns": 532320
+            }
+          }
+        },
+        {
+          "order": [
+            "hit_repeat16",
+            "hit_always",
+            "packed_multi",
+            "native_multi",
+            "packed_roots",
+            "journal"
+          ],
+          "results": {
+            "hit_always": {
+              "cpu_ns": 719149,
+              "wall_ns": 720356
+            },
+            "hit_repeat16": {
+              "cpu_ns": 529915,
+              "wall_ns": 530938
+            },
+            "journal": {
+              "cpu_ns": 913571,
+              "wall_ns": 915163
+            },
+            "native_multi": {
+              "cpu_ns": 101362,
+              "wall_ns": 102346
+            },
+            "packed_multi": {
+              "cpu_ns": 343656,
+              "wall_ns": 344715
+            },
+            "packed_roots": {
+              "cpu_ns": 435684,
+              "wall_ns": 436634
+            }
+          }
+        },
+        {
+          "order": [
+            "hit_repeat16",
+            "packed_multi",
+            "packed_roots",
+            "hit_always",
+            "journal",
+            "native_multi"
+          ],
+          "results": {
+            "hit_always": {
+              "cpu_ns": 697466,
+              "wall_ns": 698503
+            },
+            "hit_repeat16": {
+              "cpu_ns": 571858,
+              "wall_ns": 573172
+            },
+            "journal": {
+              "cpu_ns": 885369,
+              "wall_ns": 888972
+            },
+            "native_multi": {
+              "cpu_ns": 109365,
+              "wall_ns": 110488
+            },
+            "packed_multi": {
+              "cpu_ns": 360301,
+              "wall_ns": 369271
+            },
+            "packed_roots": {
+              "cpu_ns": 427912,
+              "wall_ns": 428953
+            }
+          }
+        },
+        {
+          "order": [
+            "native_multi",
+            "journal",
+            "hit_always",
+            "packed_roots",
+            "packed_multi",
+            "hit_repeat16"
+          ],
+          "results": {
+            "hit_always": {
+              "cpu_ns": 785259,
+              "wall_ns": 786907
+            },
+            "hit_repeat16": {
+              "cpu_ns": 590506,
+              "wall_ns": 591710
+            },
+            "journal": {
+              "cpu_ns": 783135,
+              "wall_ns": 784373
+            },
+            "native_multi": {
+              "cpu_ns": 90686,
+              "wall_ns": 91609
+            },
+            "packed_multi": {
+              "cpu_ns": 341722,
+              "wall_ns": 342762
+            },
+            "packed_roots": {
+              "cpu_ns": 495834,
+              "wall_ns": 496976
+            }
+          }
+        },
+        {
+          "order": [
+            "packed_multi",
+            "native_multi",
+            "packed_roots",
+            "hit_always",
+            "journal",
+            "hit_repeat16"
+          ],
+          "results": {
+            "hit_always": {
+              "cpu_ns": 871288,
+              "wall_ns": 872988
+            },
+            "hit_repeat16": {
+              "cpu_ns": 578308,
+              "wall_ns": 579532
+            },
+            "journal": {
+              "cpu_ns": 802865,
+              "wall_ns": 804103
+            },
+            "native_multi": {
+              "cpu_ns": 99339,
+              "wall_ns": 100333
+            },
+            "packed_multi": {
+              "cpu_ns": 332118,
+              "wall_ns": 333577
+            },
+            "packed_roots": {
+              "cpu_ns": 433200,
+              "wall_ns": 434251
+            }
+          }
+        },
+        {
+          "order": [
+            "hit_repeat16",
+            "journal",
+            "hit_always",
+            "packed_roots",
+            "native_multi",
+            "packed_multi"
+          ],
+          "results": {
+            "hit_always": {
+              "cpu_ns": 690226,
+              "wall_ns": 691522
+            },
+            "hit_repeat16": {
+              "cpu_ns": 554472,
+              "wall_ns": 555626
+            },
+            "journal": {
+              "cpu_ns": 815595,
+              "wall_ns": 816773
+            },
+            "native_multi": {
+              "cpu_ns": 102974,
+              "wall_ns": 104019
+            },
+            "packed_multi": {
+              "cpu_ns": 345248,
+              "wall_ns": 346458
+            },
+            "packed_roots": {
+              "cpu_ns": 559139,
+              "wall_ns": 561024
+            }
+          }
+        }
+      ]
+    },
+    "overlap": {
+      "criteria": 154,
+      "revisited": 28,
+      "union": 262,
+      "visited_sum": 290
+    }
+  },
+  "l14": {
+    "edge_classes": [
+      {
+        "kind": "ASSUMED_CALL_RETURN",
+        "n": 129,
+        "status": "IN_SCOPE"
+      },
+      {
+        "kind": "BRANCH",
+        "n": 288,
+        "status": "IN_SCOPE"
+      },
+      {
+        "kind": "BRANCH",
+        "n": 8,
+        "status": "OUTSIDE_SCOPE"
+      },
+      {
+        "kind": "BRANCHIND",
+        "n": 9,
+        "status": "UNRESOLVED"
+      },
+      {
+        "kind": "CALL",
+        "n": 30,
+        "status": "IN_SCOPE"
+      },
+      {
+        "kind": "CALL",
+        "n": 98,
+        "status": "OUTSIDE_SCOPE"
+      },
+      {
+        "kind": "CALLIND",
+        "n": 1,
+        "status": "UNRESOLVED"
+      },
+      {
+        "kind": "CBRANCH",
+        "n": 183,
+        "status": "IN_SCOPE"
+      },
+      {
+        "kind": "FALLTHROUGH",
+        "n": 1729,
+        "status": "IN_SCOPE"
+      },
+      {
+        "kind": "FALLTHROUGH",
+        "n": 2,
+        "status": "OUTSIDE_SCOPE"
+      },
+      {
+        "kind": "RETURN",
+        "n": 41,
+        "status": "UNRESOLVED"
+      },
+      {
+        "kind": "TABLE_CANDIDATE",
+        "n": 118,
+        "status": "IN_SCOPE"
+      }
+    ],
+    "edges": 84886,
+    "graph_edges": 2636,
+    "graph_nodes": 2206,
+    "graph_roots": 28,
+    "instructions": 118784,
+    "membership": {
+      "distinct_members": 2206,
+      "distinct_pairs": 4225,
+      "memberships": 4225,
+      "roots": 28
+    },
+    "pcode_ops": 661437,
+    "shared": {
+      "shared_memberships": "2564",
+      "shared_nodes": 545
+    },
+    "transfer_boundaries": 216,
+    "transfer_memory": 1222,
+    "transfer_scenarios": 2,
+    "transfer_states": 2426
+  }
+}
