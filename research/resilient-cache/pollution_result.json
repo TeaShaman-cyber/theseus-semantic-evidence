@@ -1,0 +1,5782 @@
+[
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 64,
+      "both_hit": 56,
+      "both_hit_edges": 14084,
+      "both_hit_vertices": 14140,
+      "both_miss": 8,
+      "both_miss_edges": 2012,
+      "both_miss_vertices": 2020,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 8,
+      "repeat_hits": 56
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      }
+    ],
+    "label": "none:0:1592059",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34764,
+        "peak_growth_bytes": 24153,
+        "retained_growth_bytes": 11080,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 8,
+          "hits": 56,
+          "misses": 16
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 23501,
+        "retained_growth_bytes": 10408,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "hits": 64,
+          "misses": 8
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 24285,
+        "retained_growth_bytes": 11192,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 8,
+          "hits": 56,
+          "misses": 16
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34522,
+        "peak_growth_bytes": 23561,
+        "retained_growth_bytes": 10408,
+        "stats": {
+          "hits": 64,
+          "misses": 8
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34522,
+        "peak_growth_bytes": 21492,
+        "retained_growth_bytes": 8504,
+        "stats": {
+          "misses": 72
+        }
+      }
+    },
+    "queries": 72,
+    "rounds": [
+      {
+        "order": [
+          "journal",
+          "hit_repeat16",
+          "hit_always",
+          "packed_direct",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 4822186,
+            "wall_ns": 4826215
+          },
+          "hit_always": {
+            "cpu_ns": 3722186,
+            "wall_ns": 3754333
+          },
+          "hit_repeat16": {
+            "cpu_ns": 4455757,
+            "wall_ns": 4459306
+          },
+          "journal": {
+            "cpu_ns": 6214867,
+            "wall_ns": 6220105
+          },
+          "packed_direct": {
+            "cpu_ns": 7293065,
+            "wall_ns": 7819289
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "packed_direct",
+          "hit_always",
+          "hit_repeat16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 7223882,
+            "wall_ns": 7307290
+          },
+          "hit_always": {
+            "cpu_ns": 6226003,
+            "wall_ns": 6267918
+          },
+          "hit_repeat16": {
+            "cpu_ns": 8695258,
+            "wall_ns": 8736475
+          },
+          "journal": {
+            "cpu_ns": 4975437,
+            "wall_ns": 5021953
+          },
+          "packed_direct": {
+            "cpu_ns": 7459294,
+            "wall_ns": 7497830
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "hit_always",
+          "hit_repeat16",
+          "journal",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 6345472,
+            "wall_ns": 6389003
+          },
+          "hit_always": {
+            "cpu_ns": 4703928,
+            "wall_ns": 4743439
+          },
+          "hit_repeat16": {
+            "cpu_ns": 4209577,
+            "wall_ns": 4213262
+          },
+          "journal": {
+            "cpu_ns": 3546241,
+            "wall_ns": 3582853
+          },
+          "packed_direct": {
+            "cpu_ns": 7744893,
+            "wall_ns": 7780991
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "journal",
+          "hit_repeat16",
+          "hit_always",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 4230378,
+            "wall_ns": 4356439
+          },
+          "hit_always": {
+            "cpu_ns": 3824038,
+            "wall_ns": 3827344
+          },
+          "hit_repeat16": {
+            "cpu_ns": 4156227,
+            "wall_ns": 4192761
+          },
+          "journal": {
+            "cpu_ns": 4306883,
+            "wall_ns": 4339804
+          },
+          "packed_direct": {
+            "cpu_ns": 8035728,
+            "wall_ns": 8189673
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_always",
+          "dormant_compact16",
+          "packed_direct",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 4719924,
+            "wall_ns": 4755547
+          },
+          "hit_always": {
+            "cpu_ns": 3795365,
+            "wall_ns": 3828216
+          },
+          "hit_repeat16": {
+            "cpu_ns": 5104961,
+            "wall_ns": 5108074
+          },
+          "journal": {
+            "cpu_ns": 3754956,
+            "wall_ns": 3793382
+          },
+          "packed_direct": {
+            "cpu_ns": 7734797,
+            "wall_ns": 7788503
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_repeat16",
+          "packed_direct",
+          "dormant_compact16",
+          "hit_always",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 4014935,
+            "wall_ns": 4018996
+          },
+          "hit_always": {
+            "cpu_ns": 3564789,
+            "wall_ns": 3567719
+          },
+          "hit_repeat16": {
+            "cpu_ns": 4027104,
+            "wall_ns": 4064766
+          },
+          "journal": {
+            "cpu_ns": 3268154,
+            "wall_ns": 3270888
+          },
+          "packed_direct": {
+            "cpu_ns": 7616890,
+            "wall_ns": 7656942
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 64,
+      "both_hit": 56,
+      "both_hit_edges": 14084,
+      "both_hit_vertices": 14140,
+      "both_miss": 136,
+      "both_miss_edges": 2012,
+      "both_miss_vertices": 2148,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 136,
+      "repeat_hits": 56
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      }
+    ],
+    "label": "cheap:16:1592059",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 27143,
+        "retained_growth_bytes": 5480,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 136,
+          "coalesced": 7,
+          "hits": 56,
+          "misses": 144
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 44528,
+        "retained_growth_bytes": 22728,
+        "stats": {
+          "activations": 1,
+          "admitted": 136,
+          "evicted": 72,
+          "hits": 64,
+          "misses": 136
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 27092,
+        "retained_growth_bytes": 5292,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 136,
+          "hits": 56,
+          "misses": 144
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34458,
+        "peak_growth_bytes": 44584,
+        "retained_growth_bytes": 22784,
+        "stats": {
+          "evicted": 72,
+          "hits": 64,
+          "misses": 136
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34458,
+        "peak_growth_bytes": 21568,
+        "retained_growth_bytes": 96,
+        "stats": {
+          "misses": 200
+        }
+      }
+    },
+    "queries": 200,
+    "rounds": [
+      {
+        "order": [
+          "journal",
+          "hit_repeat16",
+          "packed_direct",
+          "hit_always",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 7404812,
+            "wall_ns": 7407553
+          },
+          "hit_always": {
+            "cpu_ns": 4527404,
+            "wall_ns": 4530274
+          },
+          "hit_repeat16": {
+            "cpu_ns": 7828749,
+            "wall_ns": 7832580
+          },
+          "journal": {
+            "cpu_ns": 8104732,
+            "wall_ns": 8110772
+          },
+          "packed_direct": {
+            "cpu_ns": 8472204,
+            "wall_ns": 8475558
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "hit_always",
+          "packed_direct",
+          "hit_repeat16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 4623869,
+            "wall_ns": 4628053
+          },
+          "hit_always": {
+            "cpu_ns": 4461505,
+            "wall_ns": 4485125
+          },
+          "hit_repeat16": {
+            "cpu_ns": 5211851,
+            "wall_ns": 5215818
+          },
+          "journal": {
+            "cpu_ns": 4945931,
+            "wall_ns": 4950072
+          },
+          "packed_direct": {
+            "cpu_ns": 10927518,
+            "wall_ns": 10934270
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "journal",
+          "hit_repeat16",
+          "dormant_compact16",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 6052282,
+            "wall_ns": 6055124
+          },
+          "hit_always": {
+            "cpu_ns": 5028165,
+            "wall_ns": 5030736
+          },
+          "hit_repeat16": {
+            "cpu_ns": 5493053,
+            "wall_ns": 5497076
+          },
+          "journal": {
+            "cpu_ns": 6314216,
+            "wall_ns": 6319346
+          },
+          "packed_direct": {
+            "cpu_ns": 7336179,
+            "wall_ns": 7355283
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "dormant_compact16",
+          "hit_repeat16",
+          "journal",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 4441305,
+            "wall_ns": 4462541
+          },
+          "hit_always": {
+            "cpu_ns": 3777740,
+            "wall_ns": 3781124
+          },
+          "hit_repeat16": {
+            "cpu_ns": 4470869,
+            "wall_ns": 4474128
+          },
+          "journal": {
+            "cpu_ns": 4570419,
+            "wall_ns": 4572779
+          },
+          "packed_direct": {
+            "cpu_ns": 7761707,
+            "wall_ns": 7765978
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_always",
+          "hit_repeat16",
+          "packed_direct",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 4592311,
+            "wall_ns": 4595023
+          },
+          "hit_always": {
+            "cpu_ns": 4623268,
+            "wall_ns": 4638349
+          },
+          "hit_repeat16": {
+            "cpu_ns": 3927363,
+            "wall_ns": 3930301
+          },
+          "journal": {
+            "cpu_ns": 5994716,
+            "wall_ns": 5998689
+          },
+          "packed_direct": {
+            "cpu_ns": 7115518,
+            "wall_ns": 7120115
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "packed_direct",
+          "hit_repeat16",
+          "hit_always",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 6182728,
+            "wall_ns": 6187215
+          },
+          "hit_always": {
+            "cpu_ns": 3632842,
+            "wall_ns": 3635492
+          },
+          "hit_repeat16": {
+            "cpu_ns": 11378886,
+            "wall_ns": 11382030
+          },
+          "journal": {
+            "cpu_ns": 5864771,
+            "wall_ns": 5868260
+          },
+          "packed_direct": {
+            "cpu_ns": 17634172,
+            "wall_ns": 17637150
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 8,
+      "both_miss": 776,
+      "both_miss_edges": 2012,
+      "both_miss_vertices": 2788,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 776,
+      "repeat_hits": 56,
+      "saved_reuse": 56,
+      "saved_reuse_edges": 14084,
+      "saved_reuse_other": 56,
+      "saved_reuse_vertices": 14140
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 118,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 119,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 120,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 121,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 122,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 123,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 124,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 125,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 228,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 229,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 230,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 231,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 232,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 233,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 234,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 235,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 338,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 339,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 340,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 341,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 342,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 343,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 344,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 345,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 448,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 449,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 450,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 451,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 452,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 453,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 454,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 455,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 558,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 559,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 560,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 561,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 562,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 563,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 564,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 565,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 668,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 669,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 670,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 671,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 672,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 673,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 674,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 675,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 778,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 779,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 780,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 781,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 782,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 783,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 784,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 785,
+        "vertices": 249
+      }
+    ],
+    "label": "cheap:96:1592059",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 27147,
+        "retained_growth_bytes": 5564,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 776,
+          "coalesced": 47,
+          "hits": 56,
+          "misses": 784
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 44824,
+        "retained_growth_bytes": 23508,
+        "stats": {
+          "activations": 1,
+          "admitted": 832,
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 27356,
+        "retained_growth_bytes": 5536,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 776,
+          "hits": 56,
+          "misses": 784
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 45078,
+        "retained_growth_bytes": 23476,
+        "stats": {
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 21524,
+        "retained_growth_bytes": 128,
+        "stats": {
+          "misses": 840
+        }
+      }
+    },
+    "queries": 840,
+    "rounds": [
+      {
+        "order": [
+          "packed_direct",
+          "journal",
+          "hit_repeat16",
+          "dormant_compact16",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 9591083,
+            "wall_ns": 9614952
+          },
+          "hit_always": {
+            "cpu_ns": 10628340,
+            "wall_ns": 10633502
+          },
+          "hit_repeat16": {
+            "cpu_ns": 7312354,
+            "wall_ns": 7315884
+          },
+          "journal": {
+            "cpu_ns": 10985165,
+            "wall_ns": 10989363
+          },
+          "packed_direct": {
+            "cpu_ns": 7259293,
+            "wall_ns": 7265797
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "dormant_compact16",
+          "hit_repeat16",
+          "journal",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 6182458,
+            "wall_ns": 6184872
+          },
+          "hit_always": {
+            "cpu_ns": 9262280,
+            "wall_ns": 9267553
+          },
+          "hit_repeat16": {
+            "cpu_ns": 7235097,
+            "wall_ns": 7239136
+          },
+          "journal": {
+            "cpu_ns": 10095610,
+            "wall_ns": 10099078
+          },
+          "packed_direct": {
+            "cpu_ns": 8241878,
+            "wall_ns": 8245178
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "hit_always",
+          "dormant_compact16",
+          "journal",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 6574476,
+            "wall_ns": 6578541
+          },
+          "hit_always": {
+            "cpu_ns": 10769451,
+            "wall_ns": 10775568
+          },
+          "hit_repeat16": {
+            "cpu_ns": 7849349,
+            "wall_ns": 7853582
+          },
+          "journal": {
+            "cpu_ns": 11187469,
+            "wall_ns": 11206113
+          },
+          "packed_direct": {
+            "cpu_ns": 7357571,
+            "wall_ns": 7361332
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_repeat16",
+          "journal",
+          "dormant_compact16",
+          "hit_always",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 6659083,
+            "wall_ns": 6661977
+          },
+          "hit_always": {
+            "cpu_ns": 9407377,
+            "wall_ns": 9411983
+          },
+          "hit_repeat16": {
+            "cpu_ns": 6184150,
+            "wall_ns": 6188678
+          },
+          "journal": {
+            "cpu_ns": 9799276,
+            "wall_ns": 9803148
+          },
+          "packed_direct": {
+            "cpu_ns": 9422399,
+            "wall_ns": 9427037
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_always",
+          "packed_direct",
+          "dormant_compact16",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 10350373,
+            "wall_ns": 10355509
+          },
+          "hit_always": {
+            "cpu_ns": 15745468,
+            "wall_ns": 15750769
+          },
+          "hit_repeat16": {
+            "cpu_ns": 6594055,
+            "wall_ns": 6599262
+          },
+          "journal": {
+            "cpu_ns": 9813356,
+            "wall_ns": 9817550
+          },
+          "packed_direct": {
+            "cpu_ns": 12030574,
+            "wall_ns": 12035175
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_repeat16",
+          "dormant_compact16",
+          "packed_direct",
+          "hit_always",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 7264421,
+            "wall_ns": 7268581
+          },
+          "hit_always": {
+            "cpu_ns": 10670343,
+            "wall_ns": 10674504
+          },
+          "hit_repeat16": {
+            "cpu_ns": 12257073,
+            "wall_ns": 12261219
+          },
+          "journal": {
+            "cpu_ns": 21070018,
+            "wall_ns": 21091086
+          },
+          "packed_direct": {
+            "cpu_ns": 9946486,
+            "wall_ns": 9951334
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 64,
+      "both_hit": 56,
+      "both_hit_edges": 14084,
+      "both_hit_vertices": 14140,
+      "both_miss": 136,
+      "both_miss_edges": 34652,
+      "both_miss_vertices": 34788,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 136,
+      "repeat_hits": 56
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      }
+    ],
+    "label": "expensive:16:1592059",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 27143,
+        "retained_growth_bytes": 5480,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 136,
+          "coalesced": 7,
+          "hits": 56,
+          "misses": 144
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 44528,
+        "retained_growth_bytes": 22728,
+        "stats": {
+          "activations": 1,
+          "admitted": 136,
+          "evicted": 72,
+          "hits": 64,
+          "misses": 136
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 27092,
+        "retained_growth_bytes": 5292,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 136,
+          "hits": 56,
+          "misses": 144
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 44528,
+        "retained_growth_bytes": 22728,
+        "stats": {
+          "evicted": 72,
+          "hits": 64,
+          "misses": 136
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 21644,
+        "retained_growth_bytes": 96,
+        "stats": {
+          "misses": 200
+        }
+      }
+    },
+    "queries": 200,
+    "rounds": [
+      {
+        "order": [
+          "hit_repeat16",
+          "journal",
+          "dormant_compact16",
+          "hit_always",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 24024392,
+            "wall_ns": 24104913
+          },
+          "hit_always": {
+            "cpu_ns": 18809505,
+            "wall_ns": 18873801
+          },
+          "hit_repeat16": {
+            "cpu_ns": 21186844,
+            "wall_ns": 21194153
+          },
+          "journal": {
+            "cpu_ns": 22128056,
+            "wall_ns": 22217971
+          },
+          "packed_direct": {
+            "cpu_ns": 21243347,
+            "wall_ns": 21315488
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "hit_always",
+          "dormant_compact16",
+          "journal",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 22647806,
+            "wall_ns": 22709770
+          },
+          "hit_always": {
+            "cpu_ns": 22657140,
+            "wall_ns": 22720366
+          },
+          "hit_repeat16": {
+            "cpu_ns": 16974823,
+            "wall_ns": 17000220
+          },
+          "journal": {
+            "cpu_ns": 20519002,
+            "wall_ns": 20563874
+          },
+          "packed_direct": {
+            "cpu_ns": 20091048,
+            "wall_ns": 20198748
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "dormant_compact16",
+          "packed_direct",
+          "hit_always",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 17856747,
+            "wall_ns": 17885709
+          },
+          "hit_always": {
+            "cpu_ns": 19601215,
+            "wall_ns": 19605015
+          },
+          "hit_repeat16": {
+            "cpu_ns": 17672211,
+            "wall_ns": 17687306
+          },
+          "journal": {
+            "cpu_ns": 17099993,
+            "wall_ns": 17122647
+          },
+          "packed_direct": {
+            "cpu_ns": 22966454,
+            "wall_ns": 22978809
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_repeat16",
+          "hit_always",
+          "packed_direct",
+          "dormant_compact16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 18775545,
+            "wall_ns": 18780219
+          },
+          "hit_always": {
+            "cpu_ns": 22965032,
+            "wall_ns": 22969785
+          },
+          "hit_repeat16": {
+            "cpu_ns": 23789610,
+            "wall_ns": 23793248
+          },
+          "journal": {
+            "cpu_ns": 25607939,
+            "wall_ns": 25613018
+          },
+          "packed_direct": {
+            "cpu_ns": 21321225,
+            "wall_ns": 21325904
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "packed_direct",
+          "hit_always",
+          "journal",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 17732380,
+            "wall_ns": 17736561
+          },
+          "hit_always": {
+            "cpu_ns": 15533040,
+            "wall_ns": 15537816
+          },
+          "hit_repeat16": {
+            "cpu_ns": 18617208,
+            "wall_ns": 18620737
+          },
+          "journal": {
+            "cpu_ns": 16920262,
+            "wall_ns": 16927400
+          },
+          "packed_direct": {
+            "cpu_ns": 27154789,
+            "wall_ns": 27159851
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_repeat16",
+          "journal",
+          "hit_always",
+          "packed_direct",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 22081487,
+            "wall_ns": 22087062
+          },
+          "hit_always": {
+            "cpu_ns": 17795995,
+            "wall_ns": 17902895
+          },
+          "hit_repeat16": {
+            "cpu_ns": 16371978,
+            "wall_ns": 16387789
+          },
+          "journal": {
+            "cpu_ns": 17368524,
+            "wall_ns": 17372377
+          },
+          "packed_direct": {
+            "cpu_ns": 25766426,
+            "wall_ns": 25772240
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 8,
+      "both_miss": 776,
+      "both_miss_edges": 197852,
+      "both_miss_vertices": 198628,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 776,
+      "repeat_hits": 56,
+      "saved_reuse": 56,
+      "saved_reuse_edges": 14084,
+      "saved_reuse_other": 56,
+      "saved_reuse_vertices": 14140
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 118,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 119,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 120,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 121,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 122,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 123,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 124,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 125,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 228,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 229,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 230,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 231,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 232,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 233,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 234,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 235,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 338,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 339,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 340,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 341,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 342,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 343,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 344,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 345,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 448,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 449,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 450,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 451,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 452,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 453,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 454,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 455,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 558,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 559,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 560,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 561,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 562,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 563,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 564,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 565,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 668,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 669,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 670,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 671,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 672,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 673,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 674,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 675,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 778,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 779,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 780,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 781,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 782,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 783,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 784,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 785,
+        "vertices": 249
+      }
+    ],
+    "label": "expensive:96:1592059",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 27151,
+        "retained_growth_bytes": 5568,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 776,
+          "coalesced": 47,
+          "hits": 56,
+          "misses": 784
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 45072,
+        "retained_growth_bytes": 23512,
+        "stats": {
+          "activations": 1,
+          "admitted": 832,
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 27360,
+        "retained_growth_bytes": 5540,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 776,
+          "hits": 56,
+          "misses": 784
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 45346,
+        "retained_growth_bytes": 23480,
+        "stats": {
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 21680,
+        "retained_growth_bytes": 132,
+        "stats": {
+          "misses": 840
+        }
+      }
+    },
+    "queries": 840,
+    "rounds": [
+      {
+        "order": [
+          "packed_direct",
+          "hit_always",
+          "journal",
+          "dormant_compact16",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 101693235,
+            "wall_ns": 101700726
+          },
+          "hit_always": {
+            "cpu_ns": 97715817,
+            "wall_ns": 97725266
+          },
+          "hit_repeat16": {
+            "cpu_ns": 78179841,
+            "wall_ns": 78203238
+          },
+          "journal": {
+            "cpu_ns": 108307092,
+            "wall_ns": 108341743
+          },
+          "packed_direct": {
+            "cpu_ns": 87935530,
+            "wall_ns": 87963802
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_repeat16",
+          "dormant_compact16",
+          "journal",
+          "hit_always",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 81368416,
+            "wall_ns": 81375796
+          },
+          "hit_always": {
+            "cpu_ns": 115505504,
+            "wall_ns": 115543612
+          },
+          "hit_repeat16": {
+            "cpu_ns": 83815568,
+            "wall_ns": 83823962
+          },
+          "journal": {
+            "cpu_ns": 89686178,
+            "wall_ns": 89796260
+          },
+          "packed_direct": {
+            "cpu_ns": 114881677,
+            "wall_ns": 114889587
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_repeat16",
+          "packed_direct",
+          "hit_always",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 147385745,
+            "wall_ns": 147965991
+          },
+          "hit_always": {
+            "cpu_ns": 108071586,
+            "wall_ns": 108180136
+          },
+          "hit_repeat16": {
+            "cpu_ns": 140767093,
+            "wall_ns": 140853088
+          },
+          "journal": {
+            "cpu_ns": 164812977,
+            "wall_ns": 164870647
+          },
+          "packed_direct": {
+            "cpu_ns": 156775184,
+            "wall_ns": 156803240
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "hit_always",
+          "packed_direct",
+          "hit_repeat16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 119642630,
+            "wall_ns": 119802553
+          },
+          "hit_always": {
+            "cpu_ns": 109581472,
+            "wall_ns": 109590893
+          },
+          "hit_repeat16": {
+            "cpu_ns": 110158849,
+            "wall_ns": 110203295
+          },
+          "journal": {
+            "cpu_ns": 168143483,
+            "wall_ns": 168199752
+          },
+          "packed_direct": {
+            "cpu_ns": 108105087,
+            "wall_ns": 108128728
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "dormant_compact16",
+          "journal",
+          "hit_always",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 86539285,
+            "wall_ns": 86546314
+          },
+          "hit_always": {
+            "cpu_ns": 88929520,
+            "wall_ns": 89033338
+          },
+          "hit_repeat16": {
+            "cpu_ns": 88632757,
+            "wall_ns": 88671088
+          },
+          "journal": {
+            "cpu_ns": 104496071,
+            "wall_ns": 104505234
+          },
+          "packed_direct": {
+            "cpu_ns": 100835669,
+            "wall_ns": 100845234
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_repeat16",
+          "hit_always",
+          "journal",
+          "dormant_compact16",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 85290691,
+            "wall_ns": 85328711
+          },
+          "hit_always": {
+            "cpu_ns": 115157731,
+            "wall_ns": 115186037
+          },
+          "hit_repeat16": {
+            "cpu_ns": 110131759,
+            "wall_ns": 110142382
+          },
+          "journal": {
+            "cpu_ns": 107740561,
+            "wall_ns": 107768349
+          },
+          "packed_direct": {
+            "cpu_ns": 91634490,
+            "wall_ns": 91672565
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 8,
+      "both_miss": 808,
+      "both_miss_edges": 9804,
+      "both_miss_vertices": 10612,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 808,
+      "repeat_hits": 24,
+      "saved_reuse": 24,
+      "saved_reuse_edges": 6036,
+      "saved_reuse_other": 24,
+      "saved_reuse_vertices": 6060
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 118,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 119,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 120,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 121,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 122,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 123,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 124,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 125,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 228,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 229,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 230,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 231,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 232,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 233,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 234,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 235,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 338,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 339,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 340,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 341,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 342,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 343,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 344,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 345,
+        "vertices": 249
+      }
+    ],
+    "label": "shift:96:1592059",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 27143,
+        "retained_growth_bytes": 5564,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 808,
+          "coalesced": 47,
+          "hits": 24,
+          "misses": 816
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34658,
+        "peak_growth_bytes": 44824,
+        "retained_growth_bytes": 23508,
+        "stats": {
+          "activations": 1,
+          "admitted": 832,
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 27180,
+        "retained_growth_bytes": 5536,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 808,
+          "hits": 24,
+          "misses": 816
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 45134,
+        "retained_growth_bytes": 23532,
+        "stats": {
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 21524,
+        "retained_growth_bytes": 128,
+        "stats": {
+          "misses": 840
+        }
+      }
+    },
+    "queries": 840,
+    "rounds": [
+      {
+        "order": [
+          "packed_direct",
+          "hit_always",
+          "journal",
+          "hit_repeat16",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 7340465,
+            "wall_ns": 7342403
+          },
+          "hit_always": {
+            "cpu_ns": 8244903,
+            "wall_ns": 8247119
+          },
+          "hit_repeat16": {
+            "cpu_ns": 6515617,
+            "wall_ns": 6529537
+          },
+          "journal": {
+            "cpu_ns": 8694287,
+            "wall_ns": 8696604
+          },
+          "packed_direct": {
+            "cpu_ns": 7065973,
+            "wall_ns": 7070920
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "hit_repeat16",
+          "journal",
+          "hit_always",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 7576629,
+            "wall_ns": 7579123
+          },
+          "hit_always": {
+            "cpu_ns": 8135858,
+            "wall_ns": 8138604
+          },
+          "hit_repeat16": {
+            "cpu_ns": 6740205,
+            "wall_ns": 6743001
+          },
+          "journal": {
+            "cpu_ns": 8680836,
+            "wall_ns": 8698507
+          },
+          "packed_direct": {
+            "cpu_ns": 7076089,
+            "wall_ns": 7079653
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "packed_direct",
+          "hit_repeat16",
+          "hit_always",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 7703300,
+            "wall_ns": 7707139
+          },
+          "hit_always": {
+            "cpu_ns": 9017002,
+            "wall_ns": 9019575
+          },
+          "hit_repeat16": {
+            "cpu_ns": 7708889,
+            "wall_ns": 7713428
+          },
+          "journal": {
+            "cpu_ns": 12870334,
+            "wall_ns": 12875524
+          },
+          "packed_direct": {
+            "cpu_ns": 7493424,
+            "wall_ns": 7507225
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_always",
+          "hit_repeat16",
+          "packed_direct",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 9381508,
+            "wall_ns": 9384480
+          },
+          "hit_always": {
+            "cpu_ns": 8591333,
+            "wall_ns": 8594509
+          },
+          "hit_repeat16": {
+            "cpu_ns": 9236961,
+            "wall_ns": 9242214
+          },
+          "journal": {
+            "cpu_ns": 9787468,
+            "wall_ns": 9791170
+          },
+          "packed_direct": {
+            "cpu_ns": 12435412,
+            "wall_ns": 12441714
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_repeat16",
+          "dormant_compact16",
+          "hit_always",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 7835218,
+            "wall_ns": 7837286
+          },
+          "hit_always": {
+            "cpu_ns": 9142670,
+            "wall_ns": 9145287
+          },
+          "hit_repeat16": {
+            "cpu_ns": 7997452,
+            "wall_ns": 8001817
+          },
+          "journal": {
+            "cpu_ns": 9930903,
+            "wall_ns": 9935530
+          },
+          "packed_direct": {
+            "cpu_ns": 7859925,
+            "wall_ns": 7862415
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "hit_always",
+          "dormant_compact16",
+          "hit_repeat16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 9354317,
+            "wall_ns": 9357361
+          },
+          "hit_always": {
+            "cpu_ns": 9685514,
+            "wall_ns": 9688714
+          },
+          "hit_repeat16": {
+            "cpu_ns": 9121848,
+            "wall_ns": 9125005
+          },
+          "journal": {
+            "cpu_ns": 11275080,
+            "wall_ns": 11278322
+          },
+          "packed_direct": {
+            "cpu_ns": 8042809,
+            "wall_ns": 8045403
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 64,
+      "both_hit": 56,
+      "both_hit_edges": 14084,
+      "both_hit_vertices": 14140,
+      "both_miss": 8,
+      "both_miss_edges": 2012,
+      "both_miss_vertices": 2020,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 8,
+      "repeat_hits": 56
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      }
+    ],
+    "label": "none:0:1592060",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 24153,
+        "retained_growth_bytes": 11080,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 8,
+          "hits": 56,
+          "misses": 16
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 23501,
+        "retained_growth_bytes": 10408,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "hits": 64,
+          "misses": 8
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 24173,
+        "retained_growth_bytes": 11080,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 8,
+          "hits": 56,
+          "misses": 16
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 23561,
+        "retained_growth_bytes": 10408,
+        "stats": {
+          "hits": 64,
+          "misses": 8
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 21492,
+        "retained_growth_bytes": 8504,
+        "stats": {
+          "misses": 72
+        }
+      }
+    },
+    "queries": 72,
+    "rounds": [
+      {
+        "order": [
+          "hit_always",
+          "hit_repeat16",
+          "dormant_compact16",
+          "packed_direct",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 3766723,
+            "wall_ns": 3769295
+          },
+          "hit_always": {
+            "cpu_ns": 4478111,
+            "wall_ns": 4483233
+          },
+          "hit_repeat16": {
+            "cpu_ns": 3807564,
+            "wall_ns": 3810889
+          },
+          "journal": {
+            "cpu_ns": 3198279,
+            "wall_ns": 3200641
+          },
+          "packed_direct": {
+            "cpu_ns": 6912794,
+            "wall_ns": 6916234
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "packed_direct",
+          "dormant_compact16",
+          "hit_repeat16",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 3400123,
+            "wall_ns": 3402077
+          },
+          "hit_always": {
+            "cpu_ns": 3220843,
+            "wall_ns": 3223284
+          },
+          "hit_repeat16": {
+            "cpu_ns": 3615826,
+            "wall_ns": 3618396
+          },
+          "journal": {
+            "cpu_ns": 3589106,
+            "wall_ns": 3592908
+          },
+          "packed_direct": {
+            "cpu_ns": 6522979,
+            "wall_ns": 6525571
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "packed_direct",
+          "hit_always",
+          "hit_repeat16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 3740373,
+            "wall_ns": 3742776
+          },
+          "hit_always": {
+            "cpu_ns": 3761335,
+            "wall_ns": 3763538
+          },
+          "hit_repeat16": {
+            "cpu_ns": 3870789,
+            "wall_ns": 3872763
+          },
+          "journal": {
+            "cpu_ns": 3059911,
+            "wall_ns": 3062630
+          },
+          "packed_direct": {
+            "cpu_ns": 6629489,
+            "wall_ns": 6631793
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_repeat16",
+          "hit_always",
+          "packed_direct",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 3426071,
+            "wall_ns": 3428027
+          },
+          "hit_always": {
+            "cpu_ns": 3055104,
+            "wall_ns": 3057934
+          },
+          "hit_repeat16": {
+            "cpu_ns": 3495996,
+            "wall_ns": 3498594
+          },
+          "journal": {
+            "cpu_ns": 3548145,
+            "wall_ns": 3550492
+          },
+          "packed_direct": {
+            "cpu_ns": 6632143,
+            "wall_ns": 6634296
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "dormant_compact16",
+          "hit_repeat16",
+          "hit_always",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 3703988,
+            "wall_ns": 3706940
+          },
+          "hit_always": {
+            "cpu_ns": 3145390,
+            "wall_ns": 3147700
+          },
+          "hit_repeat16": {
+            "cpu_ns": 3449447,
+            "wall_ns": 3451572
+          },
+          "journal": {
+            "cpu_ns": 3304639,
+            "wall_ns": 3307173
+          },
+          "packed_direct": {
+            "cpu_ns": 6798742,
+            "wall_ns": 6813819
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_always",
+          "hit_repeat16",
+          "dormant_compact16",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 4482747,
+            "wall_ns": 4484795
+          },
+          "hit_always": {
+            "cpu_ns": 3019601,
+            "wall_ns": 3021749
+          },
+          "hit_repeat16": {
+            "cpu_ns": 3401875,
+            "wall_ns": 3403910
+          },
+          "journal": {
+            "cpu_ns": 3197529,
+            "wall_ns": 3199459
+          },
+          "packed_direct": {
+            "cpu_ns": 8380556,
+            "wall_ns": 8383577
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 64,
+      "both_hit": 56,
+      "both_hit_edges": 14084,
+      "both_hit_vertices": 14140,
+      "both_miss": 136,
+      "both_miss_edges": 2012,
+      "both_miss_vertices": 2148,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 136,
+      "repeat_hits": 56
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      }
+    ],
+    "label": "cheap:16:1592060",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 27143,
+        "retained_growth_bytes": 5516,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 136,
+          "coalesced": 7,
+          "hits": 56,
+          "misses": 144
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34658,
+        "peak_growth_bytes": 44496,
+        "retained_growth_bytes": 22744,
+        "stats": {
+          "activations": 1,
+          "admitted": 136,
+          "evicted": 72,
+          "hits": 64,
+          "misses": 136
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 27092,
+        "retained_growth_bytes": 5328,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 136,
+          "hits": 56,
+          "misses": 144
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 44496,
+        "retained_growth_bytes": 22744,
+        "stats": {
+          "evicted": 72,
+          "hits": 64,
+          "misses": 136
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 21568,
+        "retained_growth_bytes": 96,
+        "stats": {
+          "misses": 200
+        }
+      }
+    },
+    "queries": 200,
+    "rounds": [
+      {
+        "order": [
+          "dormant_compact16",
+          "journal",
+          "hit_repeat16",
+          "packed_direct",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 6213124,
+            "wall_ns": 6238924
+          },
+          "hit_always": {
+            "cpu_ns": 8028098,
+            "wall_ns": 8031211
+          },
+          "hit_repeat16": {
+            "cpu_ns": 6090279,
+            "wall_ns": 6093292
+          },
+          "journal": {
+            "cpu_ns": 4123188,
+            "wall_ns": 4125978
+          },
+          "packed_direct": {
+            "cpu_ns": 9698725,
+            "wall_ns": 9704127
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "packed_direct",
+          "hit_repeat16",
+          "journal",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 9819305,
+            "wall_ns": 9823698
+          },
+          "hit_always": {
+            "cpu_ns": 8056740,
+            "wall_ns": 8060858
+          },
+          "hit_repeat16": {
+            "cpu_ns": 6025372,
+            "wall_ns": 6028845
+          },
+          "journal": {
+            "cpu_ns": 5993294,
+            "wall_ns": 5996285
+          },
+          "packed_direct": {
+            "cpu_ns": 11374990,
+            "wall_ns": 11395621
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "hit_repeat16",
+          "hit_always",
+          "journal",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 3924789,
+            "wall_ns": 3927366
+          },
+          "hit_always": {
+            "cpu_ns": 3965431,
+            "wall_ns": 3969461
+          },
+          "hit_repeat16": {
+            "cpu_ns": 9421849,
+            "wall_ns": 9424882
+          },
+          "journal": {
+            "cpu_ns": 3912952,
+            "wall_ns": 3915278
+          },
+          "packed_direct": {
+            "cpu_ns": 10860027,
+            "wall_ns": 10863452
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "journal",
+          "hit_always",
+          "hit_repeat16",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 5070980,
+            "wall_ns": 5074642
+          },
+          "hit_always": {
+            "cpu_ns": 3775105,
+            "wall_ns": 3779421
+          },
+          "hit_repeat16": {
+            "cpu_ns": 3785881,
+            "wall_ns": 3788706
+          },
+          "journal": {
+            "cpu_ns": 3575215,
+            "wall_ns": 3577034
+          },
+          "packed_direct": {
+            "cpu_ns": 6781917,
+            "wall_ns": 6785575
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "journal",
+          "dormant_compact16",
+          "packed_direct",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 4085701,
+            "wall_ns": 4087971
+          },
+          "hit_always": {
+            "cpu_ns": 4102266,
+            "wall_ns": 4106188
+          },
+          "hit_repeat16": {
+            "cpu_ns": 4183558,
+            "wall_ns": 4186401
+          },
+          "journal": {
+            "cpu_ns": 3614614,
+            "wall_ns": 3617596
+          },
+          "packed_direct": {
+            "cpu_ns": 6340395,
+            "wall_ns": 6342932
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_repeat16",
+          "packed_direct",
+          "dormant_compact16",
+          "journal",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 4666002,
+            "wall_ns": 4669245
+          },
+          "hit_always": {
+            "cpu_ns": 3635736,
+            "wall_ns": 3638656
+          },
+          "hit_repeat16": {
+            "cpu_ns": 3970709,
+            "wall_ns": 3973357
+          },
+          "journal": {
+            "cpu_ns": 4834806,
+            "wall_ns": 4838363
+          },
+          "packed_direct": {
+            "cpu_ns": 7309990,
+            "wall_ns": 7314151
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 8,
+      "both_miss": 776,
+      "both_miss_edges": 2012,
+      "both_miss_vertices": 2788,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 776,
+      "repeat_hits": 56,
+      "saved_reuse": 56,
+      "saved_reuse_edges": 14084,
+      "saved_reuse_other": 56,
+      "saved_reuse_vertices": 14140
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 118,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 119,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 120,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 121,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 122,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 123,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 124,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 125,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 228,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 229,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 230,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 231,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 232,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 233,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 234,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 235,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 338,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 339,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 340,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 341,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 342,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 343,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 344,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 345,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 448,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 449,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 450,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 451,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 452,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 453,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 454,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 455,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 558,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 559,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 560,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 561,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 562,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 563,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 564,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 565,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 668,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 669,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 670,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 671,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 672,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 673,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 674,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 675,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 778,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 779,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 780,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 781,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 782,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 783,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 784,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 785,
+        "vertices": 249
+      }
+    ],
+    "label": "cheap:96:1592060",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 27147,
+        "retained_growth_bytes": 5544,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 776,
+          "coalesced": 47,
+          "hits": 56,
+          "misses": 784
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34658,
+        "peak_growth_bytes": 44836,
+        "retained_growth_bytes": 23512,
+        "stats": {
+          "activations": 1,
+          "admitted": 832,
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 27360,
+        "retained_growth_bytes": 5516,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 776,
+          "hits": 56,
+          "misses": 784
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 45090,
+        "retained_growth_bytes": 23480,
+        "stats": {
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 21524,
+        "retained_growth_bytes": 128,
+        "stats": {
+          "misses": 840
+        }
+      }
+    },
+    "queries": 840,
+    "rounds": [
+      {
+        "order": [
+          "packed_direct",
+          "dormant_compact16",
+          "hit_repeat16",
+          "journal",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 7874086,
+            "wall_ns": 7877118
+          },
+          "hit_always": {
+            "cpu_ns": 11293177,
+            "wall_ns": 11305675
+          },
+          "hit_repeat16": {
+            "cpu_ns": 6117570,
+            "wall_ns": 6120543
+          },
+          "journal": {
+            "cpu_ns": 11652477,
+            "wall_ns": 11655558
+          },
+          "packed_direct": {
+            "cpu_ns": 8405644,
+            "wall_ns": 8412932
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "journal",
+          "hit_repeat16",
+          "dormant_compact16",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 8020165,
+            "wall_ns": 8024011
+          },
+          "hit_always": {
+            "cpu_ns": 11841289,
+            "wall_ns": 11845305
+          },
+          "hit_repeat16": {
+            "cpu_ns": 6530380,
+            "wall_ns": 6534363
+          },
+          "journal": {
+            "cpu_ns": 13984356,
+            "wall_ns": 13989839
+          },
+          "packed_direct": {
+            "cpu_ns": 8618413,
+            "wall_ns": 8623693
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_always",
+          "packed_direct",
+          "dormant_compact16",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 10123832,
+            "wall_ns": 10128384
+          },
+          "hit_always": {
+            "cpu_ns": 10645935,
+            "wall_ns": 10648615
+          },
+          "hit_repeat16": {
+            "cpu_ns": 10867619,
+            "wall_ns": 10870472
+          },
+          "journal": {
+            "cpu_ns": 10532305,
+            "wall_ns": 10536043
+          },
+          "packed_direct": {
+            "cpu_ns": 10413016,
+            "wall_ns": 10419475
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_repeat16",
+          "dormant_compact16",
+          "packed_direct",
+          "hit_always",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 12837115,
+            "wall_ns": 12860000
+          },
+          "hit_always": {
+            "cpu_ns": 12498906,
+            "wall_ns": 12518860
+          },
+          "hit_repeat16": {
+            "cpu_ns": 20232412,
+            "wall_ns": 20248434
+          },
+          "journal": {
+            "cpu_ns": 9593696,
+            "wall_ns": 9596874
+          },
+          "packed_direct": {
+            "cpu_ns": 24942469,
+            "wall_ns": 24946231
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "journal",
+          "hit_repeat16",
+          "dormant_compact16",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 8396080,
+            "wall_ns": 8405501
+          },
+          "hit_always": {
+            "cpu_ns": 9649290,
+            "wall_ns": 9653439
+          },
+          "hit_repeat16": {
+            "cpu_ns": 8882249,
+            "wall_ns": 8885010
+          },
+          "journal": {
+            "cpu_ns": 13270484,
+            "wall_ns": 13273531
+          },
+          "packed_direct": {
+            "cpu_ns": 13058937,
+            "wall_ns": 13065192
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "dormant_compact16",
+          "hit_repeat16",
+          "journal",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 12940309,
+            "wall_ns": 12944739
+          },
+          "hit_always": {
+            "cpu_ns": 15454701,
+            "wall_ns": 15461028
+          },
+          "hit_repeat16": {
+            "cpu_ns": 8440136,
+            "wall_ns": 8444029
+          },
+          "journal": {
+            "cpu_ns": 17979191,
+            "wall_ns": 17996626
+          },
+          "packed_direct": {
+            "cpu_ns": 18677168,
+            "wall_ns": 18682841
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 64,
+      "both_hit": 56,
+      "both_hit_edges": 14084,
+      "both_hit_vertices": 14140,
+      "both_miss": 136,
+      "both_miss_edges": 34652,
+      "both_miss_vertices": 34788,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 136,
+      "repeat_hits": 56
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      }
+    ],
+    "label": "expensive:16:1592060",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 27143,
+        "retained_growth_bytes": 5516,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 136,
+          "coalesced": 7,
+          "hits": 56,
+          "misses": 144
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34658,
+        "peak_growth_bytes": 44496,
+        "retained_growth_bytes": 22744,
+        "stats": {
+          "activations": 1,
+          "admitted": 136,
+          "evicted": 72,
+          "hits": 64,
+          "misses": 136
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 27092,
+        "retained_growth_bytes": 5328,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 136,
+          "hits": 56,
+          "misses": 144
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 44496,
+        "retained_growth_bytes": 22744,
+        "stats": {
+          "evicted": 72,
+          "hits": 64,
+          "misses": 136
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 21644,
+        "retained_growth_bytes": 96,
+        "stats": {
+          "misses": 200
+        }
+      }
+    },
+    "queries": 200,
+    "rounds": [
+      {
+        "order": [
+          "hit_repeat16",
+          "journal",
+          "packed_direct",
+          "dormant_compact16",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 15953541,
+            "wall_ns": 15956972
+          },
+          "hit_always": {
+            "cpu_ns": 15071026,
+            "wall_ns": 15073899
+          },
+          "hit_repeat16": {
+            "cpu_ns": 23534305,
+            "wall_ns": 23553713
+          },
+          "journal": {
+            "cpu_ns": 20168867,
+            "wall_ns": 20172126
+          },
+          "packed_direct": {
+            "cpu_ns": 17906982,
+            "wall_ns": 17911376
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "dormant_compact16",
+          "packed_direct",
+          "journal",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 15368263,
+            "wall_ns": 15371692
+          },
+          "hit_always": {
+            "cpu_ns": 15530736,
+            "wall_ns": 15534198
+          },
+          "hit_repeat16": {
+            "cpu_ns": 16474632,
+            "wall_ns": 16478786
+          },
+          "journal": {
+            "cpu_ns": 15264547,
+            "wall_ns": 15268154
+          },
+          "packed_direct": {
+            "cpu_ns": 17835245,
+            "wall_ns": 17853109
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_repeat16",
+          "packed_direct",
+          "dormant_compact16",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 15361652,
+            "wall_ns": 15365292
+          },
+          "hit_always": {
+            "cpu_ns": 15166579,
+            "wall_ns": 15169865
+          },
+          "hit_repeat16": {
+            "cpu_ns": 15091127,
+            "wall_ns": 15094821
+          },
+          "journal": {
+            "cpu_ns": 14651406,
+            "wall_ns": 14654479
+          },
+          "packed_direct": {
+            "cpu_ns": 17718259,
+            "wall_ns": 17721919
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "dormant_compact16",
+          "packed_direct",
+          "hit_repeat16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 15566591,
+            "wall_ns": 15570293
+          },
+          "hit_always": {
+            "cpu_ns": 15337505,
+            "wall_ns": 15353653
+          },
+          "hit_repeat16": {
+            "cpu_ns": 15596765,
+            "wall_ns": 15600180
+          },
+          "journal": {
+            "cpu_ns": 31831367,
+            "wall_ns": 31836606
+          },
+          "packed_direct": {
+            "cpu_ns": 18261124,
+            "wall_ns": 18265716
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "dormant_compact16",
+          "packed_direct",
+          "hit_repeat16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 18133872,
+            "wall_ns": 18187386
+          },
+          "hit_always": {
+            "cpu_ns": 15672749,
+            "wall_ns": 15676876
+          },
+          "hit_repeat16": {
+            "cpu_ns": 16455445,
+            "wall_ns": 16459477
+          },
+          "journal": {
+            "cpu_ns": 16190176,
+            "wall_ns": 16194393
+          },
+          "packed_direct": {
+            "cpu_ns": 19793623,
+            "wall_ns": 19894695
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_repeat16",
+          "packed_direct",
+          "dormant_compact16",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 24846927,
+            "wall_ns": 24851088
+          },
+          "hit_always": {
+            "cpu_ns": 16309755,
+            "wall_ns": 16314676
+          },
+          "hit_repeat16": {
+            "cpu_ns": 15609804,
+            "wall_ns": 15613409
+          },
+          "journal": {
+            "cpu_ns": 15847150,
+            "wall_ns": 15850670
+          },
+          "packed_direct": {
+            "cpu_ns": 18734603,
+            "wall_ns": 18738816
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 8,
+      "both_miss": 776,
+      "both_miss_edges": 197852,
+      "both_miss_vertices": 198628,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 776,
+      "repeat_hits": 56,
+      "saved_reuse": 56,
+      "saved_reuse_edges": 14084,
+      "saved_reuse_other": 56,
+      "saved_reuse_vertices": 14140
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 118,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 119,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 120,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 121,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 122,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 123,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 124,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 125,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 228,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 229,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 230,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 231,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 232,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 233,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 234,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 235,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 338,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 339,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 340,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 341,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 342,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 343,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 344,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 345,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 448,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 449,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 450,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 451,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 452,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 453,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 454,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 6,
+        "operation": 455,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 558,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 559,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 560,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 561,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 562,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 563,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 564,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 7,
+        "operation": 565,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 668,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 669,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 670,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 671,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 672,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 673,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 674,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 8,
+        "operation": 675,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 778,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 779,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 780,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 781,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 782,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 783,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 784,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 9,
+        "operation": 785,
+        "vertices": 249
+      }
+    ],
+    "label": "expensive:96:1592060",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 27151,
+        "retained_growth_bytes": 5548,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 776,
+          "coalesced": 47,
+          "hits": 56,
+          "misses": 784
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34658,
+        "peak_growth_bytes": 45104,
+        "retained_growth_bytes": 23516,
+        "stats": {
+          "activations": 1,
+          "admitted": 832,
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 27364,
+        "retained_growth_bytes": 5520,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 776,
+          "hits": 56,
+          "misses": 784
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 45378,
+        "retained_growth_bytes": 23484,
+        "stats": {
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 21680,
+        "retained_growth_bytes": 132,
+        "stats": {
+          "misses": 840
+        }
+      }
+    },
+    "queries": 840,
+    "rounds": [
+      {
+        "order": [
+          "hit_always",
+          "dormant_compact16",
+          "journal",
+          "packed_direct",
+          "hit_repeat16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 125332279,
+            "wall_ns": 125343511
+          },
+          "hit_always": {
+            "cpu_ns": 93552649,
+            "wall_ns": 93561726
+          },
+          "hit_repeat16": {
+            "cpu_ns": 102490001,
+            "wall_ns": 102499198
+          },
+          "journal": {
+            "cpu_ns": 106534911,
+            "wall_ns": 106561198
+          },
+          "packed_direct": {
+            "cpu_ns": 81667344,
+            "wall_ns": 81689370
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_repeat16",
+          "packed_direct",
+          "journal",
+          "dormant_compact16",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 83180023,
+            "wall_ns": 83186909
+          },
+          "hit_always": {
+            "cpu_ns": 121558686,
+            "wall_ns": 121568205
+          },
+          "hit_repeat16": {
+            "cpu_ns": 80066502,
+            "wall_ns": 80099179
+          },
+          "journal": {
+            "cpu_ns": 153240621,
+            "wall_ns": 153366144
+          },
+          "packed_direct": {
+            "cpu_ns": 86565144,
+            "wall_ns": 86572861
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "hit_always",
+          "dormant_compact16",
+          "hit_repeat16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 100643790,
+            "wall_ns": 100652416
+          },
+          "hit_always": {
+            "cpu_ns": 89529942,
+            "wall_ns": 89552677
+          },
+          "hit_repeat16": {
+            "cpu_ns": 83475326,
+            "wall_ns": 83516350
+          },
+          "journal": {
+            "cpu_ns": 85702039,
+            "wall_ns": 85724260
+          },
+          "packed_direct": {
+            "cpu_ns": 83338101,
+            "wall_ns": 83345801
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_repeat16",
+          "dormant_compact16",
+          "hit_always",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 84631903,
+            "wall_ns": 84652329
+          },
+          "hit_always": {
+            "cpu_ns": 86276218,
+            "wall_ns": 86389753
+          },
+          "hit_repeat16": {
+            "cpu_ns": 81737398,
+            "wall_ns": 81744112
+          },
+          "journal": {
+            "cpu_ns": 93631738,
+            "wall_ns": 93647698
+          },
+          "packed_direct": {
+            "cpu_ns": 81191741,
+            "wall_ns": 81215028
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "packed_direct",
+          "dormant_compact16",
+          "hit_repeat16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 77242454,
+            "wall_ns": 77266819
+          },
+          "hit_always": {
+            "cpu_ns": 85398953,
+            "wall_ns": 85405055
+          },
+          "hit_repeat16": {
+            "cpu_ns": 83516068,
+            "wall_ns": 83523311
+          },
+          "journal": {
+            "cpu_ns": 89342831,
+            "wall_ns": 89364730
+          },
+          "packed_direct": {
+            "cpu_ns": 82542286,
+            "wall_ns": 82550239
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_repeat16",
+          "dormant_compact16",
+          "packed_direct",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 76644627,
+            "wall_ns": 76651443
+          },
+          "hit_always": {
+            "cpu_ns": 100882108,
+            "wall_ns": 100997632
+          },
+          "hit_repeat16": {
+            "cpu_ns": 77922904,
+            "wall_ns": 77946524
+          },
+          "journal": {
+            "cpu_ns": 94094683,
+            "wall_ns": 94103500
+          },
+          "packed_direct": {
+            "cpu_ns": 86171082,
+            "wall_ns": 86182658
+          }
+        }
+      }
+    ]
+  },
+  {
+    "counts": {
+      "always_bypassed": 0,
+      "always_hits": 8,
+      "both_miss": 808,
+      "both_miss_edges": 9804,
+      "both_miss_vertices": 10612,
+      "lost_reuse": 8,
+      "lost_reuse_edges": 2012,
+      "lost_reuse_second": 8,
+      "lost_reuse_vertices": 2020,
+      "repeat_bypassed": 808,
+      "repeat_hits": 24,
+      "saved_reuse": 24,
+      "saved_reuse_edges": 6036,
+      "saved_reuse_other": 24,
+      "saved_reuse_vertices": 6060
+    },
+    "discordant": [
+      {
+        "edges": 255,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 1,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 3,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 5,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 7,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 9,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 11,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 13,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "lost_reuse",
+        "occurrence": 2,
+        "operation": 15,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 118,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 119,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 120,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 121,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 122,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 123,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 124,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 3,
+        "operation": 125,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 228,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 229,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 230,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 231,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 232,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 233,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 234,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 4,
+        "operation": 235,
+        "vertices": 249
+      },
+      {
+        "edges": 255,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 338,
+        "vertices": 256
+      },
+      {
+        "edges": 254,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 339,
+        "vertices": 255
+      },
+      {
+        "edges": 253,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 340,
+        "vertices": 254
+      },
+      {
+        "edges": 252,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 341,
+        "vertices": 253
+      },
+      {
+        "edges": 251,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 342,
+        "vertices": 252
+      },
+      {
+        "edges": 250,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 343,
+        "vertices": 251
+      },
+      {
+        "edges": 249,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 344,
+        "vertices": 250
+      },
+      {
+        "edges": 248,
+        "kind": "saved_reuse",
+        "occurrence": 5,
+        "operation": 345,
+        "vertices": 249
+      }
+    ],
+    "label": "shift:96:1592060",
+    "memory": {
+      "dormant_compact16": {
+        "baseline_bytes": 34724,
+        "peak_growth_bytes": 27119,
+        "retained_growth_bytes": 5544,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 808,
+          "coalesced": 47,
+          "hits": 24,
+          "misses": 816
+        }
+      },
+      "hit_always": {
+        "baseline_bytes": 34658,
+        "peak_growth_bytes": 44836,
+        "retained_growth_bytes": 23512,
+        "stats": {
+          "activations": 1,
+          "admitted": 832,
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "hit_repeat16": {
+        "baseline_bytes": 34594,
+        "peak_growth_bytes": 27156,
+        "retained_growth_bytes": 5516,
+        "stats": {
+          "activations": 1,
+          "admitted": 8,
+          "bypassed": 808,
+          "hits": 24,
+          "misses": 816
+        }
+      },
+      "journal": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 45090,
+        "retained_growth_bytes": 23480,
+        "stats": {
+          "evicted": 768,
+          "hits": 8,
+          "misses": 832
+        }
+      },
+      "packed_direct": {
+        "baseline_bytes": 34434,
+        "peak_growth_bytes": 21524,
+        "retained_growth_bytes": 128,
+        "stats": {
+          "misses": 840
+        }
+      }
+    },
+    "queries": 840,
+    "rounds": [
+      {
+        "order": [
+          "hit_always",
+          "packed_direct",
+          "journal",
+          "hit_repeat16",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 10572466,
+            "wall_ns": 10577385
+          },
+          "hit_always": {
+            "cpu_ns": 11313459,
+            "wall_ns": 11334818
+          },
+          "hit_repeat16": {
+            "cpu_ns": 8224743,
+            "wall_ns": 8228952
+          },
+          "journal": {
+            "cpu_ns": 9897713,
+            "wall_ns": 9900877
+          },
+          "packed_direct": {
+            "cpu_ns": 7583670,
+            "wall_ns": 7587887
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "hit_repeat16",
+          "journal",
+          "packed_direct",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 11557043,
+            "wall_ns": 11560643
+          },
+          "hit_always": {
+            "cpu_ns": 12390424,
+            "wall_ns": 12395342
+          },
+          "hit_repeat16": {
+            "cpu_ns": 8807627,
+            "wall_ns": 8811468
+          },
+          "journal": {
+            "cpu_ns": 10273937,
+            "wall_ns": 10277229
+          },
+          "packed_direct": {
+            "cpu_ns": 7600656,
+            "wall_ns": 7604052
+          }
+        }
+      },
+      {
+        "order": [
+          "journal",
+          "hit_repeat16",
+          "dormant_compact16",
+          "packed_direct",
+          "hit_always"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 9224152,
+            "wall_ns": 9228513
+          },
+          "hit_always": {
+            "cpu_ns": 9363591,
+            "wall_ns": 9367005
+          },
+          "hit_repeat16": {
+            "cpu_ns": 7758833,
+            "wall_ns": 7762683
+          },
+          "journal": {
+            "cpu_ns": 17192700,
+            "wall_ns": 17196338
+          },
+          "packed_direct": {
+            "cpu_ns": 7716480,
+            "wall_ns": 7719646
+          }
+        }
+      },
+      {
+        "order": [
+          "hit_always",
+          "packed_direct",
+          "dormant_compact16",
+          "hit_repeat16",
+          "journal"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 8275138,
+            "wall_ns": 8277496
+          },
+          "hit_always": {
+            "cpu_ns": 8766626,
+            "wall_ns": 8789805
+          },
+          "hit_repeat16": {
+            "cpu_ns": 7436209,
+            "wall_ns": 7438680
+          },
+          "journal": {
+            "cpu_ns": 9585815,
+            "wall_ns": 9606138
+          },
+          "packed_direct": {
+            "cpu_ns": 7906005,
+            "wall_ns": 7912330
+          }
+        }
+      },
+      {
+        "order": [
+          "dormant_compact16",
+          "journal",
+          "hit_always",
+          "hit_repeat16",
+          "packed_direct"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 8584512,
+            "wall_ns": 8590412
+          },
+          "hit_always": {
+            "cpu_ns": 9548158,
+            "wall_ns": 9552397
+          },
+          "hit_repeat16": {
+            "cpu_ns": 8868299,
+            "wall_ns": 8886993
+          },
+          "journal": {
+            "cpu_ns": 9576330,
+            "wall_ns": 9580258
+          },
+          "packed_direct": {
+            "cpu_ns": 7228758,
+            "wall_ns": 7234419
+          }
+        }
+      },
+      {
+        "order": [
+          "packed_direct",
+          "hit_repeat16",
+          "hit_always",
+          "journal",
+          "dormant_compact16"
+        ],
+        "results": {
+          "dormant_compact16": {
+            "cpu_ns": 9597042,
+            "wall_ns": 9603634
+          },
+          "hit_always": {
+            "cpu_ns": 10267508,
+            "wall_ns": 10273934
+          },
+          "hit_repeat16": {
+            "cpu_ns": 8633946,
+            "wall_ns": 8638186
+          },
+          "journal": {
+            "cpu_ns": 12626298,
+            "wall_ns": 12631953
+          },
+          "packed_direct": {
+            "cpu_ns": 8138714,
+            "wall_ns": 8142431
+          }
+        }
+      }
+    ]
+  }
+]
