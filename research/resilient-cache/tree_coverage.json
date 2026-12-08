@@ -1,0 +1,27 @@
+{
+  "add-dst": {
+    "heldout_rows": 10,
+    "missing_feature_ranges": {
+      "retained_per_vertex_x1000": 10,
+      "vertices": 10
+    }
+  },
+  "chain": {
+    "heldout_rows": 9,
+    "missing_feature_ranges": {
+      "declared_distinct_edit_sources_or_minus1": 9,
+      "declared_edits_per_query_x1000": 9,
+      "declared_hot_x1000": 9,
+      "declared_queries": 9,
+      "edges_per_vertex_x1000": 9,
+      "retained_per_vertex_x1000": 9,
+      "vertices": 6
+    }
+  },
+  "rep-movs": {
+    "heldout_rows": 10,
+    "missing_feature_ranges": {
+      "edges_per_vertex_x1000": 10
+    }
+  }
+}
