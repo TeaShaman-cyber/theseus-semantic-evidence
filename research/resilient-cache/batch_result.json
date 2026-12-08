@@ -1,0 +1,3614 @@
+[
+  {
+    "audits": {
+      "condense": {
+        "components": 2496,
+        "edge_scans": 18048,
+        "marked": 2496
+      },
+      "delta": {
+        "edge_scans": 11904,
+        "marked": 2496,
+        "pops": 6080
+      },
+      "direct": {
+        "edge_scans": 14464,
+        "marked": 8896
+      }
+    },
+    "counts": {
+      "cases": 64,
+      "criteria": 640,
+      "memberships": 8896,
+      "union": 2496
+    },
+    "group": "add-src:value",
+    "median_cpu_ns": {
+      "condense": 5757685.5,
+      "delta": 4363894.0,
+      "direct": 2882115.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 31824,
+        "median_peak_bytes": 31704.0
+      },
+      "delta": {
+        "max_peak_bytes": 26584,
+        "median_peak_bytes": 26464.0
+      },
+      "direct": {
+        "max_peak_bytes": 11336,
+        "median_peak_bytes": 11280.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5723660,
+            "wall_ns": 5727112
+          },
+          "delta": {
+            "cpu_ns": 4724510,
+            "wall_ns": 4726630
+          },
+          "direct": {
+            "cpu_ns": 2904348,
+            "wall_ns": 2914814
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5774246,
+            "wall_ns": 5776777
+          },
+          "delta": {
+            "cpu_ns": 4494255,
+            "wall_ns": 4497051
+          },
+          "direct": {
+            "cpu_ns": 2859882,
+            "wall_ns": 2862815
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5741125,
+            "wall_ns": 5744239
+          },
+          "delta": {
+            "cpu_ns": 3906583,
+            "wall_ns": 3909867
+          },
+          "direct": {
+            "cpu_ns": 2598740,
+            "wall_ns": 2601177
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5669548,
+            "wall_ns": 5673100
+          },
+          "delta": {
+            "cpu_ns": 4189967,
+            "wall_ns": 4192908
+          },
+          "direct": {
+            "cpu_ns": 2593612,
+            "wall_ns": 2596059
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 6000605,
+            "wall_ns": 6003863
+          },
+          "delta": {
+            "cpu_ns": 4355076,
+            "wall_ns": 4357618
+          },
+          "direct": {
+            "cpu_ns": 2991239,
+            "wall_ns": 2994365
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5994646,
+            "wall_ns": 5999686
+          },
+          "delta": {
+            "cpu_ns": 4372712,
+            "wall_ns": 4375726
+          },
+          "direct": {
+            "cpu_ns": 2917899,
+            "wall_ns": 2920633
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 3200,
+        "edge_scans": 24960,
+        "marked": 3200
+      },
+      "delta": {
+        "edge_scans": 18048,
+        "marked": 3200,
+        "pops": 8640
+      },
+      "direct": {
+        "edge_scans": 21376,
+        "marked": 14080
+      }
+    },
+    "counts": {
+      "cases": 64,
+      "criteria": 640,
+      "memberships": 14080,
+      "union": 3200
+    },
+    "group": "add-src:full",
+    "median_cpu_ns": {
+      "condense": 8984988.0,
+      "delta": 7371260.5,
+      "direct": 4837084.5
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 43240,
+        "median_peak_bytes": 43120.0
+      },
+      "delta": {
+        "max_peak_bytes": 33192,
+        "median_peak_bytes": 33072.0
+      },
+      "direct": {
+        "max_peak_bytes": 14920,
+        "median_peak_bytes": 14864.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9535159,
+            "wall_ns": 9780067
+          },
+          "delta": {
+            "cpu_ns": 8336861,
+            "wall_ns": 8422773
+          },
+          "direct": {
+            "cpu_ns": 4892683,
+            "wall_ns": 4934476
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9009050,
+            "wall_ns": 9131150
+          },
+          "delta": {
+            "cpu_ns": 7592817,
+            "wall_ns": 7635214
+          },
+          "direct": {
+            "cpu_ns": 4710440,
+            "wall_ns": 4762805
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9161686,
+            "wall_ns": 9236900
+          },
+          "delta": {
+            "cpu_ns": 7285893,
+            "wall_ns": 7391464
+          },
+          "direct": {
+            "cpu_ns": 4753021,
+            "wall_ns": 4842067
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 8960926,
+            "wall_ns": 8995113
+          },
+          "delta": {
+            "cpu_ns": 7168758,
+            "wall_ns": 13493657
+          },
+          "direct": {
+            "cpu_ns": 5414275,
+            "wall_ns": 14516341
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 8928479,
+            "wall_ns": 10316864
+          },
+          "delta": {
+            "cpu_ns": 7456628,
+            "wall_ns": 7569594
+          },
+          "direct": {
+            "cpu_ns": 4900104,
+            "wall_ns": 5014608
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 8221998,
+            "wall_ns": 8296801
+          },
+          "delta": {
+            "cpu_ns": 6847967,
+            "wall_ns": 6859475
+          },
+          "direct": {
+            "cpu_ns": 4781486,
+            "wall_ns": 7613030
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 2496,
+        "edge_scans": 18048,
+        "marked": 2496
+      },
+      "delta": {
+        "edge_scans": 11904,
+        "marked": 2496,
+        "pops": 6080
+      },
+      "direct": {
+        "edge_scans": 14464,
+        "marked": 8896
+      }
+    },
+    "counts": {
+      "cases": 64,
+      "criteria": 640,
+      "memberships": 8896,
+      "union": 2496
+    },
+    "group": "sub-src:value",
+    "median_cpu_ns": {
+      "condense": 5831957.5,
+      "delta": 4435671.5,
+      "direct": 2737453.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 31824,
+        "median_peak_bytes": 31704.0
+      },
+      "delta": {
+        "max_peak_bytes": 26584,
+        "median_peak_bytes": 26464.0
+      },
+      "direct": {
+        "max_peak_bytes": 11336,
+        "median_peak_bytes": 11280.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5775567,
+            "wall_ns": 5785171
+          },
+          "delta": {
+            "cpu_ns": 4664990,
+            "wall_ns": 4682493
+          },
+          "direct": {
+            "cpu_ns": 2970778,
+            "wall_ns": 2975166
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5947254,
+            "wall_ns": 5970362
+          },
+          "delta": {
+            "cpu_ns": 4646693,
+            "wall_ns": 4651015
+          },
+          "direct": {
+            "cpu_ns": 2782636,
+            "wall_ns": 2995897
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5888348,
+            "wall_ns": 6265011
+          },
+          "delta": {
+            "cpu_ns": 4101585,
+            "wall_ns": 4447095
+          },
+          "direct": {
+            "cpu_ns": 2692270,
+            "wall_ns": 2694319
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5583730,
+            "wall_ns": 5629423
+          },
+          "delta": {
+            "cpu_ns": 4421054,
+            "wall_ns": 4439263
+          },
+          "direct": {
+            "cpu_ns": 2584067,
+            "wall_ns": 2586825
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5728536,
+            "wall_ns": 5730838
+          },
+          "delta": {
+            "cpu_ns": 4214054,
+            "wall_ns": 4217014
+          },
+          "direct": {
+            "cpu_ns": 2841464,
+            "wall_ns": 2844126
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 6052593,
+            "wall_ns": 6118347
+          },
+          "delta": {
+            "cpu_ns": 4450289,
+            "wall_ns": 4452694
+          },
+          "direct": {
+            "cpu_ns": 2665159,
+            "wall_ns": 2667698
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 3200,
+        "edge_scans": 24960,
+        "marked": 3200
+      },
+      "delta": {
+        "edge_scans": 18048,
+        "marked": 3200,
+        "pops": 8640
+      },
+      "direct": {
+        "edge_scans": 21376,
+        "marked": 14080
+      }
+    },
+    "counts": {
+      "cases": 64,
+      "criteria": 640,
+      "memberships": 14080,
+      "union": 3200
+    },
+    "group": "sub-src:full",
+    "median_cpu_ns": {
+      "condense": 8319469.5,
+      "delta": 6744978.0,
+      "direct": 3963602.5
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 43240,
+        "median_peak_bytes": 43120.0
+      },
+      "delta": {
+        "max_peak_bytes": 33192,
+        "median_peak_bytes": 33072.0
+      },
+      "direct": {
+        "max_peak_bytes": 14920,
+        "median_peak_bytes": 14864.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 7267315,
+            "wall_ns": 7270299
+          },
+          "delta": {
+            "cpu_ns": 5370170,
+            "wall_ns": 7510605
+          },
+          "direct": {
+            "cpu_ns": 2856937,
+            "wall_ns": 2862684
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 6933815,
+            "wall_ns": 6938084
+          },
+          "delta": {
+            "cpu_ns": 5012391,
+            "wall_ns": 5054920
+          },
+          "direct": {
+            "cpu_ns": 7237460,
+            "wall_ns": 7658900
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 6410691,
+            "wall_ns": 6912906
+          },
+          "delta": {
+            "cpu_ns": 4921506,
+            "wall_ns": 8183559
+          },
+          "direct": {
+            "cpu_ns": 2978139,
+            "wall_ns": 3230474
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9802661,
+            "wall_ns": 16448099
+          },
+          "delta": {
+            "cpu_ns": 11511756,
+            "wall_ns": 23441187
+          },
+          "direct": {
+            "cpu_ns": 4949066,
+            "wall_ns": 8958868
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9990401,
+            "wall_ns": 19137981
+          },
+          "delta": {
+            "cpu_ns": 8293305,
+            "wall_ns": 18044579
+          },
+          "direct": {
+            "cpu_ns": 5087483,
+            "wall_ns": 10831027
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9371624,
+            "wall_ns": 19826249
+          },
+          "delta": {
+            "cpu_ns": 8119786,
+            "wall_ns": 11828373
+          },
+          "direct": {
+            "cpu_ns": 2977648,
+            "wall_ns": 6527229
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 3264,
+        "edge_scans": 20352,
+        "marked": 3264
+      },
+      "delta": {
+        "edge_scans": 16000,
+        "marked": 3264,
+        "pops": 9152
+      },
+      "direct": {
+        "edge_scans": 23680,
+        "marked": 14528
+      }
+    },
+    "counts": {
+      "cases": 64,
+      "criteria": 896,
+      "memberships": 14528,
+      "union": 3264
+    },
+    "group": "add-dst:value",
+    "median_cpu_ns": {
+      "condense": 8216334.5,
+      "delta": 7317206.0,
+      "direct": 4669627.5
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 48784,
+        "median_peak_bytes": 48664.0
+      },
+      "delta": {
+        "max_peak_bytes": 38184,
+        "median_peak_bytes": 38064.0
+      },
+      "direct": {
+        "max_peak_bytes": 15336,
+        "median_peak_bytes": 15280.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 7928978,
+            "wall_ns": 7951806
+          },
+          "delta": {
+            "cpu_ns": 7421587,
+            "wall_ns": 7439087
+          },
+          "direct": {
+            "cpu_ns": 4778110,
+            "wall_ns": 4795795
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 8287045,
+            "wall_ns": 8305033
+          },
+          "delta": {
+            "cpu_ns": 7304102,
+            "wall_ns": 7518586
+          },
+          "direct": {
+            "cpu_ns": 4620394,
+            "wall_ns": 4625596
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 8217571,
+            "wall_ns": 8879187
+          },
+          "delta": {
+            "cpu_ns": 7260476,
+            "wall_ns": 7280265
+          },
+          "direct": {
+            "cpu_ns": 4719513,
+            "wall_ns": 4735974
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 8215098,
+            "wall_ns": 8232113
+          },
+          "delta": {
+            "cpu_ns": 7505842,
+            "wall_ns": 8184020
+          },
+          "direct": {
+            "cpu_ns": 4718861,
+            "wall_ns": 4721683
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 8406076,
+            "wall_ns": 9200795
+          },
+          "delta": {
+            "cpu_ns": 7330310,
+            "wall_ns": 7336480
+          },
+          "direct": {
+            "cpu_ns": 4434955,
+            "wall_ns": 4716664
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 7883621,
+            "wall_ns": 7975442
+          },
+          "delta": {
+            "cpu_ns": 7044129,
+            "wall_ns": 7395359
+          },
+          "direct": {
+            "cpu_ns": 4388265,
+            "wall_ns": 4392132
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 4224,
+        "edge_scans": 36480,
+        "marked": 4224
+      },
+      "delta": {
+        "edge_scans": 30592,
+        "marked": 4224,
+        "pops": 11904
+      },
+      "direct": {
+        "edge_scans": 42880,
+        "marked": 22272
+      }
+    },
+    "counts": {
+      "cases": 64,
+      "criteria": 896,
+      "memberships": 22272,
+      "union": 4224
+    },
+    "group": "add-dst:full",
+    "median_cpu_ns": {
+      "condense": 14326464.5,
+      "delta": 13302503.0,
+      "direct": 7866220.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 64440,
+        "median_peak_bytes": 64320.0
+      },
+      "delta": {
+        "max_peak_bytes": 51592,
+        "median_peak_bytes": 51472.0
+      },
+      "direct": {
+        "max_peak_bytes": 24040,
+        "median_peak_bytes": 23984.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 15194124,
+            "wall_ns": 30193028
+          },
+          "delta": {
+            "cpu_ns": 14915573,
+            "wall_ns": 15385693
+          },
+          "direct": {
+            "cpu_ns": 7383301,
+            "wall_ns": 7688857
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 16059392,
+            "wall_ns": 23714605
+          },
+          "delta": {
+            "cpu_ns": 14256854,
+            "wall_ns": 14263816
+          },
+          "direct": {
+            "cpu_ns": 7201746,
+            "wall_ns": 7218031
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 13850664,
+            "wall_ns": 13885882
+          },
+          "delta": {
+            "cpu_ns": 13373980,
+            "wall_ns": 18249651
+          },
+          "direct": {
+            "cpu_ns": 8232644,
+            "wall_ns": 16243889
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 14310075,
+            "wall_ns": 14318441
+          },
+          "delta": {
+            "cpu_ns": 12244995,
+            "wall_ns": 26338935
+          },
+          "direct": {
+            "cpu_ns": 8220647,
+            "wall_ns": 16229548
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 14303225,
+            "wall_ns": 14308425
+          },
+          "delta": {
+            "cpu_ns": 13231026,
+            "wall_ns": 13298670
+          },
+          "direct": {
+            "cpu_ns": 7838954,
+            "wall_ns": 7846736
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 14342854,
+            "wall_ns": 14731828
+          },
+          "delta": {
+            "cpu_ns": 13133730,
+            "wall_ns": 13257637
+          },
+          "direct": {
+            "cpu_ns": 7893486,
+            "wall_ns": 7904775
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 3264,
+        "edge_scans": 20352,
+        "marked": 3264
+      },
+      "delta": {
+        "edge_scans": 16000,
+        "marked": 3264,
+        "pops": 9152
+      },
+      "direct": {
+        "edge_scans": 23680,
+        "marked": 14528
+      }
+    },
+    "counts": {
+      "cases": 64,
+      "criteria": 896,
+      "memberships": 14528,
+      "union": 3264
+    },
+    "group": "sub-dst:value",
+    "median_cpu_ns": {
+      "condense": 9318774.0,
+      "delta": 8003370.5,
+      "direct": 5003714.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 48784,
+        "median_peak_bytes": 48664.0
+      },
+      "delta": {
+        "max_peak_bytes": 38184,
+        "median_peak_bytes": 38064.0
+      },
+      "direct": {
+        "max_peak_bytes": 15336,
+        "median_peak_bytes": 15280.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9091383,
+            "wall_ns": 9096557
+          },
+          "delta": {
+            "cpu_ns": 7561347,
+            "wall_ns": 7566930
+          },
+          "direct": {
+            "cpu_ns": 4790969,
+            "wall_ns": 4803387
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 8906136,
+            "wall_ns": 8910064
+          },
+          "delta": {
+            "cpu_ns": 7900666,
+            "wall_ns": 7904636
+          },
+          "direct": {
+            "cpu_ns": 4898912,
+            "wall_ns": 4903849
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 8916631,
+            "wall_ns": 8922913
+          },
+          "delta": {
+            "cpu_ns": 8124422,
+            "wall_ns": 8154495
+          },
+          "direct": {
+            "cpu_ns": 4864249,
+            "wall_ns": 4869868
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9546165,
+            "wall_ns": 22891752
+          },
+          "delta": {
+            "cpu_ns": 8177132,
+            "wall_ns": 13138655
+          },
+          "direct": {
+            "cpu_ns": 5305622,
+            "wall_ns": 10530919
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 23893334,
+            "wall_ns": 27914602
+          },
+          "delta": {
+            "cpu_ns": 7654016,
+            "wall_ns": 10531882
+          },
+          "direct": {
+            "cpu_ns": 5108516,
+            "wall_ns": 7647152
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 15673822,
+            "wall_ns": 15941811
+          },
+          "delta": {
+            "cpu_ns": 8106075,
+            "wall_ns": 8111969
+          },
+          "direct": {
+            "cpu_ns": 5218060,
+            "wall_ns": 5346743
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 4224,
+        "edge_scans": 36480,
+        "marked": 4224
+      },
+      "delta": {
+        "edge_scans": 30592,
+        "marked": 4224,
+        "pops": 11904
+      },
+      "direct": {
+        "edge_scans": 42880,
+        "marked": 22272
+      }
+    },
+    "counts": {
+      "cases": 64,
+      "criteria": 896,
+      "memberships": 22272,
+      "union": 4224
+    },
+    "group": "sub-dst:full",
+    "median_cpu_ns": {
+      "condense": 12258161.0,
+      "delta": 11436622.0,
+      "direct": 6894486.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 64440,
+        "median_peak_bytes": 64320.0
+      },
+      "delta": {
+        "max_peak_bytes": 51592,
+        "median_peak_bytes": 51472.0
+      },
+      "direct": {
+        "max_peak_bytes": 24040,
+        "median_peak_bytes": 23984.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 13351344,
+            "wall_ns": 13584054
+          },
+          "delta": {
+            "cpu_ns": 12649192,
+            "wall_ns": 12658706
+          },
+          "direct": {
+            "cpu_ns": 6897941,
+            "wall_ns": 6902169
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 12226619,
+            "wall_ns": 12249474
+          },
+          "delta": {
+            "cpu_ns": 11329461,
+            "wall_ns": 11334281
+          },
+          "direct": {
+            "cpu_ns": 6891031,
+            "wall_ns": 6895158
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 11689642,
+            "wall_ns": 11709142
+          },
+          "delta": {
+            "cpu_ns": 11543783,
+            "wall_ns": 11547375
+          },
+          "direct": {
+            "cpu_ns": 7284722,
+            "wall_ns": 7287986
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 12928051,
+            "wall_ns": 12954527
+          },
+          "delta": {
+            "cpu_ns": 12162061,
+            "wall_ns": 12167268
+          },
+          "direct": {
+            "cpu_ns": 7068888,
+            "wall_ns": 7074171
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 12289703,
+            "wall_ns": 12293620
+          },
+          "delta": {
+            "cpu_ns": 8316009,
+            "wall_ns": 8318333
+          },
+          "direct": {
+            "cpu_ns": 5484620,
+            "wall_ns": 5505395
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9151964,
+            "wall_ns": 9155728
+          },
+          "delta": {
+            "cpu_ns": 8317832,
+            "wall_ns": 8320216
+          },
+          "direct": {
+            "cpu_ns": 4651120,
+            "wall_ns": 4653338
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 3008,
+        "edge_scans": 14208,
+        "marked": 3008
+      },
+      "delta": {
+        "edge_scans": 10624,
+        "marked": 3008,
+        "pops": 7616
+      },
+      "direct": {
+        "edge_scans": 15232,
+        "marked": 11200
+      }
+    },
+    "counts": {
+      "cases": 64,
+      "criteria": 832,
+      "memberships": 11200,
+      "union": 3008
+    },
+    "group": "inc:value",
+    "median_cpu_ns": {
+      "condense": 7013575.0,
+      "delta": 5355581.5,
+      "direct": 2928825.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 43424,
+        "median_peak_bytes": 43304.0
+      },
+      "delta": {
+        "max_peak_bytes": 33688,
+        "median_peak_bytes": 33568.0
+      },
+      "direct": {
+        "max_peak_bytes": 14096,
+        "median_peak_bytes": 14040.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9118683,
+            "wall_ns": 9426058
+          },
+          "delta": {
+            "cpu_ns": 3948675,
+            "wall_ns": 3950569
+          },
+          "direct": {
+            "cpu_ns": 2324098,
+            "wall_ns": 2325898
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5264019,
+            "wall_ns": 5267192
+          },
+          "delta": {
+            "cpu_ns": 3810498,
+            "wall_ns": 3812960
+          },
+          "direct": {
+            "cpu_ns": 2203426,
+            "wall_ns": 2205685
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5460494,
+            "wall_ns": 5464662
+          },
+          "delta": {
+            "cpu_ns": 5100864,
+            "wall_ns": 5106087
+          },
+          "direct": {
+            "cpu_ns": 2278540,
+            "wall_ns": 2280208
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 6903770,
+            "wall_ns": 6907979
+          },
+          "delta": {
+            "cpu_ns": 5610299,
+            "wall_ns": 5614190
+          },
+          "direct": {
+            "cpu_ns": 3533552,
+            "wall_ns": 3537221
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 7123380,
+            "wall_ns": 7202887
+          },
+          "delta": {
+            "cpu_ns": 5752383,
+            "wall_ns": 7969293
+          },
+          "direct": {
+            "cpu_ns": 3861075,
+            "wall_ns": 7869981
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 7725063,
+            "wall_ns": 15792183
+          },
+          "delta": {
+            "cpu_ns": 6436229,
+            "wall_ns": 15561500
+          },
+          "direct": {
+            "cpu_ns": 3920023,
+            "wall_ns": 7931326
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 3904,
+        "edge_scans": 28032,
+        "marked": 3904
+      },
+      "delta": {
+        "edge_scans": 23680,
+        "marked": 3904,
+        "pops": 10240
+      },
+      "direct": {
+        "edge_scans": 32896,
+        "marked": 17792
+      }
+    },
+    "counts": {
+      "cases": 64,
+      "criteria": 832,
+      "memberships": 17792,
+      "union": 3904
+    },
+    "group": "inc:full",
+    "median_cpu_ns": {
+      "condense": 10184594.0,
+      "delta": 9507517.0,
+      "direct": 5731155.5
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 53072,
+        "median_peak_bytes": 52952.0
+      },
+      "delta": {
+        "max_peak_bytes": 40872,
+        "median_peak_bytes": 40752.0
+      },
+      "direct": {
+        "max_peak_bytes": 18704,
+        "median_peak_bytes": 18648.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 10676842,
+            "wall_ns": 10687278
+          },
+          "delta": {
+            "cpu_ns": 10095620,
+            "wall_ns": 10271715
+          },
+          "direct": {
+            "cpu_ns": 6212753,
+            "wall_ns": 6218850
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 10700998,
+            "wall_ns": 11348552
+          },
+          "delta": {
+            "cpu_ns": 10027587,
+            "wall_ns": 11934926
+          },
+          "direct": {
+            "cpu_ns": 6132643,
+            "wall_ns": 6168372
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 11364775,
+            "wall_ns": 11369485
+          },
+          "delta": {
+            "cpu_ns": 9875809,
+            "wall_ns": 9897105
+          },
+          "direct": {
+            "cpu_ns": 6102848,
+            "wall_ns": 6107040
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9692346,
+            "wall_ns": 10014303
+          },
+          "delta": {
+            "cpu_ns": 9139225,
+            "wall_ns": 9143249
+          },
+          "direct": {
+            "cpu_ns": 5341305,
+            "wall_ns": 5348086
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9649821,
+            "wall_ns": 9655947
+          },
+          "delta": {
+            "cpu_ns": 8729500,
+            "wall_ns": 8733454
+          },
+          "direct": {
+            "cpu_ns": 5217770,
+            "wall_ns": 5223265
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 9361789,
+            "wall_ns": 9367479
+          },
+          "delta": {
+            "cpu_ns": 8539415,
+            "wall_ns": 8546140
+          },
+          "direct": {
+            "cpu_ns": 5359463,
+            "wall_ns": 5365933
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 5440,
+        "edge_scans": 36096,
+        "marked": 5440
+      },
+      "delta": {
+        "edge_scans": 21248,
+        "marked": 5440,
+        "pops": 13952
+      },
+      "direct": {
+        "edge_scans": 29440,
+        "marked": 20544
+      }
+    },
+    "counts": {
+      "cases": 128,
+      "criteria": 1152,
+      "memberships": 20544,
+      "union": 5440
+    },
+    "group": "cmps:value",
+    "median_cpu_ns": {
+      "condense": 15065473.0,
+      "delta": 12467504.5,
+      "direct": 8676049.5
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 34840,
+        "median_peak_bytes": 34840.0
+      },
+      "delta": {
+        "max_peak_bytes": 26168,
+        "median_peak_bytes": 26048.0
+      },
+      "direct": {
+        "max_peak_bytes": 11576,
+        "median_peak_bytes": 11576.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 15333881,
+            "wall_ns": 15340146
+          },
+          "delta": {
+            "cpu_ns": 13025807,
+            "wall_ns": 13031453
+          },
+          "direct": {
+            "cpu_ns": 8176610,
+            "wall_ns": 8189046
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 14182314,
+            "wall_ns": 15501179
+          },
+          "delta": {
+            "cpu_ns": 12680399,
+            "wall_ns": 12686459
+          },
+          "direct": {
+            "cpu_ns": 8935679,
+            "wall_ns": 8981923
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 15252619,
+            "wall_ns": 15596996
+          },
+          "delta": {
+            "cpu_ns": 12512537,
+            "wall_ns": 12724618
+          },
+          "direct": {
+            "cpu_ns": 8951674,
+            "wall_ns": 8971386
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 15106158,
+            "wall_ns": 15536914
+          },
+          "delta": {
+            "cpu_ns": 12171705,
+            "wall_ns": 12356415
+          },
+          "direct": {
+            "cpu_ns": 8783080,
+            "wall_ns": 9027043
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 15024788,
+            "wall_ns": 15376640
+          },
+          "delta": {
+            "cpu_ns": 12422472,
+            "wall_ns": 12820763
+          },
+          "direct": {
+            "cpu_ns": 8543731,
+            "wall_ns": 8735117
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 14962624,
+            "wall_ns": 15188273
+          },
+          "delta": {
+            "cpu_ns": 11704655,
+            "wall_ns": 11710834
+          },
+          "direct": {
+            "cpu_ns": 8569019,
+            "wall_ns": 8785545
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 9792,
+        "edge_scans": 51456,
+        "marked": 9792
+      },
+      "delta": {
+        "edge_scans": 41728,
+        "marked": 9792,
+        "pops": 31360
+      },
+      "direct": {
+        "edge_scans": 60160,
+        "marked": 46656
+      }
+    },
+    "counts": {
+      "cases": 128,
+      "criteria": 1152,
+      "memberships": 46656,
+      "union": 9792
+    },
+    "group": "cmps:full",
+    "median_cpu_ns": {
+      "condense": 26469452.0,
+      "delta": 25129486.5,
+      "direct": 18109852.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 58120,
+        "median_peak_bytes": 58120.0
+      },
+      "delta": {
+        "max_peak_bytes": 37560,
+        "median_peak_bytes": 36688.0
+      },
+      "direct": {
+        "max_peak_bytes": 18800,
+        "median_peak_bytes": 18744.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 28128713,
+            "wall_ns": 36289252
+          },
+          "delta": {
+            "cpu_ns": 27354488,
+            "wall_ns": 27443185
+          },
+          "direct": {
+            "cpu_ns": 65314577,
+            "wall_ns": 86844625
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 27193851,
+            "wall_ns": 27473662
+          },
+          "delta": {
+            "cpu_ns": 25301509,
+            "wall_ns": 25390353
+          },
+          "direct": {
+            "cpu_ns": 18747554,
+            "wall_ns": 21315495
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 27290473,
+            "wall_ns": 31312070
+          },
+          "delta": {
+            "cpu_ns": 25499225,
+            "wall_ns": 25508122
+          },
+          "direct": {
+            "cpu_ns": 19375105,
+            "wall_ns": 25854259
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 25732595,
+            "wall_ns": 25792836
+          },
+          "delta": {
+            "cpu_ns": 24167377,
+            "wall_ns": 24188384
+          },
+          "direct": {
+            "cpu_ns": 16572909,
+            "wall_ns": 25795589
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 25523592,
+            "wall_ns": 25529275
+          },
+          "delta": {
+            "cpu_ns": 24957464,
+            "wall_ns": 24990044
+          },
+          "direct": {
+            "cpu_ns": 16572649,
+            "wall_ns": 22780383
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 25745053,
+            "wall_ns": 26522355
+          },
+          "delta": {
+            "cpu_ns": 24266195,
+            "wall_ns": 24923192
+          },
+          "direct": {
+            "cpu_ns": 17472150,
+            "wall_ns": 22057653
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 3200,
+        "edge_scans": 4608,
+        "marked": 3200
+      },
+      "delta": {
+        "edge_scans": 2048,
+        "marked": 3200,
+        "pops": 4224
+      },
+      "direct": {
+        "edge_scans": 2048,
+        "marked": 4224
+      }
+    },
+    "counts": {
+      "cases": 128,
+      "criteria": 1152,
+      "memberships": 4224,
+      "union": 3200
+    },
+    "group": "movs:value",
+    "median_cpu_ns": {
+      "condense": 5312748.0,
+      "delta": 2625265.0,
+      "direct": 1771623.5
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 14000,
+        "median_peak_bytes": 13880.0
+      },
+      "delta": {
+        "max_peak_bytes": 9384,
+        "median_peak_bytes": 9264.0
+      },
+      "direct": {
+        "max_peak_bytes": 4168,
+        "median_peak_bytes": 4112.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5230539,
+            "wall_ns": 5238037
+          },
+          "delta": {
+            "cpu_ns": 2642165,
+            "wall_ns": 2645554
+          },
+          "direct": {
+            "cpu_ns": 1860451,
+            "wall_ns": 1863094
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5289729,
+            "wall_ns": 5293864
+          },
+          "delta": {
+            "cpu_ns": 2606342,
+            "wall_ns": 2608989
+          },
+          "direct": {
+            "cpu_ns": 1774893,
+            "wall_ns": 1799827
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5335767,
+            "wall_ns": 5338741
+          },
+          "delta": {
+            "cpu_ns": 2619482,
+            "wall_ns": 2622449
+          },
+          "direct": {
+            "cpu_ns": 1750698,
+            "wall_ns": 1753247
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5195787,
+            "wall_ns": 5199259
+          },
+          "delta": {
+            "cpu_ns": 2661363,
+            "wall_ns": 2666646
+          },
+          "direct": {
+            "cpu_ns": 1793943,
+            "wall_ns": 1796613
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5438041,
+            "wall_ns": 5441959
+          },
+          "delta": {
+            "cpu_ns": 2631048,
+            "wall_ns": 2633636
+          },
+          "direct": {
+            "cpu_ns": 1768354,
+            "wall_ns": 1771304
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 5405241,
+            "wall_ns": 5408428
+          },
+          "delta": {
+            "cpu_ns": 2602555,
+            "wall_ns": 2605894
+          },
+          "direct": {
+            "cpu_ns": 1761543,
+            "wall_ns": 1764534
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 7552,
+        "edge_scans": 19968,
+        "marked": 7552
+      },
+      "delta": {
+        "edge_scans": 9728,
+        "marked": 7552,
+        "pops": 10752
+      },
+      "direct": {
+        "edge_scans": 9728,
+        "marked": 10752
+      }
+    },
+    "counts": {
+      "cases": 128,
+      "criteria": 1152,
+      "memberships": 10752,
+      "union": 7552
+    },
+    "group": "movs:full",
+    "median_cpu_ns": {
+      "condense": 11759557.0,
+      "delta": 6235742.5,
+      "direct": 4080343.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 26288,
+        "median_peak_bytes": 26168.0
+      },
+      "delta": {
+        "max_peak_bytes": 15272,
+        "median_peak_bytes": 15152.0
+      },
+      "direct": {
+        "max_peak_bytes": 6152,
+        "median_peak_bytes": 6152.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 12000939,
+            "wall_ns": 22204607
+          },
+          "delta": {
+            "cpu_ns": 6126053,
+            "wall_ns": 6133750
+          },
+          "direct": {
+            "cpu_ns": 4468546,
+            "wall_ns": 9803251
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 13601840,
+            "wall_ns": 27966161
+          },
+          "delta": {
+            "cpu_ns": 7103870,
+            "wall_ns": 17502144
+          },
+          "direct": {
+            "cpu_ns": 4339492,
+            "wall_ns": 8352605
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 12568622,
+            "wall_ns": 16580150
+          },
+          "delta": {
+            "cpu_ns": 7023701,
+            "wall_ns": 11032883
+          },
+          "direct": {
+            "cpu_ns": 4331019,
+            "wall_ns": 12483851
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 11518175,
+            "wall_ns": 11522949
+          },
+          "delta": {
+            "cpu_ns": 6306213,
+            "wall_ns": 6310629
+          },
+          "direct": {
+            "cpu_ns": 3829667,
+            "wall_ns": 3832470
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 11458726,
+            "wall_ns": 11463829
+          },
+          "delta": {
+            "cpu_ns": 6025121,
+            "wall_ns": 6030032
+          },
+          "direct": {
+            "cpu_ns": 3679011,
+            "wall_ns": 3682792
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 11381572,
+            "wall_ns": 11598293
+          },
+          "delta": {
+            "cpu_ns": 6165272,
+            "wall_ns": 6172038
+          },
+          "direct": {
+            "cpu_ns": 3744980,
+            "wall_ns": 3761872
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 1212,
+        "edge_scans": 2160,
+        "marked": 1212
+      },
+      "delta": {
+        "edge_scans": 1440,
+        "marked": 1212,
+        "pops": 2220
+      },
+      "direct": {
+        "edge_scans": 1440,
+        "marked": 2220
+      }
+    },
+    "counts": {
+      "cases": 30,
+      "criteria": 330,
+      "memberships": 2220,
+      "union": 1212
+    },
+    "group": "rep-movs:value",
+    "median_cpu_ns": {
+      "condense": 2187703.0,
+      "delta": 1353927.0,
+      "direct": 844116.5
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 47952,
+        "median_peak_bytes": 19744.0
+      },
+      "delta": {
+        "max_peak_bytes": 35856,
+        "median_peak_bytes": 12752.0
+      },
+      "direct": {
+        "max_peak_bytes": 16184,
+        "median_peak_bytes": 6208.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 2169205,
+            "wall_ns": 2176060
+          },
+          "delta": {
+            "cpu_ns": 1354172,
+            "wall_ns": 1356954
+          },
+          "direct": {
+            "cpu_ns": 966020,
+            "wall_ns": 968383
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 2372290,
+            "wall_ns": 2632194
+          },
+          "delta": {
+            "cpu_ns": 1308855,
+            "wall_ns": 1311134
+          },
+          "direct": {
+            "cpu_ns": 845689,
+            "wall_ns": 847910
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 2196105,
+            "wall_ns": 2198424
+          },
+          "delta": {
+            "cpu_ns": 1367552,
+            "wall_ns": 1369924
+          },
+          "direct": {
+            "cpu_ns": 838659,
+            "wall_ns": 841210
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 2225650,
+            "wall_ns": 2228300
+          },
+          "delta": {
+            "cpu_ns": 1353682,
+            "wall_ns": 1356083
+          },
+          "direct": {
+            "cpu_ns": 816065,
+            "wall_ns": 818164
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 2171739,
+            "wall_ns": 2174708
+          },
+          "delta": {
+            "cpu_ns": 1374743,
+            "wall_ns": 1377425
+          },
+          "direct": {
+            "cpu_ns": 842544,
+            "wall_ns": 844805
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 2179301,
+            "wall_ns": 2181588
+          },
+          "delta": {
+            "cpu_ns": 1302304,
+            "wall_ns": 1304834
+          },
+          "direct": {
+            "cpu_ns": 863245,
+            "wall_ns": 865807
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 5868,
+        "edge_scans": 92934,
+        "marked": 5868
+      },
+      "delta": {
+        "edge_scans": 65382,
+        "marked": 5868,
+        "pops": 12544
+      },
+      "direct": {
+        "edge_scans": 81042,
+        "marked": 15454
+      }
+    },
+    "counts": {
+      "cases": 30,
+      "criteria": 330,
+      "memberships": 15454,
+      "union": 5868
+    },
+    "group": "rep-movs:full",
+    "median_cpu_ns": {
+      "condense": 24292920.0,
+      "delta": 16455684.5,
+      "direct": 7507817.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 354864,
+        "median_peak_bytes": 113856.0
+      },
+      "delta": {
+        "max_peak_bytes": 206432,
+        "median_peak_bytes": 57328.0
+      },
+      "direct": {
+        "max_peak_bytes": 108856,
+        "median_peak_bytes": 26040.0
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 38221427,
+            "wall_ns": 38590642
+          },
+          "delta": {
+            "cpu_ns": 31878708,
+            "wall_ns": 31938685
+          },
+          "direct": {
+            "cpu_ns": 7544001,
+            "wall_ns": 7550094
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 23111462,
+            "wall_ns": 23117345
+          },
+          "delta": {
+            "cpu_ns": 15900412,
+            "wall_ns": 15905175
+          },
+          "direct": {
+            "cpu_ns": 7259994,
+            "wall_ns": 7264871
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 22326485,
+            "wall_ns": 22651266
+          },
+          "delta": {
+            "cpu_ns": 15182514,
+            "wall_ns": 15284661
+          },
+          "direct": {
+            "cpu_ns": 7471633,
+            "wall_ns": 7497565
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 20602477,
+            "wall_ns": 20762994
+          },
+          "delta": {
+            "cpu_ns": 15053850,
+            "wall_ns": 15101752
+          },
+          "direct": {
+            "cpu_ns": 6537000,
+            "wall_ns": 6541731
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 25955651,
+            "wall_ns": 26042094
+          },
+          "delta": {
+            "cpu_ns": 17010957,
+            "wall_ns": 17152903
+          },
+          "direct": {
+            "cpu_ns": 8097401,
+            "wall_ns": 8104689
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 25474378,
+            "wall_ns": 25498919
+          },
+          "delta": {
+            "cpu_ns": 17945059,
+            "wall_ns": 17973991
+          },
+          "direct": {
+            "cpu_ns": 7863260,
+            "wall_ns": 7869781
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 14,
+        "edge_scans": 60,
+        "marked": 19
+      },
+      "delta": {
+        "edge_scans": 20,
+        "marked": 19,
+        "pops": 19
+      },
+      "direct": {
+        "edge_scans": 20,
+        "marked": 19
+      }
+    },
+    "counts": {
+      "cases": 1,
+      "criteria": 2,
+      "memberships": 19,
+      "union": 19
+    },
+    "group": "ghidra-10392:swap.bin.packet.json",
+    "median_cpu_ns": {
+      "condense": 37451.5,
+      "delta": 15898.5,
+      "direct": 10310.5
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 7424,
+        "median_peak_bytes": 7424
+      },
+      "delta": {
+        "max_peak_bytes": 3824,
+        "median_peak_bytes": 3824
+      },
+      "direct": {
+        "max_peak_bytes": 2056,
+        "median_peak_bytes": 2056
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 41112,
+            "wall_ns": 42324
+          },
+          "delta": {
+            "cpu_ns": 19419,
+            "wall_ns": 24837
+          },
+          "direct": {
+            "cpu_ns": 13300,
+            "wall_ns": 14492
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 38107,
+            "wall_ns": 39470
+          },
+          "delta": {
+            "cpu_ns": 17335,
+            "wall_ns": 18448
+          },
+          "direct": {
+            "cpu_ns": 9784,
+            "wall_ns": 11026
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 36796,
+            "wall_ns": 37827
+          },
+          "delta": {
+            "cpu_ns": 14462,
+            "wall_ns": 15424
+          },
+          "direct": {
+            "cpu_ns": 10486,
+            "wall_ns": 11698
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 34391,
+            "wall_ns": 35494
+          },
+          "delta": {
+            "cpu_ns": 13841,
+            "wall_ns": 14893
+          },
+          "direct": {
+            "cpu_ns": 10485,
+            "wall_ns": 11448
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 63886,
+            "wall_ns": 65109
+          },
+          "delta": {
+            "cpu_ns": 18197,
+            "wall_ns": 19310
+          },
+          "direct": {
+            "cpu_ns": 10136,
+            "wall_ns": 11267
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 31828,
+            "wall_ns": 32840
+          },
+          "delta": {
+            "cpu_ns": 14372,
+            "wall_ns": 15493
+          },
+          "direct": {
+            "cpu_ns": 9414,
+            "wall_ns": 10506
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 10,
+        "edge_scans": 48,
+        "marked": 15
+      },
+      "delta": {
+        "edge_scans": 16,
+        "marked": 15,
+        "pops": 15
+      },
+      "direct": {
+        "edge_scans": 16,
+        "marked": 15
+      }
+    },
+    "counts": {
+      "cases": 1,
+      "criteria": 2,
+      "memberships": 15,
+      "union": 15
+    },
+    "group": "ghidra-10392:swap_mov.bin.packet.json",
+    "median_cpu_ns": {
+      "condense": 27601.0,
+      "delta": 12809.0,
+      "direct": 8011.5
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 5296,
+        "median_peak_bytes": 5296
+      },
+      "delta": {
+        "max_peak_bytes": 3704,
+        "median_peak_bytes": 3704
+      },
+      "direct": {
+        "max_peak_bytes": 2056,
+        "median_peak_bytes": 2056
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 45969,
+            "wall_ns": 49265
+          },
+          "delta": {
+            "cpu_ns": 16264,
+            "wall_ns": 17327
+          },
+          "direct": {
+            "cpu_ns": 10195,
+            "wall_ns": 11318
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 32269,
+            "wall_ns": 33321
+          },
+          "delta": {
+            "cpu_ns": 12459,
+            "wall_ns": 13490
+          },
+          "direct": {
+            "cpu_ns": 8412,
+            "wall_ns": 9384
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 26309,
+            "wall_ns": 27312
+          },
+          "delta": {
+            "cpu_ns": 13630,
+            "wall_ns": 14632
+          },
+          "direct": {
+            "cpu_ns": 8423,
+            "wall_ns": 9365
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 25087,
+            "wall_ns": 26070
+          },
+          "delta": {
+            "cpu_ns": 13159,
+            "wall_ns": 14221
+          },
+          "direct": {
+            "cpu_ns": 6990,
+            "wall_ns": 7912
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 28893,
+            "wall_ns": 30016
+          },
+          "delta": {
+            "cpu_ns": 12338,
+            "wall_ns": 13390
+          },
+          "direct": {
+            "cpu_ns": 6850,
+            "wall_ns": 7922
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 24887,
+            "wall_ns": 25979
+          },
+          "delta": {
+            "cpu_ns": 11938,
+            "wall_ns": 12859
+          },
+          "direct": {
+            "cpu_ns": 7611,
+            "wall_ns": 8653
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 565,
+        "edge_scans": 2061,
+        "marked": 609
+      },
+      "delta": {
+        "edge_scans": 836,
+        "marked": 609,
+        "pops": 764
+      },
+      "direct": {
+        "edge_scans": 1792,
+        "marked": 1677
+      }
+    },
+    "counts": {
+      "cases": 1,
+      "criteria": 167,
+      "memberships": 1677,
+      "union": 609
+    },
+    "group": "rea-observed-def-use",
+    "median_cpu_ns": {
+      "condense": 1556867.0,
+      "delta": 924938.0,
+      "direct": 670571.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 503408,
+        "median_peak_bytes": 503408
+      },
+      "delta": {
+        "max_peak_bytes": 320080,
+        "median_peak_bytes": 320080
+      },
+      "direct": {
+        "max_peak_bytes": 123576,
+        "median_peak_bytes": 123576
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 1583096,
+            "wall_ns": 1586053
+          },
+          "delta": {
+            "cpu_ns": 952759,
+            "wall_ns": 961032
+          },
+          "direct": {
+            "cpu_ns": 685259,
+            "wall_ns": 690080
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 1586961,
+            "wall_ns": 1589257
+          },
+          "delta": {
+            "cpu_ns": 941723,
+            "wall_ns": 944246
+          },
+          "direct": {
+            "cpu_ns": 670276,
+            "wall_ns": 672674
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 1533011,
+            "wall_ns": 1535776
+          },
+          "delta": {
+            "cpu_ns": 935935,
+            "wall_ns": 937987
+          },
+          "direct": {
+            "cpu_ns": 686210,
+            "wall_ns": 688387
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 1449525,
+            "wall_ns": 1451558
+          },
+          "delta": {
+            "cpu_ns": 913941,
+            "wall_ns": 915552
+          },
+          "direct": {
+            "cpu_ns": 670866,
+            "wall_ns": 672683
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 1580723,
+            "wall_ns": 1582697
+          },
+          "delta": {
+            "cpu_ns": 801673,
+            "wall_ns": 803402
+          },
+          "direct": {
+            "cpu_ns": 594492,
+            "wall_ns": 596057
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 1495915,
+            "wall_ns": 1497929
+          },
+          "delta": {
+            "cpu_ns": 807011,
+            "wall_ns": 808450
+          },
+          "direct": {
+            "cpu_ns": 635073,
+            "wall_ns": 636959
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 252,
+        "edge_scans": 384,
+        "marked": 262
+      },
+      "delta": {
+        "edge_scans": 138,
+        "marked": 262,
+        "pops": 281
+      },
+      "direct": {
+        "edge_scans": 143,
+        "marked": 290
+      }
+    },
+    "counts": {
+      "cases": 11,
+      "criteria": 154,
+      "memberships": 290,
+      "union": 262
+    },
+    "group": "e490-nds32-explicit-def-use",
+    "median_cpu_ns": {
+      "condense": 429279.5,
+      "delta": 202594.0,
+      "direct": 135428.0
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 65376,
+        "median_peak_bytes": 8104
+      },
+      "delta": {
+        "max_peak_bytes": 38520,
+        "median_peak_bytes": 6432
+      },
+      "direct": {
+        "max_peak_bytes": 14592,
+        "median_peak_bytes": 2920
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 424197,
+            "wall_ns": 425838
+          },
+          "delta": {
+            "cpu_ns": 211888,
+            "wall_ns": 213234
+          },
+          "direct": {
+            "cpu_ns": 136905,
+            "wall_ns": 142587
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 410105,
+            "wall_ns": 411416
+          },
+          "delta": {
+            "cpu_ns": 180731,
+            "wall_ns": 181946
+          },
+          "direct": {
+            "cpu_ns": 127942,
+            "wall_ns": 129096
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 412899,
+            "wall_ns": 414270
+          },
+          "delta": {
+            "cpu_ns": 215193,
+            "wall_ns": 216449
+          },
+          "direct": {
+            "cpu_ns": 117056,
+            "wall_ns": 118150
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 434362,
+            "wall_ns": 435813
+          },
+          "delta": {
+            "cpu_ns": 177206,
+            "wall_ns": 178321
+          },
+          "direct": {
+            "cpu_ns": 143015,
+            "wall_ns": 144139
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "condense",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 451207,
+            "wall_ns": 452508
+          },
+          "delta": {
+            "cpu_ns": 209214,
+            "wall_ns": 210490
+          },
+          "direct": {
+            "cpu_ns": 133951,
+            "wall_ns": 135116
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "condense",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 437377,
+            "wall_ns": 438777
+          },
+          "delta": {
+            "cpu_ns": 195974,
+            "wall_ns": 197230
+          },
+          "direct": {
+            "cpu_ns": 161763,
+            "wall_ns": 163038
+          }
+        }
+      }
+    ]
+  },
+  {
+    "audits": {
+      "condense": {
+        "components": 1761,
+        "edge_scans": 7266,
+        "marked": 2206
+      },
+      "delta": {
+        "edge_scans": 3723,
+        "marked": 2206,
+        "pops": 3453
+      },
+      "direct": {
+        "edge_scans": 4527,
+        "marked": 4225
+      }
+    },
+    "counts": {
+      "cases": 1,
+      "criteria": 28,
+      "memberships": 4225,
+      "union": 2206
+    },
+    "group": "l14-seed-scoped-candidate-flow",
+    "median_cpu_ns": {
+      "condense": 4428165.5,
+      "delta": 2529000.5,
+      "direct": 1413971.5
+    },
+    "memory": {
+      "condense": {
+        "max_peak_bytes": 1185476,
+        "median_peak_bytes": 1185476
+      },
+      "delta": {
+        "max_peak_bytes": 521440,
+        "median_peak_bytes": 521440
+      },
+      "direct": {
+        "max_peak_bytes": 247568,
+        "median_peak_bytes": 247568
+      }
+    },
+    "rounds": [
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 4090169,
+            "wall_ns": 4194540
+          },
+          "delta": {
+            "cpu_ns": 2528565,
+            "wall_ns": 2608948
+          },
+          "direct": {
+            "cpu_ns": 1409465,
+            "wall_ns": 1417987
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 4189537,
+            "wall_ns": 4229633
+          },
+          "delta": {
+            "cpu_ns": 2453482,
+            "wall_ns": 2456216
+          },
+          "direct": {
+            "cpu_ns": 1343876,
+            "wall_ns": 1345667
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "delta",
+          "direct"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 4133613,
+            "wall_ns": 4172879
+          },
+          "delta": {
+            "cpu_ns": 3079612,
+            "wall_ns": 3083070
+          },
+          "direct": {
+            "cpu_ns": 1548384,
+            "wall_ns": 1550939
+          }
+        }
+      },
+      {
+        "order": [
+          "direct",
+          "delta",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 4666794,
+            "wall_ns": 4671176
+          },
+          "delta": {
+            "cpu_ns": 2529436,
+            "wall_ns": 2532902
+          },
+          "direct": {
+            "cpu_ns": 1340011,
+            "wall_ns": 1342903
+          }
+        }
+      },
+      {
+        "order": [
+          "delta",
+          "direct",
+          "condense"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 52087855,
+            "wall_ns": 52338726
+          },
+          "delta": {
+            "cpu_ns": 2500001,
+            "wall_ns": 2503588
+          },
+          "direct": {
+            "cpu_ns": 1436545,
+            "wall_ns": 1438388
+          }
+        }
+      },
+      {
+        "order": [
+          "condense",
+          "direct",
+          "delta"
+        ],
+        "results": {
+          "condense": {
+            "cpu_ns": 4754044,
+            "wall_ns": 4759760
+          },
+          "delta": {
+            "cpu_ns": 2552210,
+            "wall_ns": 2556128
+          },
+          "direct": {
+            "cpu_ns": 1418478,
+            "wall_ns": 1422033
+          }
+        }
+      }
+    ]
+  }
+]
