@@ -1,0 +1,446 @@
+{
+  "affinity": [
+    0
+  ],
+  "engine": "1.5.5",
+  "ingestion": {
+    "e490": [
+      {
+        "parts_ns": {
+          "closure_and_summary": 458909,
+          "digest_and_structure_validation": 3718731,
+          "graph_projection": 1609291,
+          "read_and_identity_parse": 1673971
+        },
+        "total_cpu_ns": 8398312,
+        "wall_ns": 8407688
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 305884,
+          "digest_and_structure_validation": 4209968,
+          "graph_projection": 317102,
+          "read_and_identity_parse": 1859371
+        },
+        "total_cpu_ns": 6910902,
+        "wall_ns": 6914015
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 441230,
+          "digest_and_structure_validation": 3628471,
+          "graph_projection": 370072,
+          "read_and_identity_parse": 1415143
+        },
+        "total_cpu_ns": 6103840,
+        "wall_ns": 6118935
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 337902,
+          "digest_and_structure_validation": 3601523,
+          "graph_projection": 305776,
+          "read_and_identity_parse": 1505362
+        },
+        "total_cpu_ns": 5962337,
+        "wall_ns": 5965360
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 300347,
+          "digest_and_structure_validation": 3623584,
+          "graph_projection": 482094,
+          "read_and_identity_parse": 1424167
+        },
+        "total_cpu_ns": 6141365,
+        "wall_ns": 6144103
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 316633,
+          "digest_and_structure_validation": 3788704,
+          "graph_projection": 323010,
+          "read_and_identity_parse": 1429257
+        },
+        "total_cpu_ns": 6099473,
+        "wall_ns": 6102429
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 293006,
+          "digest_and_structure_validation": 3699290,
+          "graph_projection": 318834,
+          "read_and_identity_parse": 1382313
+        },
+        "total_cpu_ns": 5915528,
+        "wall_ns": 5917899
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 284612,
+          "digest_and_structure_validation": 3818700,
+          "graph_projection": 300319,
+          "read_and_identity_parse": 1285568
+        },
+        "total_cpu_ns": 5874907,
+        "wall_ns": 5898028
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 402481,
+          "digest_and_structure_validation": 3364692,
+          "graph_projection": 307909,
+          "read_and_identity_parse": 1307352
+        },
+        "total_cpu_ns": 5601345,
+        "wall_ns": 5603900
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 380408,
+          "digest_and_structure_validation": 5729952,
+          "graph_projection": 322900,
+          "read_and_identity_parse": 1503128
+        },
+        "total_cpu_ns": 8185083,
+        "wall_ns": 8188785
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 303071,
+          "digest_and_structure_validation": 3702866,
+          "graph_projection": 349311,
+          "read_and_identity_parse": 1389192
+        },
+        "total_cpu_ns": 5986814,
+        "wall_ns": 5992241
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 319067,
+          "digest_and_structure_validation": 3669837,
+          "graph_projection": 338746,
+          "read_and_identity_parse": 1533953
+        },
+        "total_cpu_ns": 6066283,
+        "wall_ns": 6068848
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 292624,
+          "digest_and_structure_validation": 3314265,
+          "graph_projection": 298953,
+          "read_and_identity_parse": 1240430
+        },
+        "total_cpu_ns": 5350058,
+        "wall_ns": 5353339
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 273266,
+          "digest_and_structure_validation": 3233582,
+          "graph_projection": 291925,
+          "read_and_identity_parse": 1289130
+        },
+        "total_cpu_ns": 5375987,
+        "wall_ns": 5378517
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 284783,
+          "digest_and_structure_validation": 3537164,
+          "graph_projection": 293849,
+          "read_and_identity_parse": 1449004
+        },
+        "total_cpu_ns": 5767324,
+        "wall_ns": 5769743
+      }
+    ],
+    "rea": [
+      {
+        "parts_ns": {
+          "closure_and_summary": 523457,
+          "read_parse_validate_project": 7628534
+        },
+        "total_cpu_ns": 8328409,
+        "wall_ns": 8332114
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 459950,
+          "read_parse_validate_project": 5709501
+        },
+        "total_cpu_ns": 6223289,
+        "wall_ns": 6226048
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 445969,
+          "read_parse_validate_project": 8958888
+        },
+        "total_cpu_ns": 9457212,
+        "wall_ns": 9461152
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 627265,
+          "read_parse_validate_project": 6454195
+        },
+        "total_cpu_ns": 7131552,
+        "wall_ns": 7134661
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 527533,
+          "read_parse_validate_project": 6675121
+        },
+        "total_cpu_ns": 7252413,
+        "wall_ns": 7255674
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 405287,
+          "read_parse_validate_project": 5040733
+        },
+        "total_cpu_ns": 5494975,
+        "wall_ns": 5497869
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 596397,
+          "read_parse_validate_project": 6913584
+        },
+        "total_cpu_ns": 7596309,
+        "wall_ns": 7599798
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 476555,
+          "read_parse_validate_project": 5219495
+        },
+        "total_cpu_ns": 5747655,
+        "wall_ns": 5751536
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 618222,
+          "read_parse_validate_project": 5124110
+        },
+        "total_cpu_ns": 5778974,
+        "wall_ns": 5794751
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 426970,
+          "read_parse_validate_project": 6479573
+        },
+        "total_cpu_ns": 6959894,
+        "wall_ns": 6962799
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 466931,
+          "read_parse_validate_project": 6339770
+        },
+        "total_cpu_ns": 6859173,
+        "wall_ns": 6863137
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 3096093,
+          "read_parse_validate_project": 5274079
+        },
+        "total_cpu_ns": 8513026,
+        "wall_ns": 8515603
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 444366,
+          "read_parse_validate_project": 6823758
+        },
+        "total_cpu_ns": 7325182,
+        "wall_ns": 7329378
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 981785,
+          "read_parse_validate_project": 5708941
+        },
+        "total_cpu_ns": 6749188,
+        "wall_ns": 6752660
+      },
+      {
+        "parts_ns": {
+          "closure_and_summary": 568555,
+          "read_parse_validate_project": 6894535
+        },
+        "total_cpu_ns": 7524451,
+        "wall_ns": 7527498
+      }
+    ]
+  },
+  "reference_fields": 13,
+  "source_db_unchanged": true,
+  "warehouse_samples": [
+    {
+      "order": [
+        "batch",
+        "cli"
+      ],
+      "results": {
+        "batch": {
+          "total_cpu_ns": 52503510,
+          "wall_ns": 54436806
+        },
+        "cli": {
+          "total_cpu_ns": 262727006,
+          "wall_ns": 264466852
+        }
+      }
+    },
+    {
+      "order": [
+        "cli",
+        "batch"
+      ],
+      "results": {
+        "batch": {
+          "total_cpu_ns": 53215978,
+          "wall_ns": 54012950
+        },
+        "cli": {
+          "total_cpu_ns": 423373719,
+          "wall_ns": 425839240
+        }
+      }
+    },
+    {
+      "order": [
+        "batch",
+        "cli"
+      ],
+      "results": {
+        "batch": {
+          "total_cpu_ns": 47273532,
+          "wall_ns": 48259993
+        },
+        "cli": {
+          "total_cpu_ns": 277106687,
+          "wall_ns": 278596300
+        }
+      }
+    },
+    {
+      "order": [
+        "cli",
+        "batch"
+      ],
+      "results": {
+        "batch": {
+          "total_cpu_ns": 75117496,
+          "wall_ns": 76046491
+        },
+        "cli": {
+          "total_cpu_ns": 246610944,
+          "wall_ns": 248218909
+        }
+      }
+    },
+    {
+      "order": [
+        "cli",
+        "batch"
+      ],
+      "results": {
+        "batch": {
+          "total_cpu_ns": 55830221,
+          "wall_ns": 56727533
+        },
+        "cli": {
+          "total_cpu_ns": 258247212,
+          "wall_ns": 259929215
+        }
+      }
+    },
+    {
+      "order": [
+        "batch",
+        "cli"
+      ],
+      "results": {
+        "batch": {
+          "total_cpu_ns": 55455118,
+          "wall_ns": 56790850
+        },
+        "cli": {
+          "total_cpu_ns": 328038066,
+          "wall_ns": 330244191
+        }
+      }
+    },
+    {
+      "order": [
+        "batch",
+        "cli"
+      ],
+      "results": {
+        "batch": {
+          "total_cpu_ns": 64048096,
+          "wall_ns": 64615390
+        },
+        "cli": {
+          "total_cpu_ns": 304594037,
+          "wall_ns": 307685962
+        }
+      }
+    },
+    {
+      "order": [
+        "cli",
+        "batch"
+      ],
+      "results": {
+        "batch": {
+          "total_cpu_ns": 109842166,
+          "wall_ns": 111671661
+        },
+        "cli": {
+          "total_cpu_ns": 324604573,
+          "wall_ns": 326727858
+        }
+      }
+    },
+    {
+      "order": [
+        "cli",
+        "batch"
+      ],
+      "results": {
+        "batch": {
+          "total_cpu_ns": 65882206,
+          "wall_ns": 67131730
+        },
+        "cli": {
+          "total_cpu_ns": 321804999,
+          "wall_ns": 326533282
+        }
+      }
+    },
+    {
+      "order": [
+        "batch",
+        "cli"
+      ],
+      "results": {
+        "batch": {
+          "total_cpu_ns": 56905874,
+          "wall_ns": 59502327
+        },
+        "cli": {
+          "total_cpu_ns": 265993151,
+          "wall_ns": 271489813
+        }
+      }
+    }
+  ]
+}
