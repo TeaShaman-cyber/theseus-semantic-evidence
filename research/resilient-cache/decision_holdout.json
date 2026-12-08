@@ -1,0 +1,1130 @@
+[
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:add-dst:value:mixed32",
+        "historical-replay:add-dst:value:mixed4"
+      ],
+      "reason": "matching experimental evidence",
+      "status": "CANDIDATE"
+    },
+    "edits": 47,
+    "features": [
+      0,
+      0,
+      1,
+      2,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 5715876,
+      "compact": 8468090,
+      "direct": 3500899,
+      "journal": 6128800
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        3313488,
+        7410593,
+        5715876,
+        7554448,
+        2871941
+      ],
+      "compact": [
+        8552866,
+        12540238,
+        8468090,
+        6607450,
+        7167683
+      ],
+      "direct": [
+        2996108,
+        5383827,
+        5684594,
+        3500899,
+        2613116
+      ],
+      "journal": [
+        6012034,
+        6128800,
+        14014622,
+        8346643,
+        5589234
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      28103,
+      33141,
+      22895,
+      20651,
+      17086
+    ],
+    "workload": "add-dst:value:new16"
+  },
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [],
+      "reason": "no matching evidence",
+      "status": "UNKNOWN"
+    },
+    "edits": 127,
+    "features": [
+      0,
+      0,
+      1,
+      2,
+      2
+    ],
+    "median_ns": {
+      "adaptive": 7578621,
+      "compact": 11511351,
+      "direct": 5619175,
+      "journal": 11611687
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        12247909,
+        5458612,
+        7712599,
+        7080518,
+        7578621
+      ],
+      "compact": [
+        17713137,
+        10284148,
+        11511351,
+        12616549,
+        11469574
+      ],
+      "direct": [
+        4695977,
+        5725378,
+        7354672,
+        5116504,
+        5619175
+      ],
+      "journal": [
+        12918769,
+        12711171,
+        10367384,
+        11079506,
+        11611687
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      7571,
+      6520,
+      7692,
+      3496,
+      5168
+    ],
+    "workload": "add-dst:value:new6"
+  },
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:add-dst:full:mixed32",
+        "historical-replay:add-dst:full:mixed4"
+      ],
+      "reason": "matching experimental evidence",
+      "status": "CANDIDATE"
+    },
+    "edits": 47,
+    "features": [
+      0,
+      1,
+      1,
+      2,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 3728373,
+      "compact": 6470064,
+      "direct": 3714204,
+      "journal": 6434702
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        3728373,
+        3725058,
+        3638202,
+        4274850,
+        3854977
+      ],
+      "compact": [
+        6470064,
+        6931021,
+        6415980,
+        6245021,
+        6617767
+      ],
+      "direct": [
+        3562485,
+        3714204,
+        3563318,
+        4032773,
+        3744002
+      ],
+      "journal": [
+        6902162,
+        6434702,
+        6633004,
+        6248153,
+        6361409
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      16285,
+      14613,
+      8733,
+      14562,
+      12359
+    ],
+    "workload": "add-dst:full:new16"
+  },
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [],
+      "reason": "no matching evidence",
+      "status": "UNKNOWN"
+    },
+    "edits": 127,
+    "features": [
+      0,
+      1,
+      1,
+      2,
+      2
+    ],
+    "median_ns": {
+      "adaptive": 8064424,
+      "compact": 16262633,
+      "direct": 8154393,
+      "journal": 18476090
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        8064424,
+        7683072,
+        10687312,
+        7741756,
+        10748419
+      ],
+      "compact": [
+        13461434,
+        19129380,
+        16736753,
+        16007380,
+        16262633
+      ],
+      "direct": [
+        7506968,
+        11664868,
+        12169307,
+        8154393,
+        7908123
+      ],
+      "journal": [
+        13683661,
+        31731818,
+        13524230,
+        18476090,
+        24267588
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      6710,
+      7731,
+      5559,
+      5338,
+      5598
+    ],
+    "workload": "add-dst:full:new6"
+  },
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:rep-movs:full:mixed32",
+        "historical-replay:rep-movs:full:mixed4",
+        "historical-replay:rep-movs:value:mixed32",
+        "historical-replay:rep-movs:value:mixed4"
+      ],
+      "reason": "insufficient margin",
+      "status": "UNKNOWN"
+    },
+    "edits": 47,
+    "features": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 6736176,
+      "compact": 10047532,
+      "direct": 8323155,
+      "journal": 10925314
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        6736176,
+        8162010,
+        7986005,
+        5327097,
+        6561161
+      ],
+      "compact": [
+        10047532,
+        12107115,
+        9799224,
+        10116106,
+        6501628
+      ],
+      "direct": [
+        8323155,
+        12666709,
+        10330001,
+        5557451,
+        5206252
+      ],
+      "journal": [
+        13056195,
+        12656172,
+        9984788,
+        8397691,
+        10925314
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      17297,
+      21032,
+      97889,
+      15844,
+      14653
+    ],
+    "workload": "rep-movs:value:new16"
+  },
+  {
+    "best_fixed": "journal",
+    "choice": {
+      "action": "direct",
+      "evidence": [],
+      "reason": "no matching evidence",
+      "status": "UNKNOWN"
+    },
+    "edits": 127,
+    "features": [
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "median_ns": {
+      "adaptive": 42564173,
+      "compact": 48255161,
+      "direct": 44996755,
+      "journal": 43169531
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        40422824,
+        37465967,
+        51415243,
+        69836868,
+        42564173
+      ],
+      "compact": [
+        40028062,
+        46533494,
+        48255161,
+        50116766,
+        62298755
+      ],
+      "direct": [
+        40021565,
+        52954072,
+        44996755,
+        45237964,
+        41907463
+      ],
+      "journal": [
+        47717172,
+        43627037,
+        42408867,
+        41772270,
+        43169531
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      7421,
+      8223,
+      8814,
+      6700,
+      7261
+    ],
+    "workload": "rep-movs:value:new6"
+  },
+  {
+    "best_fixed": "journal",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:rep-movs:full:mixed32",
+        "historical-replay:rep-movs:full:mixed4",
+        "historical-replay:rep-movs:value:mixed32",
+        "historical-replay:rep-movs:value:mixed4"
+      ],
+      "reason": "insufficient margin",
+      "status": "UNKNOWN"
+    },
+    "edits": 47,
+    "features": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 106497043,
+      "compact": 67117965,
+      "direct": 132364666,
+      "journal": 66238366
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        150629851,
+        100317769,
+        125478501,
+        106497043,
+        101484593
+      ],
+      "compact": [
+        64958952,
+        88872658,
+        67117965,
+        65562559,
+        78955844
+      ],
+      "direct": [
+        132364666,
+        136839345,
+        114009721,
+        133278668,
+        110198428
+      ],
+      "journal": [
+        76421090,
+        64912200,
+        55191489,
+        78715926,
+        66238366
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      28113,
+      27141,
+      28233,
+      29205,
+      24547
+    ],
+    "workload": "rep-movs:full:new16"
+  },
+  {
+    "best_fixed": "journal",
+    "choice": {
+      "action": "direct",
+      "evidence": [],
+      "reason": "no matching evidence",
+      "status": "UNKNOWN"
+    },
+    "edits": 127,
+    "features": [
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "median_ns": {
+      "adaptive": 113109215,
+      "compact": 108168323,
+      "direct": 109832273,
+      "journal": 107385861
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        123625654,
+        113109215,
+        108351988,
+        125815383,
+        94502210
+      ],
+      "compact": [
+        105881722,
+        120966129,
+        108168323,
+        92290067,
+        117416649
+      ],
+      "direct": [
+        113746569,
+        92984112,
+        128349943,
+        108120099,
+        109832273
+      ],
+      "journal": [
+        108978826,
+        107385861,
+        106195217,
+        101641824,
+        112531395
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      21232,
+      11147,
+      11908,
+      10586,
+      12278
+    ],
+    "workload": "rep-movs:full:new6"
+  },
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:chain256:local1",
+        "historical-replay:chain256:local8"
+      ],
+      "reason": "matching experimental evidence",
+      "status": "CANDIDATE"
+    },
+    "edits": 384,
+    "features": [
+      1,
+      0,
+      2,
+      1,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 976623,
+      "compact": 1175588,
+      "direct": 888743,
+      "journal": 1151995
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 9,
+    "samples_ns": {
+      "adaptive": [
+        976623,
+        951449,
+        1004550,
+        1043451,
+        941256
+      ],
+      "compact": [
+        1210337,
+        1243471,
+        1175588,
+        1172309,
+        1148194
+      ],
+      "direct": [
+        872086,
+        888743,
+        906652,
+        1044017,
+        881598
+      ],
+      "journal": [
+        1284291,
+        1151995,
+        1151687,
+        1155955,
+        1144341
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      14472,
+      11798,
+      10326,
+      10476,
+      11057
+    ],
+    "workload": "chain512:new1:gap48"
+  },
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:chain256:local1",
+        "historical-replay:chain256:local8"
+      ],
+      "reason": "matching experimental evidence",
+      "status": "CANDIDATE"
+    },
+    "edits": 1024,
+    "features": [
+      1,
+      0,
+      2,
+      1,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 1452906,
+      "compact": 4079719,
+      "direct": 1325966,
+      "journal": 3600968
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 9,
+    "samples_ns": {
+      "adaptive": [
+        1252411,
+        1218078,
+        1452906,
+        1675437,
+        1779029
+      ],
+      "compact": [
+        3933456,
+        3925552,
+        4079719,
+        4101173,
+        5765626
+      ],
+      "direct": [
+        1272573,
+        1253923,
+        1325966,
+        1934788,
+        1632618
+      ],
+      "journal": [
+        3424983,
+        3587882,
+        3600968,
+        4024126,
+        7389707
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      11978,
+      13100,
+      13721,
+      18508,
+      20220
+    ],
+    "workload": "chain512:new16:gap128"
+  },
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:chain256:local64"
+      ],
+      "reason": "matching experimental evidence",
+      "status": "CANDIDATE"
+    },
+    "edits": 1024,
+    "features": [
+      1,
+      0,
+      2,
+      2,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 1595937,
+      "compact": 6564941,
+      "direct": 1733259,
+      "journal": 3914842
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 9,
+    "samples_ns": {
+      "adaptive": [
+        1671792,
+        1412022,
+        1778533,
+        1595937,
+        1382035
+      ],
+      "compact": [
+        6486103,
+        6458109,
+        6564941,
+        7129162,
+        7183768
+      ],
+      "direct": [
+        1380268,
+        3360778,
+        1780352,
+        1733259,
+        1465308
+      ],
+      "journal": [
+        5694611,
+        8537123,
+        3870671,
+        3914842,
+        3564273
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      11347,
+      13881,
+      16695,
+      14042,
+      7181
+    ],
+    "workload": "chain512:new48:gap128"
+  },
+  {
+    "best_fixed": "compact",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:chain1024:local1",
+        "historical-replay:chain1024:local8"
+      ],
+      "reason": "matching experimental evidence",
+      "status": "CANDIDATE"
+    },
+    "edits": 384,
+    "features": [
+      2,
+      0,
+      2,
+      1,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 3918718,
+      "compact": 2247864,
+      "direct": 3666392,
+      "journal": 2617069
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 9,
+    "samples_ns": {
+      "adaptive": [
+        7626337,
+        6306250,
+        3768718,
+        3918718,
+        3292254
+      ],
+      "compact": [
+        2247864,
+        2597513,
+        2281981,
+        2163172,
+        2143114
+      ],
+      "direct": [
+        4614163,
+        3666392,
+        4121010,
+        3621717,
+        3384039
+      ],
+      "journal": [
+        2619199,
+        2629170,
+        2617069,
+        2542395,
+        2352010
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      16304,
+      19259,
+      15163,
+      12830,
+      12589
+    ],
+    "workload": "chain2048:new1:gap48"
+  },
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:chain1024:local1",
+        "historical-replay:chain1024:local8"
+      ],
+      "reason": "matching experimental evidence",
+      "status": "CANDIDATE"
+    },
+    "edits": 1024,
+    "features": [
+      2,
+      0,
+      2,
+      1,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 4316522,
+      "compact": 5125763,
+      "direct": 4098044,
+      "journal": 8702030
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 9,
+    "samples_ns": {
+      "adaptive": [
+        4503804,
+        4316522,
+        4415825,
+        4050485,
+        4187375
+      ],
+      "compact": [
+        5018599,
+        5125763,
+        5171809,
+        4842527,
+        5374671
+      ],
+      "direct": [
+        3879068,
+        4282956,
+        4098044,
+        3974613,
+        4123827
+      ],
+      "journal": [
+        9181348,
+        8655026,
+        9476276,
+        8688472,
+        8702030
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      15634,
+      12048,
+      15163,
+      16645,
+      11688
+    ],
+    "workload": "chain2048:new16:gap128"
+  },
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:chain1024:local64"
+      ],
+      "reason": "matching experimental evidence",
+      "status": "CANDIDATE"
+    },
+    "edits": 1024,
+    "features": [
+      2,
+      0,
+      2,
+      2,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 4270682,
+      "compact": 12604918,
+      "direct": 4171145,
+      "journal": 13375878
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 9,
+    "samples_ns": {
+      "adaptive": [
+        4024366,
+        3930583,
+        8059574,
+        4270682,
+        11183508
+      ],
+      "compact": [
+        11968205,
+        11948420,
+        14683246,
+        12604918,
+        20996007
+      ],
+      "direct": [
+        4171145,
+        4461258,
+        4155429,
+        4391463,
+        4054953
+      ],
+      "journal": [
+        8907761,
+        13375878,
+        10825806,
+        15629481,
+        17008528
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      17617,
+      15483,
+      28153,
+      18207,
+      19831
+    ],
+    "workload": "chain2048:new48:gap128"
+  },
+  {
+    "best_fixed": "compact",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:chain4096:local1",
+        "historical-replay:chain4096:local8"
+      ],
+      "reason": "insufficient margin",
+      "status": "UNKNOWN"
+    },
+    "edits": 384,
+    "features": [
+      3,
+      0,
+      2,
+      1,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 15521937,
+      "compact": 7101933,
+      "direct": 13405711,
+      "journal": 7146959
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 9,
+    "samples_ns": {
+      "adaptive": [
+        15521937,
+        15134351,
+        16012564,
+        11863039,
+        15532082
+      ],
+      "compact": [
+        7100765,
+        11155993,
+        7101933,
+        9172252,
+        6787782
+      ],
+      "direct": [
+        13907483,
+        17048554,
+        13405711,
+        11637534,
+        13073655
+      ],
+      "journal": [
+        7563688,
+        11695716,
+        7061206,
+        7146959,
+        7097678
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      20782,
+      22144,
+      22905,
+      20010,
+      25199
+    ],
+    "workload": "chain6144:new1:gap48"
+  },
+  {
+    "best_fixed": "compact",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:chain4096:local1",
+        "historical-replay:chain4096:local8"
+      ],
+      "reason": "insufficient margin",
+      "status": "UNKNOWN"
+    },
+    "edits": 1024,
+    "features": [
+      3,
+      0,
+      2,
+      1,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 11995032,
+      "compact": 9850191,
+      "direct": 12317225,
+      "journal": 51008398
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 9,
+    "samples_ns": {
+      "adaptive": [
+        11687932,
+        11659868,
+        14816829,
+        11995032,
+        27696328
+      ],
+      "compact": [
+        11336124,
+        9850191,
+        9753081,
+        10062118,
+        9563009
+      ],
+      "direct": [
+        11613471,
+        12317225,
+        11436789,
+        24500159,
+        21014842
+      ],
+      "journal": [
+        51008398,
+        55068167,
+        37415504,
+        60033181,
+        36230710
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      22665,
+      15724,
+      22364,
+      23135,
+      21623
+    ],
+    "workload": "chain6144:new16:gap128"
+  },
+  {
+    "best_fixed": "direct",
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "historical-replay:chain4096:local64"
+      ],
+      "reason": "insufficient margin",
+      "status": "UNKNOWN"
+    },
+    "edits": 1024,
+    "features": [
+      3,
+      0,
+      2,
+      2,
+      1
+    ],
+    "median_ns": {
+      "adaptive": 12551001,
+      "compact": 39688478,
+      "direct": 11794551,
+      "journal": 38915523
+    },
+    "policy_digest": "f3af62a91f2ad23f7eff06bbf2a0e9599e45e00a5049cc337c38bed62eecf8ff",
+    "queries": 9,
+    "samples_ns": {
+      "adaptive": [
+        12551001,
+        16208865,
+        10823191,
+        12389491,
+        21439319
+      ],
+      "compact": [
+        39688478,
+        36468768,
+        36997690,
+        40294407,
+        49069889
+      ],
+      "direct": [
+        11794551,
+        11410136,
+        11373855,
+        12055765,
+        12404188
+      ],
+      "journal": [
+        39407917,
+        38915523,
+        35819540,
+        35536696,
+        42100222
+      ]
+    },
+    "scope": "fb8436a0774d8725c8f51385a52965180703973696878e24e9b2c1dd0e91fdce",
+    "selector_ns": [
+      20882,
+      26500,
+      21093,
+      22515,
+      28394
+    ],
+    "workload": "chain6144:new48:gap128"
+  }
+]

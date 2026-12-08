@@ -1,0 +1,846 @@
+[
+  {
+    "admission_ns": [
+      134094,
+      118542,
+      129738,
+      124039,
+      121676
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "cdb44b00284634e4673f9354448cf5d8aa635794574c9cf72030efdc6dd95c13:add-dst:value:new16"
+      ],
+      "reason": "frozen historical comparison",
+      "status": "CANDIDATE"
+    },
+    "control": "repeat",
+    "graph_digest_ns": [
+      121996,
+      108566,
+      120163,
+      108986,
+      113133
+    ],
+    "lookup_ns": [
+      12098,
+      9976,
+      9575,
+      15053,
+      8543
+    ],
+    "median_ns": {
+      "adaptive": 2817414,
+      "compact": 5738193,
+      "direct": 3148268,
+      "journal": 5836059
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        3050969,
+        2987364,
+        2813864,
+        2729329,
+        2817414
+      ],
+      "compact": [
+        6238943,
+        5738193,
+        6124604,
+        5363838,
+        5665056
+      ],
+      "direct": [
+        3294340,
+        3175440,
+        3148268,
+        3088587,
+        2572939
+      ],
+      "journal": [
+        6156282,
+        6315602,
+        5836059,
+        5442515,
+        5501057
+      ]
+    },
+    "workload": "add-dst:value:new16"
+  },
+  {
+    "admission_ns": [
+      143730,
+      137450,
+      137059,
+      156528,
+      131149
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "cdb44b00284634e4673f9354448cf5d8aa635794574c9cf72030efdc6dd95c13:add-dst:value:new6"
+      ],
+      "reason": "frozen historical comparison",
+      "status": "CANDIDATE"
+    },
+    "control": "repeat",
+    "graph_digest_ns": [
+      131641,
+      126443,
+      125491,
+      148105,
+      123007
+    ],
+    "lookup_ns": [
+      12089,
+      11007,
+      11568,
+      8423,
+      8142
+    ],
+    "median_ns": {
+      "adaptive": 5882387,
+      "compact": 12260723,
+      "direct": 5509152,
+      "journal": 11902970
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        5755710,
+        6782230,
+        6081209,
+        5696591,
+        5882387
+      ],
+      "compact": [
+        12260723,
+        13190446,
+        11961987,
+        12519526,
+        11206694
+      ],
+      "direct": [
+        5454047,
+        6201490,
+        5979395,
+        5509152,
+        5440963
+      ],
+      "journal": [
+        11897854,
+        13090563,
+        12063391,
+        11596637,
+        11902970
+      ]
+    },
+    "workload": "add-dst:value:new6"
+  },
+  {
+    "admission_ns": [
+      130328,
+      117500,
+      131650,
+      158492,
+      126652
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [],
+      "reason": "profile/scope/graph mismatch",
+      "status": "UNKNOWN"
+    },
+    "control": "unknown",
+    "graph_digest_ns": [
+      121805,
+      111050,
+      126052,
+      150670,
+      119251
+    ],
+    "lookup_ns": [
+      8523,
+      6450,
+      5598,
+      7822,
+      7401
+    ],
+    "median_ns": {
+      "adaptive": 3899316,
+      "compact": 7991109,
+      "direct": 3846125,
+      "journal": 9250968
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        3899316,
+        5641746,
+        3763890,
+        3646432,
+        3976535
+      ],
+      "compact": [
+        7675118,
+        9815836,
+        7991109,
+        7660445,
+        9735776
+      ],
+      "direct": [
+        3846125,
+        3453645,
+        5380488,
+        5355551,
+        3395052
+      ],
+      "journal": [
+        9250968,
+        9677247,
+        7562688,
+        10132385,
+        7540629
+      ]
+    },
+    "workload": "add-dst:value:new11"
+  },
+  {
+    "admission_ns": [
+      173976,
+      145983,
+      173635,
+      141075,
+      158362
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "cdb44b00284634e4673f9354448cf5d8aa635794574c9cf72030efdc6dd95c13:add-dst:full:new16"
+      ],
+      "reason": "frozen historical comparison",
+      "status": "CANDIDATE"
+    },
+    "control": "repeat",
+    "graph_digest_ns": [
+      162999,
+      136939,
+      165172,
+      132552,
+      150520
+    ],
+    "lookup_ns": [
+      10977,
+      9044,
+      8463,
+      8523,
+      7842
+    ],
+    "median_ns": {
+      "adaptive": 4731915,
+      "compact": 8511895,
+      "direct": 4621889,
+      "journal": 8648519
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        4585389,
+        4738118,
+        4731915,
+        4713250,
+        5038681
+      ],
+      "compact": [
+        8220781,
+        8728146,
+        12356066,
+        7297873,
+        8511895
+      ],
+      "direct": [
+        5059905,
+        4621889,
+        4280705,
+        4532362,
+        5681746
+      ],
+      "journal": [
+        7330783,
+        8648519,
+        7466241,
+        8975484,
+        9484532
+      ]
+    },
+    "workload": "add-dst:full:new16"
+  },
+  {
+    "admission_ns": [
+      157670,
+      146714,
+      143890,
+      186955,
+      143249
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "cdb44b00284634e4673f9354448cf5d8aa635794574c9cf72030efdc6dd95c13:add-dst:full:new6"
+      ],
+      "reason": "frozen historical comparison",
+      "status": "CANDIDATE"
+    },
+    "control": "repeat",
+    "graph_digest_ns": [
+      147094,
+      137810,
+      135957,
+      179053,
+      137821
+    ],
+    "lookup_ns": [
+      10576,
+      8904,
+      7933,
+      7902,
+      5428
+    ],
+    "median_ns": {
+      "adaptive": 9135010,
+      "compact": 14703382,
+      "direct": 9575637,
+      "journal": 16167470
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        9339775,
+        9135010,
+        7940272,
+        7595399,
+        12512435
+      ],
+      "compact": [
+        16925314,
+        14173201,
+        14312455,
+        14703382,
+        17192964
+      ],
+      "direct": [
+        10047294,
+        9575637,
+        8318883,
+        9417412,
+        11102840
+      ],
+      "journal": [
+        20491316,
+        14595718,
+        14861538,
+        16534360,
+        16167470
+      ]
+    },
+    "workload": "add-dst:full:new6"
+  },
+  {
+    "admission_ns": [
+      150890,
+      175467,
+      212976,
+      428172,
+      150179
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [],
+      "reason": "profile/scope/graph mismatch",
+      "status": "UNKNOWN"
+    },
+    "control": "unknown",
+    "graph_digest_ns": [
+      141666,
+      167315,
+      204843,
+      419579,
+      142597
+    ],
+    "lookup_ns": [
+      9224,
+      8152,
+      8133,
+      8593,
+      7582
+    ],
+    "median_ns": {
+      "adaptive": 6455678,
+      "compact": 11705551,
+      "direct": 7396849,
+      "journal": 11444051
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        6460207,
+        6689787,
+        6455678,
+        6151164,
+        6425858
+      ],
+      "compact": [
+        15288999,
+        11076825,
+        11047314,
+        11705551,
+        13930303
+      ],
+      "direct": [
+        7396849,
+        6745920,
+        6305690,
+        9084603,
+        9099889
+      ],
+      "journal": [
+        10558075,
+        11444051,
+        11166282,
+        13988098,
+        23438444
+      ]
+    },
+    "workload": "add-dst:full:new11"
+  },
+  {
+    "admission_ns": [
+      660136,
+      619524,
+      586885,
+      629609,
+      634037
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "cdb44b00284634e4673f9354448cf5d8aa635794574c9cf72030efdc6dd95c13:rep-movs:value:new16"
+      ],
+      "reason": "frozen historical comparison",
+      "status": "CANDIDATE"
+    },
+    "control": "repeat",
+    "graph_digest_ns": [
+      648809,
+      611973,
+      580054,
+      621918,
+      626255
+    ],
+    "lookup_ns": [
+      11327,
+      7551,
+      6831,
+      7691,
+      7782
+    ],
+    "median_ns": {
+      "adaptive": 6858408,
+      "compact": 7176552,
+      "direct": 6277168,
+      "journal": 7132888
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        6844034,
+        7050349,
+        6805746,
+        6980479,
+        6858408
+      ],
+      "compact": [
+        7145249,
+        7213780,
+        7197362,
+        7176552,
+        7167536
+      ],
+      "direct": [
+        6346675,
+        6277168,
+        6154093,
+        6142971,
+        6394129
+      ],
+      "journal": [
+        7099933,
+        7132888,
+        7218379,
+        6994150,
+        7199474
+      ]
+    },
+    "workload": "rep-movs:value:new16"
+  },
+  {
+    "admission_ns": [
+      608508,
+      609509,
+      607646,
+      610381,
+      632975
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "cdb44b00284634e4673f9354448cf5d8aa635794574c9cf72030efdc6dd95c13:rep-movs:value:new6"
+      ],
+      "reason": "frozen historical comparison",
+      "status": "UNKNOWN"
+    },
+    "control": "repeat",
+    "graph_digest_ns": [
+      595498,
+      602208,
+      598733,
+      601777,
+      623170
+    ],
+    "lookup_ns": [
+      13010,
+      7301,
+      8913,
+      8604,
+      9805
+    ],
+    "median_ns": {
+      "adaptive": 18380563,
+      "compact": 20874350,
+      "direct": 17537910,
+      "journal": 20726593
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        18149120,
+        18959180,
+        18380563,
+        19878713,
+        17716484
+      ],
+      "compact": [
+        20362603,
+        20645360,
+        21244965,
+        20874350,
+        21316434
+      ],
+      "direct": [
+        17537910,
+        16794958,
+        17541084,
+        17335560,
+        22712252
+      ],
+      "journal": [
+        20726593,
+        20304576,
+        20188212,
+        21779800,
+        21492001
+      ]
+    },
+    "workload": "rep-movs:value:new6"
+  },
+  {
+    "admission_ns": [
+      665735,
+      631543,
+      591082,
+      647276,
+      615579
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [],
+      "reason": "profile/scope/graph mismatch",
+      "status": "UNKNOWN"
+    },
+    "control": "unknown",
+    "graph_digest_ns": [
+      655930,
+      623891,
+      583831,
+      638733,
+      607216
+    ],
+    "lookup_ns": [
+      9805,
+      7652,
+      7251,
+      8543,
+      8363
+    ],
+    "median_ns": {
+      "adaptive": 13491200,
+      "compact": 13307590,
+      "direct": 12662171,
+      "journal": 13177575
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        12790840,
+        13491200,
+        13623625,
+        18596322,
+        13231924
+      ],
+      "compact": [
+        13266990,
+        13305365,
+        13307590,
+        21551320,
+        21361856
+      ],
+      "direct": [
+        13625903,
+        12577217,
+        12703549,
+        12403061,
+        12662171
+      ],
+      "journal": [
+        13177575,
+        13031794,
+        12952022,
+        13932064,
+        14674436
+      ]
+    },
+    "workload": "rep-movs:value:new11"
+  },
+  {
+    "admission_ns": [
+      783314,
+      716633,
+      1031923,
+      922867,
+      797506
+    ],
+    "choice": {
+      "action": "journal",
+      "evidence": [
+        "cdb44b00284634e4673f9354448cf5d8aa635794574c9cf72030efdc6dd95c13:rep-movs:full:new16"
+      ],
+      "reason": "frozen historical comparison",
+      "status": "CANDIDATE"
+    },
+    "control": "repeat",
+    "graph_digest_ns": [
+      772498,
+      706498,
+      1020105,
+      912661,
+      787401
+    ],
+    "lookup_ns": [
+      10816,
+      10135,
+      11818,
+      10206,
+      10105
+    ],
+    "median_ns": {
+      "adaptive": 52559810,
+      "compact": 59390474,
+      "direct": 121435950,
+      "journal": 59448331
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        51323890,
+        50555743,
+        57203152,
+        62060088,
+        52559810
+      ],
+      "compact": [
+        49944313,
+        49613153,
+        77003539,
+        59390474,
+        74355276
+      ],
+      "direct": [
+        80295899,
+        83576911,
+        121435950,
+        123974080,
+        123318636
+      ],
+      "journal": [
+        51410285,
+        54005378,
+        72328236,
+        59617525,
+        59448331
+      ]
+    },
+    "workload": "rep-movs:full:new16"
+  },
+  {
+    "admission_ns": [
+      839309,
+      889166,
+      718475,
+      1215743,
+      749524
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [
+        "cdb44b00284634e4673f9354448cf5d8aa635794574c9cf72030efdc6dd95c13:rep-movs:full:new6"
+      ],
+      "reason": "frozen historical comparison",
+      "status": "UNKNOWN"
+    },
+    "control": "repeat",
+    "graph_digest_ns": [
+      828513,
+      880192,
+      708239,
+      1201081,
+      738807
+    ],
+    "lookup_ns": [
+      10796,
+      8974,
+      10236,
+      14662,
+      10717
+    ],
+    "median_ns": {
+      "adaptive": 136839909,
+      "compact": 170047138,
+      "direct": 145193675,
+      "journal": 104230779
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        203316086,
+        126203301,
+        132523056,
+        177764363,
+        136839909
+      ],
+      "compact": [
+        170276275,
+        136591912,
+        170047138,
+        184398075,
+        86283834
+      ],
+      "direct": [
+        145193675,
+        136564256,
+        173636507,
+        150373472,
+        122787877
+      ],
+      "journal": [
+        104230779,
+        97397080,
+        80332217,
+        192942428,
+        170955960
+      ]
+    },
+    "workload": "rep-movs:full:new6"
+  },
+  {
+    "admission_ns": [
+      6328548,
+      1219540,
+      1048379,
+      867051,
+      769964
+    ],
+    "choice": {
+      "action": "direct",
+      "evidence": [],
+      "reason": "profile/scope/graph mismatch",
+      "status": "UNKNOWN"
+    },
+    "control": "unknown",
+    "graph_digest_ns": [
+      6308377,
+      1208052,
+      1038113,
+      858328,
+      761651
+    ],
+    "lookup_ns": [
+      20171,
+      11488,
+      10266,
+      8723,
+      8313
+    ],
+    "median_ns": {
+      "adaptive": 130892380,
+      "compact": 91202129,
+      "direct": 112328079,
+      "journal": 117934658
+    },
+    "policy_digest": "a8270bd05a055714ba10028a97e4ef6f3b41fbde00fe866729a827ccf8d477c4",
+    "queries": 768,
+    "samples_ns": {
+      "adaptive": [
+        145189722,
+        156232076,
+        130892380,
+        76125541,
+        80848943
+      ],
+      "compact": [
+        105834961,
+        125082998,
+        91202129,
+        85110078,
+        59440286
+      ],
+      "direct": [
+        108083193,
+        156465457,
+        123827251,
+        73656601,
+        112328079
+      ],
+      "journal": [
+        133242587,
+        117934658,
+        151830174,
+        58292697,
+        58625702
+      ]
+    },
+    "workload": "rep-movs:full:new11"
+  }
+]
