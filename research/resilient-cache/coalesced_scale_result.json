@@ -1,0 +1,1208 @@
+[
+  {
+    "chain": 256,
+    "distinct_sources": 1,
+    "median_ns": 910305,
+    "memory": {
+      "baseline_bytes": 62952,
+      "peak_growth_bytes": 10752,
+      "retained_growth_bytes": 128
+    },
+    "samples_ns": [
+      926619,
+      846154,
+      938842,
+      910305,
+      906610
+    ],
+    "stats": {
+      "invalidated": 0,
+      "misses": 9
+    },
+    "variant": "direct"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 1,
+    "median_ns": 6944775,
+    "memory": {
+      "baseline_bytes": 22322,
+      "peak_growth_bytes": 1419,
+      "retained_growth_bytes": 739
+    },
+    "samples_ns": [
+      7115626,
+      3064074,
+      6839959,
+      7035431,
+      6944775
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "eager"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 1,
+    "median_ns": 6450720,
+    "memory": {
+      "baseline_bytes": 22322,
+      "peak_growth_bytes": 1793,
+      "retained_growth_bytes": 867
+    },
+    "samples_ns": [
+      6642915,
+      2286732,
+      6516817,
+      6450720,
+      2238216
+    ],
+    "stats": {
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "journal32"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 1,
+    "median_ns": 7226834,
+    "memory": {
+      "baseline_bytes": 24508,
+      "peak_growth_bytes": 1336,
+      "retained_growth_bytes": 739
+    },
+    "samples_ns": [
+      7438550,
+      7226834,
+      7360554,
+      3106824,
+      3209627
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "revision"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 1,
+    "median_ns": 7369943,
+    "memory": {
+      "baseline_bytes": 22388,
+      "peak_growth_bytes": 2213,
+      "retained_growth_bytes": 839
+    },
+    "samples_ns": [
+      7377811,
+      7424175,
+      7312505,
+      7315685,
+      7369943
+    ],
+    "stats": {
+      "coalesced": 511,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced8"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 1,
+    "median_ns": 7280731,
+    "memory": {
+      "baseline_bytes": 22380,
+      "peak_growth_bytes": 2213,
+      "retained_growth_bytes": 839
+    },
+    "samples_ns": [
+      7052928,
+      7280731,
+      7302087,
+      7405735,
+      7170655
+    ],
+    "stats": {
+      "coalesced": 511,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced32"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 8,
+    "median_ns": 598972,
+    "memory": {
+      "baseline_bytes": 64408,
+      "peak_growth_bytes": 10752,
+      "retained_growth_bytes": -1384
+    },
+    "samples_ns": [
+      598972,
+      585222,
+      684296,
+      668112,
+      585856
+    ],
+    "stats": {
+      "invalidated": 0,
+      "misses": 9
+    },
+    "variant": "direct"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 8,
+    "median_ns": 1800008,
+    "memory": {
+      "baseline_bytes": 22518,
+      "peak_growth_bytes": 1628,
+      "retained_growth_bytes": 740
+    },
+    "samples_ns": [
+      1673384,
+      1951276,
+      1800008,
+      1765311,
+      2064426
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "eager"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 8,
+    "median_ns": 1420698,
+    "memory": {
+      "baseline_bytes": 22518,
+      "peak_growth_bytes": 1796,
+      "retained_growth_bytes": 868
+    },
+    "samples_ns": [
+      1420698,
+      1390172,
+      1738533,
+      2193372,
+      1383328
+    ],
+    "stats": {
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "journal32"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 8,
+    "median_ns": 2337158,
+    "memory": {
+      "baseline_bytes": 24760,
+      "peak_growth_bytes": 1339,
+      "retained_growth_bytes": 740
+    },
+    "samples_ns": [
+      2337158,
+      2546271,
+      2873215,
+      2294963,
+      2331320
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "revision"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 8,
+    "median_ns": 3471272,
+    "memory": {
+      "baseline_bytes": 22616,
+      "peak_growth_bytes": 3729,
+      "retained_growth_bytes": 980
+    },
+    "samples_ns": [
+      3204733,
+      3235308,
+      3471272,
+      5509288,
+      3475183
+    ],
+    "stats": {
+      "coalesced": 504,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced8"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 8,
+    "median_ns": 3323383,
+    "memory": {
+      "baseline_bytes": 22616,
+      "peak_growth_bytes": 3673,
+      "retained_growth_bytes": 924
+    },
+    "samples_ns": [
+      3198074,
+      3268604,
+      4248174,
+      3585805,
+      3323383
+    ],
+    "stats": {
+      "coalesced": 504,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced32"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 64,
+    "median_ns": 939782,
+    "memory": {
+      "baseline_bytes": 76448,
+      "peak_growth_bytes": 10752,
+      "retained_growth_bytes": -13480
+    },
+    "samples_ns": [
+      943999,
+      939782,
+      803417,
+      950836,
+      598981
+    ],
+    "stats": {
+      "invalidated": 0,
+      "misses": 9
+    },
+    "variant": "direct"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 64,
+    "median_ns": 3085496,
+    "memory": {
+      "baseline_bytes": 25166,
+      "peak_growth_bytes": 5781,
+      "retained_growth_bytes": 747
+    },
+    "samples_ns": [
+      3085496,
+      3098239,
+      3064337,
+      1811319,
+      6213984
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "eager"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 64,
+    "median_ns": 5492944,
+    "memory": {
+      "baseline_bytes": 25166,
+      "peak_growth_bytes": 6169,
+      "retained_growth_bytes": 875
+    },
+    "samples_ns": [
+      2452691,
+      6617533,
+      6221087,
+      2489171,
+      5492944
+    ],
+    "stats": {
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "journal32"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 64,
+    "median_ns": 7090168,
+    "memory": {
+      "baseline_bytes": 27880,
+      "peak_growth_bytes": 5712,
+      "retained_growth_bytes": 747
+    },
+    "samples_ns": [
+      3648341,
+      7586226,
+      7072421,
+      7090168,
+      7284010
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "revision"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 64,
+    "median_ns": 13506524,
+    "memory": {
+      "baseline_bytes": 25304,
+      "peak_growth_bytes": 7728,
+      "retained_growth_bytes": 931
+    },
+    "samples_ns": [
+      10194534,
+      14331286,
+      13506524,
+      13648426,
+      9004844
+    ],
+    "stats": {
+      "history_evicted": 504,
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "coalesced8"
+  },
+  {
+    "chain": 256,
+    "distinct_sources": 64,
+    "median_ns": 22742942,
+    "memory": {
+      "baseline_bytes": 25304,
+      "peak_growth_bytes": 15593,
+      "retained_growth_bytes": 1275
+    },
+    "samples_ns": [
+      12917379,
+      25018278,
+      16805563,
+      24825121,
+      22742942
+    ],
+    "stats": {
+      "history_evicted": 480,
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "coalesced32"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 1,
+    "median_ns": 2387891,
+    "memory": {
+      "baseline_bytes": 248160,
+      "peak_growth_bytes": 41472,
+      "retained_growth_bytes": 128
+    },
+    "samples_ns": [
+      2387891,
+      2409128,
+      2345226,
+      2380239,
+      6344988
+    ],
+    "stats": {
+      "invalidated": 0,
+      "misses": 9
+    },
+    "variant": "direct"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 1,
+    "median_ns": 3596570,
+    "memory": {
+      "baseline_bytes": 161586,
+      "peak_growth_bytes": 2107,
+      "retained_growth_bytes": 835
+    },
+    "samples_ns": [
+      7696964,
+      3596570,
+      3573240,
+      3593845,
+      7295061
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "eager"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 1,
+    "median_ns": 5845847,
+    "memory": {
+      "baseline_bytes": 161586,
+      "peak_growth_bytes": 2621,
+      "retained_growth_bytes": 963
+    },
+    "samples_ns": [
+      5419095,
+      5845847,
+      5598457,
+      9602665,
+      13449273
+    ],
+    "stats": {
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "journal32"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 1,
+    "median_ns": 9729140,
+    "memory": {
+      "baseline_bytes": 169940,
+      "peak_growth_bytes": 2060,
+      "retained_growth_bytes": 835
+    },
+    "samples_ns": [
+      21710107,
+      9729140,
+      9327062,
+      9290861,
+      17213363
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "revision"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 1,
+    "median_ns": 3636276,
+    "memory": {
+      "baseline_bytes": 161724,
+      "peak_growth_bytes": 2441,
+      "retained_growth_bytes": 935
+    },
+    "samples_ns": [
+      7699805,
+      3789031,
+      3581284,
+      3636276,
+      3295653
+    ],
+    "stats": {
+      "coalesced": 511,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced8"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 1,
+    "median_ns": 7695213,
+    "memory": {
+      "baseline_bytes": 161724,
+      "peak_growth_bytes": 2441,
+      "retained_growth_bytes": 935
+    },
+    "samples_ns": [
+      7889379,
+      3785522,
+      3713558,
+      7789508,
+      7695213
+    ],
+    "stats": {
+      "coalesced": 511,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced32"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 8,
+    "median_ns": 2282481,
+    "memory": {
+      "baseline_bytes": 249672,
+      "peak_growth_bytes": 41472,
+      "retained_growth_bytes": -1384
+    },
+    "samples_ns": [
+      2107703,
+      2282481,
+      1728749,
+      2332936,
+      2495512
+    ],
+    "stats": {
+      "invalidated": 0,
+      "misses": 9
+    },
+    "variant": "direct"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 8,
+    "median_ns": 3506510,
+    "memory": {
+      "baseline_bytes": 161838,
+      "peak_growth_bytes": 3044,
+      "retained_growth_bytes": 836
+    },
+    "samples_ns": [
+      3266465,
+      3463350,
+      3506510,
+      3674191,
+      7744206
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "eager"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 8,
+    "median_ns": 5438658,
+    "memory": {
+      "baseline_bytes": 161838,
+      "peak_growth_bytes": 2624,
+      "retained_growth_bytes": 964
+    },
+    "samples_ns": [
+      5438658,
+      5329114,
+      3595492,
+      5701974,
+      5628869
+    ],
+    "stats": {
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "journal32"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 8,
+    "median_ns": 16571632,
+    "memory": {
+      "baseline_bytes": 170248,
+      "peak_growth_bytes": 2324,
+      "retained_growth_bytes": 836
+    },
+    "samples_ns": [
+      9175436,
+      22224811,
+      16571632,
+      10201854,
+      21293906
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "revision"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 8,
+    "median_ns": 5747571,
+    "memory": {
+      "baseline_bytes": 161976,
+      "peak_growth_bytes": 4629,
+      "retained_growth_bytes": 1020
+    },
+    "samples_ns": [
+      5747571,
+      9694520,
+      3486823,
+      8329719,
+      5572027
+    ],
+    "stats": {
+      "coalesced": 504,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced8"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 8,
+    "median_ns": 5521992,
+    "memory": {
+      "baseline_bytes": 161976,
+      "peak_growth_bytes": 4629,
+      "retained_growth_bytes": 1020
+    },
+    "samples_ns": [
+      5248382,
+      10377840,
+      3885328,
+      5521992,
+      5525946
+    ],
+    "stats": {
+      "coalesced": 504,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced32"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 64,
+    "median_ns": 5676124,
+    "memory": {
+      "baseline_bytes": 261768,
+      "peak_growth_bytes": 41472,
+      "retained_growth_bytes": -13480
+    },
+    "samples_ns": [
+      6561320,
+      6706718,
+      5676124,
+      1464747,
+      1514485
+    ],
+    "stats": {
+      "invalidated": 0,
+      "misses": 9
+    },
+    "variant": "direct"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 64,
+    "median_ns": 7815931,
+    "memory": {
+      "baseline_bytes": 163854,
+      "peak_growth_bytes": 12957,
+      "retained_growth_bytes": 843
+    },
+    "samples_ns": [
+      7959067,
+      7815931,
+      7910470,
+      2231291,
+      2164861
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "eager"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 64,
+    "median_ns": 5589024,
+    "memory": {
+      "baseline_bytes": 163854,
+      "peak_growth_bytes": 13653,
+      "retained_growth_bytes": 971
+    },
+    "samples_ns": [
+      5589024,
+      14011455,
+      9646825,
+      3269630,
+      3199565
+    ],
+    "stats": {
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "journal32"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 64,
+    "median_ns": 15658300,
+    "memory": {
+      "baseline_bytes": 172712,
+      "peak_growth_bytes": 13092,
+      "retained_growth_bytes": 843
+    },
+    "samples_ns": [
+      9758944,
+      21988067,
+      15719034,
+      15658300,
+      7570487
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "revision"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 64,
+    "median_ns": 17637701,
+    "memory": {
+      "baseline_bytes": 163992,
+      "peak_growth_bytes": 14376,
+      "retained_growth_bytes": 1027
+    },
+    "samples_ns": [
+      21588428,
+      21724231,
+      17637701,
+      5515018,
+      5529106
+    ],
+    "stats": {
+      "history_evicted": 504,
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "coalesced8"
+  },
+  {
+    "chain": 1024,
+    "distinct_sources": 64,
+    "median_ns": 15974017,
+    "memory": {
+      "baseline_bytes": 163992,
+      "peak_growth_bytes": 22185,
+      "retained_growth_bytes": 1315
+    },
+    "samples_ns": [
+      15974017,
+      33466623,
+      22043305,
+      9784417,
+      9773555
+    ],
+    "stats": {
+      "history_evicted": 480,
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "coalesced32"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 1,
+    "median_ns": 5758126,
+    "memory": {
+      "baseline_bytes": 989536,
+      "peak_growth_bytes": 164352,
+      "retained_growth_bytes": 128
+    },
+    "samples_ns": [
+      7607791,
+      8307450,
+      5758126,
+      5570321,
+      5444622
+    ],
+    "stats": {
+      "invalidated": 0,
+      "misses": 9
+    },
+    "variant": "direct"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 1,
+    "median_ns": 7738564,
+    "memory": {
+      "baseline_bytes": 1503090,
+      "peak_growth_bytes": 5193,
+      "retained_growth_bytes": 1219
+    },
+    "samples_ns": [
+      8940935,
+      7738564,
+      9066848,
+      4903014,
+      4910830
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "eager"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 1,
+    "median_ns": 28838050,
+    "memory": {
+      "baseline_bytes": 1503090,
+      "peak_growth_bytes": 6221,
+      "retained_growth_bytes": 1347
+    },
+    "samples_ns": [
+      48889821,
+      25874063,
+      30014413,
+      20560310,
+      28838050
+    ],
+    "stats": {
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "journal32"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 1,
+    "median_ns": 42289919,
+    "memory": {
+      "baseline_bytes": 1536020,
+      "peak_growth_bytes": 5252,
+      "retained_growth_bytes": 1219
+    },
+    "samples_ns": [
+      42289919,
+      43692378,
+      37612857,
+      57017323,
+      38325874
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "revision"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 1,
+    "median_ns": 3876457,
+    "memory": {
+      "baseline_bytes": 1503228,
+      "peak_growth_bytes": 5560,
+      "retained_growth_bytes": 1319
+    },
+    "samples_ns": [
+      14353247,
+      5843274,
+      3747250,
+      3876457,
+      3685366
+    ],
+    "stats": {
+      "coalesced": 511,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced8"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 1,
+    "median_ns": 4183072,
+    "memory": {
+      "baseline_bytes": 1503228,
+      "peak_growth_bytes": 5560,
+      "retained_growth_bytes": 1319
+    },
+    "samples_ns": [
+      13862838,
+      6324758,
+      4183072,
+      3707219,
+      3750575
+    ],
+    "stats": {
+      "coalesced": 511,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced32"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 8,
+    "median_ns": 6636609,
+    "memory": {
+      "baseline_bytes": 991048,
+      "peak_growth_bytes": 164352,
+      "retained_growth_bytes": -1384
+    },
+    "samples_ns": [
+      7682784,
+      8202094,
+      5998146,
+      6636609,
+      5960781
+    ],
+    "stats": {
+      "invalidated": 0,
+      "misses": 9
+    },
+    "variant": "direct"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 8,
+    "median_ns": 5413341,
+    "memory": {
+      "baseline_bytes": 1503342,
+      "peak_growth_bytes": 8636,
+      "retained_growth_bytes": 1220
+    },
+    "samples_ns": [
+      7578250,
+      7637253,
+      5388114,
+      5413341,
+      4696490
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "eager"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 8,
+    "median_ns": 28630314,
+    "memory": {
+      "baseline_bytes": 1503342,
+      "peak_growth_bytes": 6508,
+      "retained_growth_bytes": 1348
+    },
+    "samples_ns": [
+      28630314,
+      29124876,
+      34636374,
+      19014669,
+      19113672
+    ],
+    "stats": {
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "journal32"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 8,
+    "median_ns": 42464784,
+    "memory": {
+      "baseline_bytes": 1536328,
+      "peak_growth_bytes": 6380,
+      "retained_growth_bytes": 1220
+    },
+    "samples_ns": [
+      43519856,
+      42464784,
+      50859284,
+      36108158,
+      36634582
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "revision"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 8,
+    "median_ns": 5702638,
+    "memory": {
+      "baseline_bytes": 1503480,
+      "peak_growth_bytes": 8333,
+      "retained_growth_bytes": 1460
+    },
+    "samples_ns": [
+      8027769,
+      8316519,
+      5149108,
+      5533676,
+      5702638
+    ],
+    "stats": {
+      "coalesced": 504,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced8"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 8,
+    "median_ns": 6453534,
+    "memory": {
+      "baseline_bytes": 1503480,
+      "peak_growth_bytes": 8277,
+      "retained_growth_bytes": 1404
+    },
+    "samples_ns": [
+      8454311,
+      8260853,
+      5047493,
+      6453534,
+      5812028
+    ],
+    "stats": {
+      "coalesced": 504,
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "coalesced32"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 64,
+    "median_ns": 5931914,
+    "memory": {
+      "baseline_bytes": 1003144,
+      "peak_growth_bytes": 164352,
+      "retained_growth_bytes": -13480
+    },
+    "samples_ns": [
+      8233983,
+      5931914,
+      5876385,
+      7219597,
+      5581841
+    ],
+    "stats": {
+      "invalidated": 0,
+      "misses": 9
+    },
+    "variant": "direct"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 64,
+    "median_ns": 4867627,
+    "memory": {
+      "baseline_bytes": 1509518,
+      "peak_growth_bytes": 41877,
+      "retained_growth_bytes": 1227
+    },
+    "samples_ns": [
+      4733728,
+      5242169,
+      5142801,
+      4643147,
+      4867627
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "eager"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 64,
+    "median_ns": 17697332,
+    "memory": {
+      "baseline_bytes": 1509518,
+      "peak_growth_bytes": 43365,
+      "retained_growth_bytes": 1355
+    },
+    "samples_ns": [
+      16326909,
+      24414399,
+      24119162,
+      17305028,
+      17697332
+    ],
+    "stats": {
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "journal32"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 64,
+    "median_ns": 35772397,
+    "memory": {
+      "baseline_bytes": 1542952,
+      "peak_growth_bytes": 42396,
+      "retained_growth_bytes": 1227
+    },
+    "samples_ns": [
+      34755109,
+      37179821,
+      35772397,
+      41770746,
+      32588695
+    ],
+    "stats": {
+      "hits": 8,
+      "misses": 1
+    },
+    "variant": "revision"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 64,
+    "median_ns": 27813595,
+    "memory": {
+      "baseline_bytes": 1509656,
+      "peak_growth_bytes": 43828,
+      "retained_growth_bytes": 1411
+    },
+    "samples_ns": [
+      32343551,
+      31243297,
+      27813595,
+      19899838,
+      19515889
+    ],
+    "stats": {
+      "history_evicted": 504,
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "coalesced8"
+  },
+  {
+    "chain": 4096,
+    "distinct_sources": 64,
+    "median_ns": 38996634,
+    "memory": {
+      "baseline_bytes": 1509656,
+      "peak_growth_bytes": 48693,
+      "retained_growth_bytes": 1755
+    },
+    "samples_ns": [
+      24584047,
+      41452873,
+      44646942,
+      38996634,
+      24322626
+    ],
+    "stats": {
+      "history_evicted": 480,
+      "misses": 9,
+      "rollover": 8
+    },
+    "variant": "coalesced32"
+  }
+]
