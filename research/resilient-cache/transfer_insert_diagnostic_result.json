@@ -1,0 +1,12 @@
+{
+  "batch": {
+    "execute_ns": 23128685,
+    "insert_ns": 3276311761,
+    "total_ns": 3468826600
+  },
+  "row": {
+    "execute_ns": 29248022,
+    "insert_ns": 5092984045,
+    "total_ns": 5286580526
+  }
+}
