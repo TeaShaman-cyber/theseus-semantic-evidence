@@ -1,0 +1,1808 @@
+{
+  "checks": {
+    "boundary": 7890,
+    "memory": 1818,
+    "timed": 7272
+  },
+  "memory_sha256": "d407f4dcde9b6c67d7f2fea24df936504d4ba55fec65585287244c122b88957c",
+  "profile": [
+    {
+      "calls": 606,
+      "cumulative_s": 2.758834191,
+      "file": "workspace_pipeline.py",
+      "function": "analyze_path",
+      "line": 102,
+      "self_s": 0.061298776000000006
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 1.03117331,
+      "file": "workspace_pipeline.py",
+      "function": "analyze_typed",
+      "line": 10,
+      "self_s": 0.08804165300000001
+    },
+    {
+      "calls": 6538,
+      "cumulative_s": 0.862243105,
+      "file": "workspace_pipeline.py",
+      "function": "record",
+      "line": 157,
+      "self_s": 0.029982258
+    },
+    {
+      "calls": 13076,
+      "cumulative_s": 0.7994325090000001,
+      "file": "workspace_pipeline.py",
+      "function": "closure",
+      "line": 142,
+      "self_s": 0.41941072
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.674941204,
+      "file": "workspace_pipeline.py",
+      "function": "<dictcomp>",
+      "line": 168,
+      "self_s": 0.25184912400000004
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.531518412,
+      "file": "workspace_replay.py",
+      "function": "run",
+      "line": 15,
+      "self_s": 0.049216621
+    },
+    {
+      "calls": 394182,
+      "cumulative_s": 0.256902161,
+      "file": "~",
+      "function": "<built-in method builtins.sorted>",
+      "line": 0,
+      "self_s": 0.14840081500000002
+    },
+    {
+      "calls": 18814,
+      "cumulative_s": 0.187626394,
+      "file": "workspace_replay.py",
+      "function": "put",
+      "line": 21,
+      "self_s": 0.009071191000000001
+    },
+    {
+      "calls": 18814,
+      "cumulative_s": 0.17855520300000002,
+      "file": "working_memory.py",
+      "function": "write_int",
+      "line": 34,
+      "self_s": 0.030511267
+    },
+    {
+      "calls": 5932,
+      "cumulative_s": 0.16227844400000002,
+      "file": "workspace_pipeline.py",
+      "function": "closure",
+      "line": 81,
+      "self_s": 0.083194289
+    },
+    {
+      "calls": 22378,
+      "cumulative_s": 0.148778512,
+      "file": "working_memory.py",
+      "function": "read_int",
+      "line": 19,
+      "self_s": 0.019016445
+    },
+    {
+      "calls": 51028,
+      "cumulative_s": 0.128129926,
+      "file": "~",
+      "function": "<built-in method builtins.all>",
+      "line": 0,
+      "self_s": 0.046792573000000004
+    },
+    {
+      "calls": 22378,
+      "cumulative_s": 0.126995773,
+      "file": "working_memory.py",
+      "function": "read",
+      "line": 15,
+      "self_s": 0.043058172000000006
+    },
+    {
+      "calls": 1181580,
+      "cumulative_s": 0.12292022400000001,
+      "file": "~",
+      "function": "<method 'get' of 'dict' objects>",
+      "line": 0,
+      "self_s": 0.12292022400000001
+    },
+    {
+      "calls": 10146,
+      "cumulative_s": 0.121961125,
+      "file": "workspace_replay.py",
+      "function": "<listcomp>",
+      "line": 66,
+      "self_s": 0.007769786000000001
+    },
+    {
+      "calls": 14316,
+      "cumulative_s": 0.114998346,
+      "file": "workspace_replay.py",
+      "function": "get",
+      "line": 24,
+      "self_s": 0.005021282
+    },
+    {
+      "calls": 18478,
+      "cumulative_s": 0.11463020500000001,
+      "file": "workspace_replay.py",
+      "function": "read",
+      "line": 28,
+      "self_s": 0.015032371000000001
+    },
+    {
+      "calls": 72848,
+      "cumulative_s": 0.111242698,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 168,
+      "self_s": 0.111242698
+    },
+    {
+      "calls": 72848,
+      "cumulative_s": 0.10995254,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 170,
+      "self_s": 0.10995254
+    },
+    {
+      "calls": 9766,
+      "cumulative_s": 0.10600062,
+      "file": "workspace_replay.py",
+      "function": "write",
+      "line": 33,
+      "self_s": 0.007579794000000001
+    },
+    {
+      "calls": 18814,
+      "cumulative_s": 0.10577077500000001,
+      "file": "working_memory.py",
+      "function": "write",
+      "line": 24,
+      "self_s": 0.042155448000000005
+    },
+    {
+      "calls": 44490,
+      "cumulative_s": 0.093909056,
+      "file": "workspace_pipeline.py",
+      "function": "node",
+      "line": 38,
+      "self_s": 0.038841584000000005
+    },
+    {
+      "calls": 60006,
+      "cumulative_s": 0.093831888,
+      "file": "working_memory.py",
+      "function": "_range",
+      "line": 11,
+      "self_s": 0.036700047
+    },
+    {
+      "calls": 72848,
+      "cumulative_s": 0.092612857,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 169,
+      "self_s": 0.092612857
+    },
+    {
+      "calls": 7850,
+      "cumulative_s": 0.09230890400000001,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 80,
+      "self_s": 0.011015042000000001
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.083134175,
+      "file": "workspace_replay.py",
+      "function": "digest",
+      "line": 10,
+      "self_s": 0.0027989900000000003
+    },
+    {
+      "calls": 496758,
+      "cumulative_s": 0.076751871,
+      "file": "~",
+      "function": "<method 'extend' of 'list' objects>",
+      "line": 0,
+      "self_s": 0.076751871
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.072451343,
+      "file": "__init__.py",
+      "function": "dumps",
+      "line": 183,
+      "self_s": 0.002866692
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.068602367,
+      "file": "encoder.py",
+      "function": "encode",
+      "line": 183,
+      "self_s": 0.0027298170000000003
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.065170565,
+      "file": "encoder.py",
+      "function": "iterencode",
+      "line": 205,
+      "self_s": 0.065170565
+    },
+    {
+      "calls": 23632,
+      "cumulative_s": 0.055237769000000006,
+      "file": "~",
+      "function": "<built-in method builtins.any>",
+      "line": 0,
+      "self_s": 0.020149892000000003
+    },
+    {
+      "calls": 60006,
+      "cumulative_s": 0.050458236000000004,
+      "file": "access.py",
+      "function": "contains_byte_range",
+      "line": 38,
+      "self_s": 0.037395572
+    },
+    {
+      "calls": 127642,
+      "cumulative_s": 0.048747146000000005,
+      "file": "working_memory.py",
+      "function": "<genexpr>",
+      "line": 17,
+      "self_s": 0.037232861
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.043331566,
+      "file": "workspace_replay.py",
+      "function": "result",
+      "line": 36,
+      "self_s": 0.0021345360000000002
+    },
+    {
+      "calls": 333400,
+      "cumulative_s": 0.040261462000000005,
+      "file": "~",
+      "function": "<method 'add' of 'set' objects>",
+      "line": 0,
+      "self_s": 0.040261462000000005
+    },
+    {
+      "calls": 251152,
+      "cumulative_s": 0.038249782,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 141,
+      "self_s": 0.037977438
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.034659494,
+      "file": "byte_origin.py",
+      "function": "origins",
+      "line": 6,
+      "self_s": 0.011987263000000001
+    },
+    {
+      "calls": 261154,
+      "cumulative_s": 0.031221575,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 40,
+      "self_s": 0.031221575
+    },
+    {
+      "calls": 7850,
+      "cumulative_s": 0.030988103000000003,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 71,
+      "self_s": 0.007435911000000001
+    },
+    {
+      "calls": 333562,
+      "cumulative_s": 0.027162308000000003,
+      "file": "~",
+      "function": "<method 'pop' of 'list' objects>",
+      "line": 0,
+      "self_s": 0.027162308000000003
+    },
+    {
+      "calls": 78760,
+      "cumulative_s": 0.026484387,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 153,
+      "self_s": 0.026484387
+    },
+    {
+      "calls": 54356,
+      "cumulative_s": 0.024291358000000002,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 152,
+      "self_s": 0.024291358000000002
+    },
+    {
+      "calls": 13796,
+      "cumulative_s": 0.024090213000000003,
+      "file": "workspace_pipeline.py",
+      "function": "read",
+      "line": 30,
+      "self_s": 0.012760603
+    },
+    {
+      "calls": 21080,
+      "cumulative_s": 0.023960719000000002,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 155,
+      "self_s": 0.023960719000000002
+    },
+    {
+      "calls": 13076,
+      "cumulative_s": 0.022673910000000002,
+      "file": "workspace_pipeline.py",
+      "function": "<setcomp>",
+      "line": 150,
+      "self_s": 0.022673910000000002
+    },
+    {
+      "calls": 96764,
+      "cumulative_s": 0.021874811,
+      "file": "working_memory.py",
+      "function": "<genexpr>",
+      "line": 26,
+      "self_s": 0.021874811
+    },
+    {
+      "calls": 72848,
+      "cumulative_s": 0.020950337000000003,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 171,
+      "self_s": 0.020950337000000003
+    },
+    {
+      "calls": 23000,
+      "cumulative_s": 0.019287163,
+      "file": "workspace_pipeline.py",
+      "function": "union",
+      "line": 43,
+      "self_s": 0.009042524
+    },
+    {
+      "calls": 9766,
+      "cumulative_s": 0.019184307,
+      "file": "workspace_pipeline.py",
+      "function": "write",
+      "line": 34,
+      "self_s": 0.018351047000000002
+    },
+    {
+      "calls": 9766,
+      "cumulative_s": 0.019077019,
+      "file": "workspace_pipeline.py",
+      "function": "write",
+      "line": 116,
+      "self_s": 0.019077019
+    },
+    {
+      "calls": 13076,
+      "cumulative_s": 0.018345224,
+      "file": "workspace_pipeline.py",
+      "function": "<setcomp>",
+      "line": 151,
+      "self_s": 0.018345224
+    },
+    {
+      "calls": 13436,
+      "cumulative_s": 0.016233269,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 154,
+      "self_s": 0.016233269
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.013738139000000002,
+      "file": "workspace_replay.py",
+      "function": "<dictcomp>",
+      "line": 41,
+      "self_s": 0.0012865700000000001
+    },
+    {
+      "calls": 22394,
+      "cumulative_s": 0.013514950000000001,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 78,
+      "self_s": 0.013514950000000001
+    },
+    {
+      "calls": 60006,
+      "cumulative_s": 0.013062664000000002,
+      "file": "access.py",
+      "function": "capacity",
+      "line": 34,
+      "self_s": 0.013062664000000002
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.012522001000000001,
+      "file": "workspace_replay.py",
+      "function": "<dictcomp>",
+      "line": 40,
+      "self_s": 0.0011090120000000001
+    },
+    {
+      "calls": 2386,
+      "cumulative_s": 0.011868430000000001,
+      "file": "workspace_pipeline.py",
+      "function": "read",
+      "line": 113,
+      "self_s": 0.005444832
+    },
+    {
+      "calls": 35592,
+      "cumulative_s": 0.011865996,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 162,
+      "self_s": 0.011865996
+    },
+    {
+      "calls": 6538,
+      "cumulative_s": 0.010440697,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 159,
+      "self_s": 0.010440697
+    },
+    {
+      "calls": 23000,
+      "cumulative_s": 0.009669759,
+      "file": "~",
+      "function": "<method 'union' of 'set' objects>",
+      "line": 0,
+      "self_s": 0.009669759
+    },
+    {
+      "calls": 16378,
+      "cumulative_s": 0.009548023000000001,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 90,
+      "self_s": 0.009548023000000001
+    },
+    {
+      "calls": 10014,
+      "cumulative_s": 0.009124011000000001,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 33,
+      "self_s": 0.009124011000000001
+    },
+    {
+      "calls": 5932,
+      "cumulative_s": 0.008349093,
+      "file": "workspace_pipeline.py",
+      "function": "<setcomp>",
+      "line": 87,
+      "self_s": 0.008349093
+    },
+    {
+      "calls": 26572,
+      "cumulative_s": 0.00798359,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 89,
+      "self_s": 0.00798359
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.007466347000000001,
+      "file": "<string>",
+      "function": "__init__",
+      "line": 2,
+      "self_s": 0.001682555
+    },
+    {
+      "calls": 5932,
+      "cumulative_s": 0.006684136,
+      "file": "workspace_pipeline.py",
+      "function": "<setcomp>",
+      "line": 88,
+      "self_s": 0.006684136
+    },
+    {
+      "calls": 60006,
+      "cumulative_s": 0.006673605,
+      "file": "~",
+      "function": "<method 'get' of 'mappingproxy' objects>",
+      "line": 0,
+      "self_s": 0.006673605
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.006447822000000001,
+      "file": "~",
+      "function": "<built-in method _hashlib.openssl_sha256>",
+      "line": 0,
+      "self_s": 0.006447822000000001
+    },
+    {
+      "calls": 2386,
+      "cumulative_s": 0.006423598,
+      "file": "workspace_pipeline.py",
+      "function": "<setcomp>",
+      "line": 115,
+      "self_s": 0.006423598
+    },
+    {
+      "calls": 23718,
+      "cumulative_s": 0.0058865490000000005,
+      "file": "~",
+      "function": "<method 'to_bytes' of 'int' objects>",
+      "line": 0,
+      "self_s": 0.0058865490000000005
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.005788991,
+      "file": "workspace_replay.py",
+      "function": "<dictcomp>",
+      "line": 18,
+      "self_s": 0.001998892
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.005783792,
+      "file": "memory.py",
+      "function": "__post_init__",
+      "line": 31,
+      "self_s": 0.004724942
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.005684548,
+      "file": "workspace_pipeline.py",
+      "function": "<dictcomp>",
+      "line": 110,
+      "self_s": 0.005684548
+    },
+    {
+      "calls": 11038,
+      "cumulative_s": 0.005371502,
+      "file": "byte_origin.py",
+      "function": "<genexpr>",
+      "line": 7,
+      "self_s": 0.005371502
+    },
+    {
+      "calls": 9580,
+      "cumulative_s": 0.0051115710000000005,
+      "file": "byte_origin.py",
+      "function": "<genexpr>",
+      "line": 34,
+      "self_s": 0.004567610000000001
+    },
+    {
+      "calls": 18814,
+      "cumulative_s": 0.004788321,
+      "file": "~",
+      "function": "<method 'bit_length' of 'int' objects>",
+      "line": 0,
+      "self_s": 0.004788321
+    },
+    {
+      "calls": 50166,
+      "cumulative_s": 0.004694003,
+      "file": "~",
+      "function": "<built-in method builtins.len>",
+      "line": 0,
+      "self_s": 0.004694003
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.004241704000000001,
+      "file": "workspace_pipeline.py",
+      "function": "<dictcomp>",
+      "line": 107,
+      "self_s": 0.004241704000000001
+    },
+    {
+      "calls": 11480,
+      "cumulative_s": 0.004034971,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 164,
+      "self_s": 0.004034971
+    },
+    {
+      "calls": 666,
+      "cumulative_s": 0.0040308850000000005,
+      "file": "workspace_pipeline.py",
+      "function": "<dictcomp>",
+      "line": 50,
+      "self_s": 0.0040308850000000005
+    },
+    {
+      "calls": 7850,
+      "cumulative_s": 0.004002595,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 135,
+      "self_s": 0.004002595
+    },
+    {
+      "calls": 666,
+      "cumulative_s": 0.003838333,
+      "file": "workspace_pipeline.py",
+      "function": "<dictcomp>",
+      "line": 120,
+      "self_s": 0.003838333
+    },
+    {
+      "calls": 22262,
+      "cumulative_s": 0.0034471650000000003,
+      "file": "~",
+      "function": "<method 'append' of 'list' objects>",
+      "line": 0,
+      "self_s": 0.0034471650000000003
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.0032961500000000003,
+      "file": "workspace_pipeline.py",
+      "function": "<dictcomp>",
+      "line": 15,
+      "self_s": 0.0030444450000000002
+    },
+    {
+      "calls": 22378,
+      "cumulative_s": 0.0027662940000000003,
+      "file": "~",
+      "function": "<built-in method from_bytes>",
+      "line": 0,
+      "self_s": 0.0027662940000000003
+    },
+    {
+      "calls": 6888,
+      "cumulative_s": 0.002729993,
+      "file": "byte_origin.py",
+      "function": "<genexpr>",
+      "line": 17,
+      "self_s": 0.002729993
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.0025667660000000003,
+      "file": "workspace_pipeline.py",
+      "function": "<dictcomp>",
+      "line": 111,
+      "self_s": 0.0025667660000000003
+    },
+    {
+      "calls": 3782,
+      "cumulative_s": 0.002205599,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 32,
+      "self_s": 0.002205599
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.002089739,
+      "file": "working_memory.py",
+      "function": "__init__",
+      "line": 6,
+      "self_s": 0.002089739
+    },
+    {
+      "calls": 11480,
+      "cumulative_s": 0.001859465,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 94,
+      "self_s": 0.001859465
+    },
+    {
+      "calls": 1818,
+      "cumulative_s": 0.001714828,
+      "file": "access.py",
+      "function": "__post_init__",
+      "line": 24,
+      "self_s": 0.001714828
+    },
+    {
+      "calls": 2296,
+      "cumulative_s": 0.0015566900000000001,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 133,
+      "self_s": 0.0015566900000000001
+    },
+    {
+      "calls": 7750,
+      "cumulative_s": 0.0014582290000000001,
+      "file": "~",
+      "function": "<built-in method builtins.isinstance>",
+      "line": 0,
+      "self_s": 0.0014582290000000001
+    },
+    {
+      "calls": 11506,
+      "cumulative_s": 0.0014375050000000002,
+      "file": "~",
+      "function": "<method 'items' of 'dict' objects>",
+      "line": 0,
+      "self_s": 0.0014375050000000002
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.001376709,
+      "file": "workspace_pipeline.py",
+      "function": "<dictcomp>",
+      "line": 99,
+      "self_s": 0.001376709
+    },
+    {
+      "calls": 1344,
+      "cumulative_s": 0.0013062610000000002,
+      "file": "workspace_replay.py",
+      "function": "<genexpr>",
+      "line": 94,
+      "self_s": 0.000465241
+    },
+    {
+      "calls": 5312,
+      "cumulative_s": 0.001250693,
+      "file": "~",
+      "function": "<method 'setdefault' of 'dict' objects>",
+      "line": 0,
+      "self_s": 0.001250693
+    },
+    {
+      "calls": 1792,
+      "cumulative_s": 0.00117909,
+      "file": "workspace_replay.py",
+      "function": "signed",
+      "line": 42,
+      "self_s": 0.00117909
+    },
+    {
+      "calls": 1916,
+      "cumulative_s": 0.001087422,
+      "file": "byte_origin.py",
+      "function": "<listcomp>",
+      "line": 36,
+      "self_s": 0.001087422
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.0009822840000000002,
+      "file": "encoder.py",
+      "function": "__init__",
+      "line": 105,
+      "self_s": 0.0009822840000000002
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.0009594450000000001,
+      "file": "~",
+      "function": "<method 'hexdigest' of '_hashlib.HASH' objects>",
+      "line": 0,
+      "self_s": 0.0009594450000000001
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.0009178060000000001,
+      "file": "byte_origin.py",
+      "function": "<dictcomp>",
+      "line": 10,
+      "self_s": 0.0009178060000000001
+    },
+    {
+      "calls": 3030,
+      "cumulative_s": 0.000622908,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 165,
+      "self_s": 0.000622908
+    },
+    {
+      "calls": 4242,
+      "cumulative_s": 0.000614072,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 25,
+      "self_s": 0.000614072
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.000580235,
+      "file": "workspace_pipeline.py",
+      "function": "<dictcomp>",
+      "line": 19,
+      "self_s": 0.000580235
+    },
+    {
+      "calls": 3030,
+      "cumulative_s": 0.00057488,
+      "file": "workspace_pipeline.py",
+      "function": "<genexpr>",
+      "line": 95,
+      "self_s": 0.00057488
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.000476575,
+      "file": "~",
+      "function": "<method 'encode' of 'str' objects>",
+      "line": 0,
+      "self_s": 0.000476575
+    },
+    {
+      "calls": 760,
+      "cumulative_s": 0.00044588500000000003,
+      "file": "workspace_pipeline.py",
+      "function": "<listcomp>",
+      "line": 75,
+      "self_s": 0.00044588500000000003
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.000374142,
+      "file": "workspace_pipeline.py",
+      "function": "<dictcomp>",
+      "line": 18,
+      "self_s": 0.000374142
+    },
+    {
+      "calls": 2425,
+      "cumulative_s": 0.000273446,
+      "file": "~",
+      "function": "<method 'values' of 'dict' objects>",
+      "line": 0,
+      "self_s": 0.000273446
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.000230215,
+      "file": "~",
+      "function": "<method 'join' of 'str' objects>",
+      "line": 0,
+      "self_s": 0.000230215
+    },
+    {
+      "calls": 606,
+      "cumulative_s": 0.000183696,
+      "file": "~",
+      "function": "<built-in method fromhex>",
+      "line": 0,
+      "self_s": 0.000183696
+    },
+    {
+      "calls": 448,
+      "cumulative_s": 7.7833e-05,
+      "file": "~",
+      "function": "<method 'bit_count' of 'int' objects>",
+      "line": 0,
+      "self_s": 7.7833e-05
+    },
+    {
+      "calls": 1,
+      "cumulative_s": 7.310000000000001e-07,
+      "file": "~",
+      "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+      "line": 0,
+      "self_s": 7.310000000000001e-07
+    }
+  ],
+  "profile_total_s": 2.744735332,
+  "results": [
+    {
+      "cases": 64,
+      "group": "add-src",
+      "median_cpu_ns": {
+        "reference": 419719370.0,
+        "typed_immutable": 177884441.0,
+        "typed_workspace": 85102804.5
+      },
+      "peaks": {
+        "reference": {
+          "maximum": 166328,
+          "median": 162537.0
+        },
+        "typed_immutable": {
+          "maximum": 107235,
+          "median": 107131.0
+        },
+        "typed_workspace": {
+          "maximum": 107131,
+          "median": 107131.0
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "typed_immutable",
+            "typed_workspace",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 462385146,
+              "wall_ns": 462437784
+            },
+            "typed_immutable": {
+              "cpu_ns": 172360542,
+              "wall_ns": 172422227
+            },
+            "typed_workspace": {
+              "cpu_ns": 79459630,
+              "wall_ns": 79666385
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_workspace",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 322958818,
+              "wall_ns": 323050564
+            },
+            "typed_immutable": {
+              "cpu_ns": 183408340,
+              "wall_ns": 183437780
+            },
+            "typed_workspace": {
+              "cpu_ns": 220962056,
+              "wall_ns": 221091770
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_workspace",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 643152244,
+              "wall_ns": 644798999
+            },
+            "typed_immutable": {
+              "cpu_ns": 202284317,
+              "wall_ns": 202307421
+            },
+            "typed_workspace": {
+              "cpu_ns": 88157203,
+              "wall_ns": 88310853
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_immutable",
+            "typed_workspace",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 377053594,
+              "wall_ns": 377123584
+            },
+            "typed_immutable": {
+              "cpu_ns": 120204606,
+              "wall_ns": 120248618
+            },
+            "typed_workspace": {
+              "cpu_ns": 82048406,
+              "wall_ns": 82057731
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 64,
+      "group": "sub-src",
+      "median_cpu_ns": {
+        "reference": 329627879.5,
+        "typed_immutable": 183407709.5,
+        "typed_workspace": 113393539.0
+      },
+      "peaks": {
+        "reference": {
+          "maximum": 172003,
+          "median": 162631.0
+        },
+        "typed_immutable": {
+          "maximum": 107235,
+          "median": 107115.0
+        },
+        "typed_workspace": {
+          "maximum": 107131,
+          "median": 107107.0
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "reference",
+            "typed_workspace",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 430273018,
+              "wall_ns": 430546048
+            },
+            "typed_immutable": {
+              "cpu_ns": 151247079,
+              "wall_ns": 151261659
+            },
+            "typed_workspace": {
+              "cpu_ns": 178668037,
+              "wall_ns": 178715448
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_immutable",
+            "typed_workspace",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 317563471,
+              "wall_ns": 317722821
+            },
+            "typed_immutable": {
+              "cpu_ns": 222546975,
+              "wall_ns": 222612504
+            },
+            "typed_workspace": {
+              "cpu_ns": 86077112,
+              "wall_ns": 86086521
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_immutable",
+            "reference",
+            "typed_workspace"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 284308586,
+              "wall_ns": 284369329
+            },
+            "typed_immutable": {
+              "cpu_ns": 152432877,
+              "wall_ns": 152442789
+            },
+            "typed_workspace": {
+              "cpu_ns": 140709966,
+              "wall_ns": 140772927
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_workspace",
+            "reference",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 341692288,
+              "wall_ns": 341904877
+            },
+            "typed_immutable": {
+              "cpu_ns": 214382542,
+              "wall_ns": 214433381
+            },
+            "typed_workspace": {
+              "cpu_ns": 83129508,
+              "wall_ns": 83139727
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 64,
+      "group": "add-dst",
+      "median_cpu_ns": {
+        "reference": 402546435.0,
+        "typed_immutable": 154683235.0,
+        "typed_workspace": 179790526.0
+      },
+      "peaks": {
+        "reference": {
+          "maximum": 222322,
+          "median": 196246.0
+        },
+        "typed_immutable": {
+          "maximum": 145929,
+          "median": 145897.0
+        },
+        "typed_workspace": {
+          "maximum": 145809,
+          "median": 145713.0
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "typed_immutable",
+            "reference",
+            "typed_workspace"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 375768134,
+              "wall_ns": 375861263
+            },
+            "typed_immutable": {
+              "cpu_ns": 249515664,
+              "wall_ns": 249579883
+            },
+            "typed_workspace": {
+              "cpu_ns": 174267091,
+              "wall_ns": 174725848
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_workspace",
+            "reference",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 403907491,
+              "wall_ns": 403975414
+            },
+            "typed_immutable": {
+              "cpu_ns": 150649853,
+              "wall_ns": 150674089
+            },
+            "typed_workspace": {
+              "cpu_ns": 117636392,
+              "wall_ns": 117761059
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_workspace",
+            "typed_immutable",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 527693560,
+              "wall_ns": 527793997
+            },
+            "typed_immutable": {
+              "cpu_ns": 158716617,
+              "wall_ns": 158881411
+            },
+            "typed_workspace": {
+              "cpu_ns": 187674072,
+              "wall_ns": 187718077
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_immutable",
+            "typed_workspace"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 401185379,
+              "wall_ns": 401460076
+            },
+            "typed_immutable": {
+              "cpu_ns": 149123552,
+              "wall_ns": 149244838
+            },
+            "typed_workspace": {
+              "cpu_ns": 185313961,
+              "wall_ns": 185500684
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 64,
+      "group": "sub-dst",
+      "median_cpu_ns": {
+        "reference": 438656527.0,
+        "typed_immutable": 206296955.5,
+        "typed_workspace": 180381559.0
+      },
+      "peaks": {
+        "reference": {
+          "maximum": 203866,
+          "median": 195122.0
+        },
+        "typed_immutable": {
+          "maximum": 145929,
+          "median": 145897.0
+        },
+        "typed_workspace": {
+          "maximum": 145809,
+          "median": 145777.0
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "typed_workspace",
+            "reference",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 339420610,
+              "wall_ns": 351533960
+            },
+            "typed_immutable": {
+              "cpu_ns": 222612095,
+              "wall_ns": 223118411
+            },
+            "typed_workspace": {
+              "cpu_ns": 186561252,
+              "wall_ns": 186789395
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_immutable",
+            "reference",
+            "typed_workspace"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 485117962,
+              "wall_ns": 485425297
+            },
+            "typed_immutable": {
+              "cpu_ns": 142337857,
+              "wall_ns": 142376605
+            },
+            "typed_workspace": {
+              "cpu_ns": 174201866,
+              "wall_ns": 174374065
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_immutable",
+            "typed_workspace"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 526655002,
+              "wall_ns": 526932816
+            },
+            "typed_immutable": {
+              "cpu_ns": 189981816,
+              "wall_ns": 190493751
+            },
+            "typed_workspace": {
+              "cpu_ns": 201891792,
+              "wall_ns": 202504230
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_workspace",
+            "typed_immutable",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 392195092,
+              "wall_ns": 393161499
+            },
+            "typed_immutable": {
+              "cpu_ns": 287437288,
+              "wall_ns": 288113759
+            },
+            "typed_workspace": {
+              "cpu_ns": 172624893,
+              "wall_ns": 172924274
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 64,
+      "group": "inc",
+      "median_cpu_ns": {
+        "reference": 377303245.5,
+        "typed_immutable": 165510591.0,
+        "typed_workspace": 189496113.5
+      },
+      "peaks": {
+        "reference": {
+          "maximum": 189039,
+          "median": 171151.0
+        },
+        "typed_immutable": {
+          "maximum": 128902,
+          "median": 128830.0
+        },
+        "typed_workspace": {
+          "maximum": 128782,
+          "median": 128590.0
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "reference",
+            "typed_immutable",
+            "typed_workspace"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 402876639,
+              "wall_ns": 404499567
+            },
+            "typed_immutable": {
+              "cpu_ns": 243279812,
+              "wall_ns": 244140251
+            },
+            "typed_workspace": {
+              "cpu_ns": 111421134,
+              "wall_ns": 111721894
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_workspace",
+            "typed_immutable",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 455595560,
+              "wall_ns": 457115409
+            },
+            "typed_immutable": {
+              "cpu_ns": 167120566,
+              "wall_ns": 167297441
+            },
+            "typed_workspace": {
+              "cpu_ns": 209063768,
+              "wall_ns": 209615277
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_immutable",
+            "typed_workspace",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 351729852,
+              "wall_ns": 492123628
+            },
+            "typed_immutable": {
+              "cpu_ns": 163900616,
+              "wall_ns": 164014324
+            },
+            "typed_workspace": {
+              "cpu_ns": 191560933,
+              "wall_ns": 213196395
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_workspace",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 340507785,
+              "wall_ns": 439342600
+            },
+            "typed_immutable": {
+              "cpu_ns": 135084372,
+              "wall_ns": 207601374
+            },
+            "typed_workspace": {
+              "cpu_ns": 187431294,
+              "wall_ns": 252030467
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 128,
+      "group": "cmps",
+      "median_cpu_ns": {
+        "reference": 1941445737.0,
+        "typed_immutable": 731951712.5,
+        "typed_workspace": 483215646.5
+      },
+      "peaks": {
+        "reference": {
+          "maximum": 458530,
+          "median": 425946.0
+        },
+        "typed_immutable": {
+          "maximum": 263452,
+          "median": 261856.0
+        },
+        "typed_workspace": {
+          "maximum": 260500,
+          "median": 260022.0
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "typed_immutable",
+            "reference",
+            "typed_workspace"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 2035389862,
+              "wall_ns": 2037428131
+            },
+            "typed_immutable": {
+              "cpu_ns": 759608270,
+              "wall_ns": 760655271
+            },
+            "typed_workspace": {
+              "cpu_ns": 359647873,
+              "wall_ns": 359882347
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_workspace",
+            "reference",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1807314383,
+              "wall_ns": 1808853555
+            },
+            "typed_immutable": {
+              "cpu_ns": 704295155,
+              "wall_ns": 706554957
+            },
+            "typed_workspace": {
+              "cpu_ns": 461432889,
+              "wall_ns": 461943027
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_workspace",
+            "reference",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 2251127629,
+              "wall_ns": 2341343931
+            },
+            "typed_immutable": {
+              "cpu_ns": 657359493,
+              "wall_ns": 664760691
+            },
+            "typed_workspace": {
+              "cpu_ns": 613004707,
+              "wall_ns": 623745263
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_immutable",
+            "reference",
+            "typed_workspace"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1847501612,
+              "wall_ns": 1848982019
+            },
+            "typed_immutable": {
+              "cpu_ns": 859707539,
+              "wall_ns": 860986276
+            },
+            "typed_workspace": {
+              "cpu_ns": 504998404,
+              "wall_ns": 505092075
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 128,
+      "group": "movs",
+      "median_cpu_ns": {
+        "reference": 1672631188.0,
+        "typed_immutable": 588465596.5,
+        "typed_workspace": 405893357.0
+      },
+      "peaks": {
+        "reference": {
+          "maximum": 404138,
+          "median": 371570.0
+        },
+        "typed_immutable": {
+          "maximum": 230196,
+          "median": 230068.0
+        },
+        "typed_workspace": {
+          "maximum": 231820,
+          "median": 230726.0
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "reference",
+            "typed_workspace",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1733670063,
+              "wall_ns": 1734489659
+            },
+            "typed_immutable": {
+              "cpu_ns": 625345680,
+              "wall_ns": 625892122
+            },
+            "typed_workspace": {
+              "cpu_ns": 476633158,
+              "wall_ns": 481947338
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_immutable",
+            "typed_workspace",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1561565995,
+              "wall_ns": 1563251160
+            },
+            "typed_immutable": {
+              "cpu_ns": 516740854,
+              "wall_ns": 516929391
+            },
+            "typed_workspace": {
+              "cpu_ns": 432781431,
+              "wall_ns": 432968894
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_immutable",
+            "typed_workspace",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1933899876,
+              "wall_ns": 1934505462
+            },
+            "typed_immutable": {
+              "cpu_ns": 551585513,
+              "wall_ns": 551759037
+            },
+            "typed_workspace": {
+              "cpu_ns": 379005283,
+              "wall_ns": 379170331
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_workspace",
+            "typed_immutable"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1611592313,
+              "wall_ns": 1612997047
+            },
+            "typed_immutable": {
+              "cpu_ns": 733592283,
+              "wall_ns": 739047134
+            },
+            "typed_workspace": {
+              "cpu_ns": 376019675,
+              "wall_ns": 378361170
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cases": 30,
+      "group": "rep-movs",
+      "median_cpu_ns": {
+        "reference": 968479992.0,
+        "typed_immutable": 327498985.5,
+        "typed_workspace": 255113534.5
+      },
+      "peaks": {
+        "reference": {
+          "maximum": 1508749,
+          "median": 775187.0
+        },
+        "typed_immutable": {
+          "maximum": 927536,
+          "median": 474680.0
+        },
+        "typed_workspace": {
+          "maximum": 917824,
+          "median": 475640.0
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "typed_workspace",
+            "typed_immutable",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1015442361,
+              "wall_ns": 1015798537
+            },
+            "typed_immutable": {
+              "cpu_ns": 228064883,
+              "wall_ns": 228188785
+            },
+            "typed_workspace": {
+              "cpu_ns": 291028420,
+              "wall_ns": 291113132
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_immutable",
+            "typed_workspace"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 789118716,
+              "wall_ns": 789381250
+            },
+            "typed_immutable": {
+              "cpu_ns": 285399835,
+              "wall_ns": 285448123
+            },
+            "typed_workspace": {
+              "cpu_ns": 222683178,
+              "wall_ns": 222803555
+            }
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "typed_immutable",
+            "typed_workspace"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 921517623,
+              "wall_ns": 921981023
+            },
+            "typed_immutable": {
+              "cpu_ns": 414320518,
+              "wall_ns": 414420520
+            },
+            "typed_workspace": {
+              "cpu_ns": 287543891,
+              "wall_ns": 287926178
+            }
+          }
+        },
+        {
+          "order": [
+            "typed_workspace",
+            "typed_immutable",
+            "reference"
+          ],
+          "results": {
+            "reference": {
+              "cpu_ns": 1057844006,
+              "wall_ns": 1058188731
+            },
+            "typed_immutable": {
+              "cpu_ns": 369598136,
+              "wall_ns": 369663757
+            },
+            "typed_workspace": {
+              "cpu_ns": 163042369,
+              "wall_ns": 163218229
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "source_hashes": {
+    "byte_origin.py": "ed1feeed9000c968def7278a1a26609424e3b10df0d65cdbec88c62130d5cab3",
+    "epoch_replay.py": "43f5b1be7da7acc8d08e9228ff17c29023fda42e822230cb979c0c1d726c36a1",
+    "qualify_effects.py": "6aa5009ba0f078bf7afbc5bcc9b56b40a3734c000d91d31e6085c8ad7f081a12",
+    "slice_control.py": "d9371aa8914ec654ec80dd2f3683b4c6c934acbbfe21469a09d8d4e9b29044e5",
+    "slice_replay.py": "efd8c24d8698d03e9c24c81ddb37a3cce5a22cfc43e75482edd51b20203f032d",
+    "suppression/criteria_capture.py": "cbeb14a30c68330252f6455b741ce8161ae170ae46a49cb7b37e96428aaf7da2",
+    "test_epoch_replay.py": "9991be710f746723577af94d859043646e65e1d222613d1890576a95cb7bff84",
+    "test_qualify.py": "04ca0472606c6a93ac02458024c7df1c8d67d01f98b6ab0ceef47608228df0d3",
+    "value_slice.py": "4a674ea536c8a54736276d7d851f41c37582bbd5af023377c63109d44cd97eb0"
+  }
+}
