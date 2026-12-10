@@ -1,0 +1,252 @@
+{
+  "analyzer_sha256": "5d847758f512c3432fe8e87437a85e7154db5bf7333f97e09662008650eaee4a",
+  "counts": {
+    "transfer_boundaries": 216,
+    "transfer_memory": 1222,
+    "transfer_scenarios": 2,
+    "transfer_states": 2426
+  },
+  "duckdb": "1.5.5",
+  "logical_sha256": "4df0bd8da4cfee9d8c37d6e6be50d457de47fbec28389fbb70aa2694c49285ed",
+  "manifest_sha256": "9ecea8a6e3be7733573f7fd7f0f140a5977d2edd60ac436395e9158c6496a2c2",
+  "parquet_bytes": 17262,
+  "python": "3.12.3",
+  "records": [
+    {
+      "order": [
+        "stream",
+        "combined",
+        "legacy"
+      ],
+      "results": {
+        "combined": {
+          "close_other_ns": 4061593,
+          "connect_ns": 12396441,
+          "cpu_ns": 185174654,
+          "digest_ns": 71030766,
+          "exact_ns": 89103090,
+          "manifest_ns": 893216,
+          "schema_ns": 7901620,
+          "wall_ns": 185386726
+        },
+        "legacy": {
+          "close_other_ns": 3669688,
+          "connect_ns": 10864987,
+          "cpu_ns": 155879429,
+          "digest_ns": 51595944,
+          "exact_ns": 78796780,
+          "manifest_ns": 991285,
+          "schema_ns": 10132437,
+          "wall_ns": 156051121
+        },
+        "stream": {
+          "close_other_ns": 3744714,
+          "connect_ns": 15508904,
+          "cpu_ns": 220823037,
+          "digest_ns": 64792338,
+          "exact_ns": 125030137,
+          "manifest_ns": 677338,
+          "schema_ns": 11185223,
+          "wall_ns": 220938654
+        }
+      }
+    },
+    {
+      "order": [
+        "legacy",
+        "combined",
+        "stream"
+      ],
+      "results": {
+        "combined": {
+          "close_other_ns": 6080684,
+          "connect_ns": 17473215,
+          "cpu_ns": 169419027,
+          "digest_ns": 54901441,
+          "exact_ns": 83552920,
+          "manifest_ns": 661314,
+          "schema_ns": 6828533,
+          "wall_ns": 169498107
+        },
+        "legacy": {
+          "close_other_ns": 3735218,
+          "connect_ns": 31817552,
+          "cpu_ns": 171658168,
+          "digest_ns": 48979824,
+          "exact_ns": 79743378,
+          "manifest_ns": 719843,
+          "schema_ns": 6734319,
+          "wall_ns": 171730134
+        },
+        "stream": {
+          "close_other_ns": 2899509,
+          "connect_ns": 10184834,
+          "cpu_ns": 166728191,
+          "digest_ns": 56970281,
+          "exact_ns": 89889634,
+          "manifest_ns": 801677,
+          "schema_ns": 6166889,
+          "wall_ns": 166912824
+        }
+      }
+    },
+    {
+      "order": [
+        "legacy",
+        "combined",
+        "stream"
+      ],
+      "results": {
+        "combined": {
+          "close_other_ns": 4045650,
+          "connect_ns": 10043290,
+          "cpu_ns": 170106630,
+          "digest_ns": 62205704,
+          "exact_ns": 86380050,
+          "manifest_ns": 671609,
+          "schema_ns": 6916896,
+          "wall_ns": 170263199
+        },
+        "legacy": {
+          "close_other_ns": 3060024,
+          "connect_ns": 9427225,
+          "cpu_ns": 132075238,
+          "digest_ns": 41766179,
+          "exact_ns": 71534411,
+          "manifest_ns": 776047,
+          "schema_ns": 5568910,
+          "wall_ns": 132132796
+        },
+        "stream": {
+          "close_other_ns": 3010893,
+          "connect_ns": 15596247,
+          "cpu_ns": 167453468,
+          "digest_ns": 53162331,
+          "exact_ns": 88607788,
+          "manifest_ns": 736076,
+          "schema_ns": 6426071,
+          "wall_ns": 167539406
+        }
+      }
+    },
+    {
+      "order": [
+        "stream",
+        "combined",
+        "legacy"
+      ],
+      "results": {
+        "combined": {
+          "close_other_ns": 3543104,
+          "connect_ns": 14686086,
+          "cpu_ns": 142210588,
+          "digest_ns": 50012143,
+          "exact_ns": 67279315,
+          "manifest_ns": 744139,
+          "schema_ns": 6029199,
+          "wall_ns": 142293986
+        },
+        "legacy": {
+          "close_other_ns": 3314808,
+          "connect_ns": 17830418,
+          "cpu_ns": 163977982,
+          "digest_ns": 47154456,
+          "exact_ns": 89231435,
+          "manifest_ns": 756899,
+          "schema_ns": 5741414,
+          "wall_ns": 164029430
+        },
+        "stream": {
+          "close_other_ns": 3241781,
+          "connect_ns": 10052765,
+          "cpu_ns": 192430301,
+          "digest_ns": 82909193,
+          "exact_ns": 89762221,
+          "manifest_ns": 637347,
+          "schema_ns": 5928715,
+          "wall_ns": 192532022
+        }
+      }
+    },
+    {
+      "order": [
+        "legacy",
+        "combined",
+        "stream"
+      ],
+      "results": {
+        "combined": {
+          "close_other_ns": 3762142,
+          "connect_ns": 11782990,
+          "cpu_ns": 169230095,
+          "digest_ns": 57709221,
+          "exact_ns": 87616035,
+          "manifest_ns": 1032236,
+          "schema_ns": 7415983,
+          "wall_ns": 169318607
+        },
+        "legacy": {
+          "close_other_ns": 3427350,
+          "connect_ns": 14188080,
+          "cpu_ns": 149235600,
+          "digest_ns": 45806470,
+          "exact_ns": 79031468,
+          "manifest_ns": 759863,
+          "schema_ns": 6126678,
+          "wall_ns": 149339909
+        },
+        "stream": {
+          "close_other_ns": 4006339,
+          "connect_ns": 10934653,
+          "cpu_ns": 154622024,
+          "digest_ns": 55612401,
+          "exact_ns": 76563403,
+          "manifest_ns": 709387,
+          "schema_ns": 6802963,
+          "wall_ns": 154629146
+        }
+      }
+    },
+    {
+      "order": [
+        "stream",
+        "combined",
+        "legacy"
+      ],
+      "results": {
+        "combined": {
+          "close_other_ns": 4641604,
+          "connect_ns": 15205153,
+          "cpu_ns": 169566608,
+          "digest_ns": 55269502,
+          "exact_ns": 85774742,
+          "manifest_ns": 809017,
+          "schema_ns": 7940439,
+          "wall_ns": 169640457
+        },
+        "legacy": {
+          "close_other_ns": 5347166,
+          "connect_ns": 16357181,
+          "cpu_ns": 205185039,
+          "digest_ns": 56491524,
+          "exact_ns": 116198680,
+          "manifest_ns": 971133,
+          "schema_ns": 9948326,
+          "wall_ns": 205314010
+        },
+        "stream": {
+          "close_other_ns": 3227376,
+          "connect_ns": 9987396,
+          "cpu_ns": 159794515,
+          "digest_ns": 53649441,
+          "exact_ns": 84880184,
+          "manifest_ns": 737309,
+          "schema_ns": 7434383,
+          "wall_ns": 159916089
+        }
+      }
+    }
+  ],
+  "source_sha256": "62d8499d6785d92cdfd9b75168a75b8d354c29268b3fd265d1eba9dba0954007",
+  "source_unchanged": true
+}
