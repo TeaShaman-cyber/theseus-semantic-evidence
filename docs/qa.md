@@ -13,11 +13,15 @@ Bootstrap: #1; research: Theseus Research #153. Reuse shared project-family QA r
 | Dependency security | shared reusable dependency workflow | hash locks and source-identity receipt |
 | Workflow security | shared reusable workflow-security workflow | digest-pinned actionlint and zizmor, no broad permissions |
 | CodeQL | GitHub default setup | Python/actions; observe actual result, not config alone |
-| CodeRabbit | versioned v3 files, #150 recipe | advisory; warning custom check; no auto approvals, no paid overages; actual app access and exact-head review must be separately observed |
+| CodeRabbit | versioned v3 files, #150 recipe | advisory; warning custom check; no auto approvals, no paid overages; actual app access and exact-head review must be separately observed; use available feedback without adding a mandatory gate (#22) |
 | Greptile | repository-scoped advisory trial, #1 | require an observed review run for the exact PR head before claiming reviewer availability; disposition findings; no new mandatory gate, paid overages or substitute for deterministic QA |
 | Codex | risk-based review workflow, exact-head CLI | base-owned path classifier, bounded wait, clean exact-head receipt; findings require disposition; alternative only under existing trusted owner receipt contract when provider unavailable/timed out, never to bypass findings |
 
 Bootstrap review: the base branch does not yet contain the review workflow or helpers. Do not count that as a successful review. Before merging this first PR inspect exact-head Codex/CI receipts natively and use normal acceptance rules. Subsequent protected changes include source, tests, QA/config and review infrastructure. Reviewer availability is distinct from deterministic QA and promotion authority.
+
+### CodeRabbit review lifecycle (#22)
+
+CodeRabbit is advisory in both GitHub branch protection and routine acceptance. Inspect the current-head review and allow active reviews a reasonable opportunity to finish; do not cancel useful reviews merely because other checks are green. Address actionable findings according to severity and preserve existing blocker rules. Rate limits, service failure, or an unfinished advisory review do not by themselves block routine merge when existing required checks pass and no known blocker remains. Record the actual review outcome or evidence gap; do not claim a successful review where none occurred. Avoid duplicate requests and unnecessary pushes, and do not enable paid overages, change permissions, or grant automatic approval authority. No separate owner approval is required solely because this advisory service is unavailable.
 
 Provider-specific Java/Ghidra, PyPcode, angr, SMT, CR16C and firmware-data integration checks are not present in the first core; add separately scoped real fixture profiles when corresponding adapters are transferred. No synthetic tests claim to cover future providers. Add mutation shards when scope grows; record survivors rather than lowering acceptance quietly. CRAP measures core only; QA helpers have their own tests. Review quality metrics diagnostically, not as targets to game.
 
